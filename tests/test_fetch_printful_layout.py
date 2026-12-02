@@ -107,3 +107,13 @@ def test_printful_http_error_reports_message_without_token(monkeypatch):
     assert "HTTP 400" in str(error.value)
     assert "Store type unsupported for [redacted]" in str(error.value)
     assert "test-token" not in str(error.value)
+
+
+def test_account_token_sends_store_id_only_to_printfiles(tmp_path, monkeypatch, sample):
+    calls = mock_printful(monkeypatch, sample)
+    fetch.fetch_layout("test-token", tmp_path, ("Gray",), ("S",), store_id="12345")
+
+    for request in calls:
+        path = urlsplit(request.full_url).path
+        expected = "12345" if path == "/mockup-generator/printfiles/586" else None
+        assert request.get_header("X-pf-store-id") == expected

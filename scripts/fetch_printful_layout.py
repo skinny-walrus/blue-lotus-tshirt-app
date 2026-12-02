@@ -34,9 +34,11 @@ def require(condition, message):
         raise LayoutError(message)
 
 
-def get_json(path, token, *, optional=False):
+def get_json(path, token, *, optional=False, store_id=None):
     request = Request(API + path, headers={"Accept": "application/json", "User-Agent": USER_AGENT})
     request.add_unredirected_header("Authorization", f"Bearer {token}")
+    if store_id:
+        request.add_unredirected_header("X-PF-Store-Id", store_id)
     try:
         with urlopen(request, timeout=30) as response:
             return json.load(response)
@@ -201,7 +203,7 @@ def write_atomic(path, data):
             temporary_path.unlink(missing_ok=True)
 
 
-def fetch_layout(token, root, colors, sizes):
+def fetch_layout(token, root, colors, sizes, *, store_id=None):
     catalog = get_json(f"/products/{PRODUCT_ID}", token)["result"]
     name, variants = read_catalog(catalog)
     variant_ids = {row["id"] for row in variants}
@@ -215,7 +217,7 @@ def fetch_layout(token, root, colors, sizes):
         print(f"Missing catalog variant: {color} | {size}", file=sys.stderr)
 
     path = f"/mockup-generator/printfiles/{PRODUCT_ID}"
-    result = get_json(path, token)["result"]
+    result = get_json(path, token, store_id=store_id)["result"]
     available = result["available_placements"]
     require(all(placement in available for placement in ("front", "back")), "Missing front or back print placement.")
     placements = print_areas(result, variant_ids, [p for p in PLACEMENTS if p in available])
@@ -230,7 +232,7 @@ def fetch_layout(token, root, colors, sizes):
     )
     has_chest_template = any(row["placement"] == chest for row in templates or [])
     if chest not in placements and (offers_embroidery or has_chest_template):
-        embroidery = get_json(f"{path}?technique=EMBROIDERY", token)["result"]
+        embroidery = get_json(f"{path}?technique=EMBROIDERY", token, store_id=store_id)["result"]
         if chest in embroidery["available_placements"]:
             placements.update(print_areas(embroidery, variant_ids, (chest,)))
         else:
@@ -268,8 +270,12 @@ def main():
 
     from app import COLORS, SIZES
 
+    store_id = os.environ.get("PRINTFUL_STORE_ID", "").strip()
     try:
-        print(f"Wrote {fetch_layout(token, ROOT, COLORS, SIZES).relative_to(ROOT)}")
+        require(not store_id or (store_id.isascii() and store_id.isdecimal()),
+                "PRINTFUL_STORE_ID must be a numeric store ID.")
+        output = fetch_layout(token, ROOT, COLORS, SIZES, store_id=store_id)
+        print(f"Wrote {output.relative_to(ROOT)}")
     except LayoutError as exc:
         print(f"Printful layout fetch stopped: {exc}", file=sys.stderr)
         return 1
