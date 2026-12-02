@@ -146,12 +146,18 @@ def get_templates(token, variant_ids, site_ids):
                     "print_area_height", "print_area_top", "print_area_left",
                 )
             }
+            invalid_dimensions = {}
+            for key, value in dimensions.items():
+                minimum = 0 if key in ("print_area_top", "print_area_left") else 1
+                if type(value) is not int or value < minimum:
+                    invalid_dimensions[key] = (
+                        value if value is None or type(value) in (int, float)
+                        else type(value).__name__
+                    )
             require(
-                all(type(value) is int and value >= 0 for value in dimensions.values())
-                and all(dimensions[key] > 0 for key in (
-                    "template_width", "template_height", "print_area_width", "print_area_height"
-                )),
-                "Invalid V2 template dimensions.",
+                not invalid_dimensions,
+                f"Invalid V2 {placement} template dimensions for variant {ids[0]}: "
+                f"{json.dumps(invalid_dimensions, sort_keys=True)}",
             )
             require(
                 row["background_color"] is None or isinstance(row["background_color"], str),

@@ -117,3 +117,14 @@ def test_account_token_sends_store_id_only_to_printfiles(tmp_path, monkeypatch, 
         path = urlsplit(request.full_url).path
         expected = "12345" if path == "/mockup-generator/printfiles/586" else None
         assert request.get_header("X-pf-store-id") == expected
+
+
+def test_invalid_v2_dimensions_reports_placement_and_field(tmp_path, monkeypatch, sample):
+    sample["template"]["print_area_top"] = 2.5
+    calls = mock_printful(monkeypatch, sample)
+
+    with pytest.raises(fetch.LayoutError, match='Invalid V2 front template dimensions.*"print_area_top": 2.5'):
+        fetch.fetch_layout("test-token", tmp_path, ("Gray",), ("S",))
+
+    assert not (tmp_path / "printful").exists()
+    assert all("cdn.example.test" not in request.full_url for request in calls)
