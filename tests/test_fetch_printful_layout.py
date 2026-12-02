@@ -128,3 +128,22 @@ def test_invalid_v2_dimensions_reports_placement_and_field(tmp_path, monkeypatch
 
     assert not (tmp_path / "printful").exists()
     assert all("cdn.example.test" not in request.full_url for request in calls)
+
+
+def test_v2_whole_pixel_decimals_are_saved_as_integers(tmp_path, monkeypatch, sample):
+    dimensions = {
+        "template_width": 3000.0,
+        "template_height": 3000.0,
+        "print_area_width": 1074.0,
+        "print_area_height": 1432.0,
+        "print_area_left": 950.0,
+        "print_area_top": 295.0,
+    }
+    sample["template"].update(dimensions)
+    mock_printful(monkeypatch, sample)
+
+    output = fetch.fetch_layout("test-token", tmp_path, ("Gray",), ("S",))
+    for row in json.loads(output.read_text())["templates"]:
+        for key, value in dimensions.items():
+            assert type(row[key]) is int
+            assert row[key] == value

@@ -149,6 +149,10 @@ def get_templates(token, variant_ids, site_ids):
             invalid_dimensions = {}
             for key, value in dimensions.items():
                 minimum = 0 if key in ("print_area_top", "print_area_left") else 1
+                # Printful V2 also encodes whole pixel counts as JSON decimals.
+                if type(value) is float and value.is_integer():
+                    value = int(value)
+                    dimensions[key] = value
                 if type(value) is not int or value < minimum:
                     invalid_dimensions[key] = (
                         value if value is None or type(value) in (int, float)
