@@ -1,0 +1,94 @@
+from io import BytesIO
+import json
+from pathlib import Path
+from urllib.error import HTTPError
+from urllib.parse import parse_qs, urlsplit
+
+from PIL import Image
+import pytest
+
+from scripts import fetch_printful_layout as fetch
+
+
+class MockResponse(BytesIO):
+    def geturl(self):
+        return "https://cdn.example.test/shirt.png"
+
+
+@pytest.fixture
+def sample():
+    return json.loads(Path(__file__).with_name("fixtures").joinpath("printful_layout_sample.json").read_text())
+
+
+def mock_printful(monkeypatch, sample, *, templates=True):
+    calls = []
+    png = BytesIO()
+    Image.new("RGB", (2, 2)).save(png, format="PNG")
+
+    def respond(request, timeout):
+        calls.append(request)
+        url = urlsplit(request.full_url)
+        if url.hostname == "cdn.example.test":
+            assert not request.has_header("Authorization")
+            return MockResponse(png.getvalue())
+        assert url.hostname == "api.printful.com"
+        assert request.get_header("Authorization") == "Bearer test-token"
+        assert request.get_method() == "GET"
+        if url.path == "/products/586":
+            payload = sample["catalog"]
+        elif url.path == "/mockup-generator/printfiles/586":
+            payload = sample["embroidery"] if url.query else sample["printfiles"]
+        elif url.path == "/v2/catalog-products/586/mockup-templates":
+            if not templates:
+                raise HTTPError(request.full_url, 403, "Forbidden", {}, None)
+            offset = int(parse_qs(url.query)["offset"][0])
+            row = dict(sample["template"], placement=("front", "back")[offset])
+            payload = {"data": [row], "paging": {"total": 2, "offset": offset}}
+        else:
+            pytest.fail(f"Unexpected URL: {request.full_url}")
+        return MockResponse(json.dumps(payload).encode())
+
+    monkeypatch.setattr(fetch, "urlopen", respond)
+    return calls
+
+
+def test_fetch_layout_snapshot(tmp_path, monkeypatch, sample, capsys):
+    calls = mock_printful(monkeypatch, sample)
+    output = fetch.fetch_layout("test-token", tmp_path, ("Gray", "Moss"), ("S", "2XL"))
+    assert output == tmp_path / "printful/layout_1717.json"
+    layout = json.loads(output.read_text())
+    assert [row["id"] for row in layout["variants"]] == [101, 102]
+    assert layout["variants"][0]["color"] == "Grey"
+    assert layout["placements"]["front"][0]["width_inches"] == 12
+    assert layout["placements"]["back"][0]["height_inches"] == 14
+    assert len(layout["placements"]["back"]) == 2
+    assert layout["placements"]["embroidery_chest_left"][0]["width_inches"] == 4
+    assert {row["placement"] for row in layout["templates"]} == {"front", "back"}
+    paths = {row["local_path"] for row in layout["templates"]}
+    assert len(paths) == 1
+    assert (tmp_path / paths.pop()).is_file()
+    assert sum("cdn.example.test" in request.full_url for request in calls) == 1
+    assert "Missing catalog variant: Gray | 2XL" in capsys.readouterr().err
+
+
+def test_optional_v2_denial_still_saves_v1(tmp_path, monkeypatch, sample):
+    mock_printful(monkeypatch, sample, templates=False)
+    output = fetch.fetch_layout("test-token", tmp_path, ("Gray",), ("S",))
+    assert "templates" not in json.loads(output.read_text())
+
+
+def test_wrong_product_stops_before_other_requests(tmp_path, monkeypatch, sample):
+    sample["catalog"]["result"]["product"]["title"] = "Unexpected product"
+    calls = mock_printful(monkeypatch, sample)
+    with pytest.raises(fetch.LayoutError, match="Expected product 586"):
+        fetch.fetch_layout("test-token", tmp_path, ("Gray",), ("S",))
+    assert len(calls) == 1
+    assert not (tmp_path / "printful").exists()
+
+
+def test_unknown_printfile_does_not_write_snapshot(tmp_path, monkeypatch, sample):
+    sample["printfiles"]["result"]["variant_printfiles"][0]["placements"]["front"] = 999
+    mock_printful(monkeypatch, sample)
+    with pytest.raises(KeyError):
+        fetch.fetch_layout("test-token", tmp_path, ("Gray",), ("S",))
+    assert not (tmp_path / "printful").exists()

@@ -28,8 +28,8 @@ def test_storefront_and_health(tmp_path):
     assert INITIAL_BREED == "Rescue Dog"
     assert b'<option selected>Rescue Dog</option>' in page.data
     assert b'Rescue Dog Loving Kindness Tee' in page.data
-    assert b'property="og:image" content="http://localhost/static/link-preview.png"' in page.data
-    assert b'property="og:image:width" content="1200"' in page.data
+    assert b'property="og:image" content="http://localhost/static/bhante-sujatha-logo.png"' in page.data
+    assert b'property="og:image:width" content="1254"' in page.data
     assert b'name="twitter:card" content="summary_large_image"' in page.data
     assert b"Love In Action" in page.data
     assert b"Wear the companion who taught you how" in page.data
