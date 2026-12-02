@@ -93,3 +93,17 @@ def test_unknown_printfile_does_not_write_snapshot(tmp_path, monkeypatch, sample
     with pytest.raises(KeyError):
         fetch.fetch_layout("test-token", tmp_path, ("Gray",), ("S",))
     assert not (tmp_path / "printful").exists()
+
+
+def test_printful_http_error_reports_message_without_token(monkeypatch):
+    def reject(request, timeout):
+        body = BytesIO(b'{"error":{"message":"Store type unsupported for test-token"}}')
+        raise HTTPError(request.full_url, 400, "Bad Request", {}, body)
+
+    monkeypatch.setattr(fetch, "urlopen", reject)
+    with pytest.raises(fetch.LayoutError) as error:
+        fetch.get_json("/mockup-generator/printfiles/586", "test-token")
+
+    assert "HTTP 400" in str(error.value)
+    assert "Store type unsupported for [redacted]" in str(error.value)
+    assert "test-token" not in str(error.value)

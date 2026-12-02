@@ -46,6 +46,17 @@ def get_json(path, token, *, optional=False):
             return None
         retry = exc.headers.get("Retry-After") if exc.code == 429 else None
         detail = f" Retry-After: {retry}." if retry else ""
+        try:
+            payload = json.loads(exc.read(8192))
+        except (ValueError, OSError, AttributeError):
+            payload = None
+        if isinstance(payload, dict):
+            error = payload.get("error")
+            message = error.get("message") or error.get("reason") if isinstance(error, dict) else error
+            message = message or payload.get("result")
+            if isinstance(message, str):
+                redacted = " ".join(message.replace(token, "[redacted]").split())
+                detail += f" Printful says: {redacted[:500]}"
         raise LayoutError(f"{path} returned HTTP {exc.code}.{detail}") from None
     except (URLError, TimeoutError, ValueError):
         raise LayoutError(f"{path} did not return a readable JSON response.") from None
