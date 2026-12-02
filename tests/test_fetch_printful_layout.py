@@ -27,6 +27,7 @@ def mock_printful(monkeypatch, sample, *, templates=True):
 
     def respond(request, timeout):
         calls.append(request)
+        assert request.get_header("User-agent") == fetch.USER_AGENT
         url = urlsplit(request.full_url)
         if url.hostname == "cdn.example.test":
             assert not request.has_header("Authorization")

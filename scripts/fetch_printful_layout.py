@@ -18,6 +18,7 @@ from urllib.request import Request, urlopen
 from PIL import Image
 
 API = "https://api.printful.com"
+USER_AGENT = "blue-lotus-layout-fetcher/1.0"
 PRODUCT_ID = 586
 PLACEMENTS = ("front", "back", "embroidery_chest_left")
 ROOT = Path(__file__).resolve().parents[1]
@@ -34,7 +35,7 @@ def require(condition, message):
 
 
 def get_json(path, token, *, optional=False):
-    request = Request(API + path, headers={"Accept": "application/json"})
+    request = Request(API + path, headers={"Accept": "application/json", "User-Agent": USER_AGENT})
     request.add_unredirected_header("Authorization", f"Bearer {token}")
     try:
         with urlopen(request, timeout=30) as response:
@@ -166,7 +167,7 @@ def get_templates(token, variant_ids, site_ids):
 
 def download_image(url):
     # The API bearer token is never sent to template hosts.
-    with urlopen(Request(url), timeout=30) as response:
+    with urlopen(Request(url, headers={"User-Agent": USER_AGENT}), timeout=30) as response:
         require(urlsplit(response.geturl()).scheme == "https", "Template image redirected to a non-HTTPS URL.")
         data = response.read(20_000_001)
     require(len(data) <= 20_000_000, "Template image exceeds 20 MB.")
