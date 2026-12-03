@@ -1,0 +1,49 @@
+{
+  "catalog": {
+    "result": {
+      "product": {
+        "id": 586,
+        "title": "Unisex Garment-Dyed Heavyweight T-Shirt | Comfort Colors 1717",
+        "techniques": [{"key": "DTG"}, {"key": "EMBROIDERY"}]
+      },
+      "variants": [
+        {"id": 102, "color": "Moss", "color_code": "#73765f", "size": "S"},
+        {"id": 101, "color": "Grey", "color_code": "#92928f", "size": "S"}
+      ]
+    }
+  },
+  "printfiles": {
+    "result": {
+      "product_id": 586,
+      "available_placements": {"front": "Front", "back": "Back"},
+      "printfiles": [
+        {"printfile_id": 1, "width": 1800, "height": 2400, "dpi": 150},
+        {"printfile_id": 2, "width": 1500, "height": 2100, "dpi": 150}
+      ],
+      "variant_printfiles": [
+        {"variant_id": 101, "placements": {"front": 1, "back": 1}},
+        {"variant_id": 102, "placements": {"front": 1, "back": 2}}
+      ]
+    }
+  },
+  "embroidery": {
+    "result": {
+      "product_id": 586,
+      "available_placements": {"embroidery_chest_left": "Left chest"},
+      "printfiles": [{"printfile_id": 3, "width": 1200, "height": 1200, "dpi": 300}],
+      "variant_printfiles": [{"variant_id": 101, "placements": {"embroidery_chest_left": 3}}]
+    }
+  },
+  "template": {
+    "catalog_variant_ids": [102, 101],
+    "placement": "front",
+    "image_url": "https://cdn.example.test/shirt.png",
+    "background_color": null,
+    "template_width": 800,
+    "template_height": 1000,
+    "print_area_width": 300,
+    "print_area_height": 400,
+    "print_area_top": 200,
+    "print_area_left": 250
+  }
+}

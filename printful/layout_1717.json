@@ -1,0 +1,7218 @@
+{
+  "fetched_at": "2026-12-02T21:04:50+00:00",
+  "placements": {
+    "back": [
+      {
+        "dpi": 150,
+        "height": 2400,
+        "height_inches": 16.0,
+        "variant_ids": [
+          15114,
+          15115,
+          15116,
+          15117,
+          15118,
+          15119,
+          15120,
+          15121,
+          15122,
+          15123,
+          15124,
+          15125,
+          15126,
+          15127,
+          15128,
+          15156,
+          15157,
+          15158,
+          15159,
+          15160,
+          15161,
+          15162,
+          15163,
+          15164,
+          15165,
+          15166,
+          15167,
+          15168,
+          15169,
+          15170,
+          15171,
+          15172,
+          15173,
+          15174,
+          15175,
+          15176,
+          15177,
+          15178,
+          15179,
+          15180,
+          15181,
+          15182,
+          15183,
+          15184,
+          15185,
+          15186,
+          15187,
+          15188,
+          15189,
+          15190,
+          15191,
+          15192,
+          15193,
+          15194,
+          15195,
+          16325,
+          16326,
+          16327,
+          16328,
+          16329,
+          16330,
+          16331,
+          16332,
+          16333,
+          16334,
+          16335,
+          16511,
+          16512,
+          16513,
+          16514,
+          16515,
+          16516,
+          16517,
+          16518,
+          16519,
+          16520,
+          16521,
+          16522,
+          16523,
+          16524,
+          16525,
+          16526,
+          16527,
+          16528,
+          16529,
+          16530,
+          16531,
+          16532,
+          16533,
+          16534,
+          16535,
+          16536,
+          16537,
+          16538,
+          16539,
+          16540,
+          16541,
+          16542,
+          16543,
+          16544,
+          16545,
+          16546,
+          16547,
+          16548,
+          16549,
+          16550,
+          16551,
+          16552,
+          17497,
+          17498,
+          17499,
+          17500,
+          17501,
+          17502,
+          17503,
+          17504,
+          17505,
+          17506,
+          17507,
+          17508,
+          17509,
+          17510,
+          17511,
+          17512,
+          17513,
+          17514,
+          17648,
+          17649,
+          17650,
+          17651,
+          17652,
+          17653,
+          17654,
+          17655,
+          17656,
+          17657,
+          17658,
+          17659,
+          17660,
+          17661,
+          17662,
+          17663,
+          17664,
+          17665,
+          17666,
+          17667,
+          17668,
+          17669,
+          17670,
+          17671,
+          17672,
+          17673,
+          17674,
+          17675,
+          17679,
+          17680,
+          17681,
+          17682,
+          17683,
+          17684,
+          17685,
+          17686,
+          17687,
+          17688,
+          17689,
+          17690,
+          17691,
+          17692,
+          17693,
+          17694,
+          17695,
+          17696,
+          17697,
+          17698,
+          17699,
+          17700,
+          17701,
+          17702,
+          17703,
+          17704,
+          17705,
+          17706,
+          17707,
+          17708,
+          17709,
+          17710,
+          17711,
+          17712,
+          17713,
+          21243,
+          21244,
+          21245,
+          21246,
+          21247,
+          21248,
+          21249,
+          21250,
+          21251,
+          21252,
+          21253,
+          21254,
+          21255,
+          21256,
+          21257,
+          21258,
+          21259,
+          21260,
+          21261,
+          21262,
+          21263,
+          21264,
+          21265,
+          21266,
+          21267,
+          21268,
+          21269,
+          21270,
+          21271,
+          21272,
+          21273,
+          21274,
+          21275,
+          21276,
+          21277,
+          21506,
+          21507,
+          21508,
+          21509,
+          21510,
+          21511,
+          21512,
+          21513,
+          21514,
+          21515,
+          21516,
+          21517,
+          21518,
+          21519,
+          21520,
+          21521,
+          21522,
+          21523,
+          21524,
+          21525,
+          21526,
+          21527,
+          21528,
+          21529,
+          21530,
+          21531,
+          21532,
+          21533,
+          21534,
+          21535,
+          21536,
+          21537,
+          21538,
+          21539,
+          21540,
+          21541,
+          21542,
+          21543,
+          21544,
+          21545,
+          21546,
+          21547,
+          21548,
+          21549,
+          21550,
+          21551,
+          21552,
+          21553,
+          21554,
+          21555,
+          21556,
+          21557,
+          21558,
+          21559,
+          21560,
+          21561,
+          21562,
+          21563,
+          21564,
+          21565,
+          21566,
+          21567,
+          21568,
+          22076,
+          22078,
+          22080,
+          22082,
+          22084,
+          22086,
+          22088,
+          22089,
+          22090,
+          22091,
+          22092,
+          22093,
+          22094,
+          22095,
+          22096,
+          22097,
+          22098,
+          22099,
+          22100,
+          22101,
+          22102,
+          22103,
+          22104,
+          22105,
+          22106,
+          22107,
+          22108,
+          22109,
+          52215,
+          52218,
+          52221,
+          52224,
+          52227,
+          52230,
+          52233,
+          52236,
+          52239,
+          52242,
+          52245,
+          52248,
+          52251,
+          52254,
+          52258,
+          52261,
+          52264,
+          52267,
+          52270,
+          52273,
+          52276,
+          52280,
+          52281,
+          52284,
+          52285,
+          52288,
+          52289,
+          52292,
+          52293,
+          52296,
+          52297,
+          52300,
+          52301,
+          52304,
+          52305
+        ],
+        "width": 1800,
+        "width_inches": 12.0
+      }
+    ],
+    "embroidery_chest_left": [
+      {
+        "dpi": 300,
+        "height": 1200,
+        "height_inches": 4.0,
+        "variant_ids": [
+          15114,
+          15115,
+          15116,
+          15117,
+          15118,
+          15119,
+          15120,
+          15121,
+          15122,
+          15123,
+          15124,
+          15125,
+          15126,
+          15127,
+          15128,
+          15156,
+          15157,
+          15158,
+          15159,
+          15160,
+          15161,
+          15162,
+          15163,
+          15164,
+          15165,
+          15166,
+          15167,
+          15168,
+          15169,
+          15170,
+          15171,
+          15172,
+          15173,
+          15174,
+          15175,
+          15176,
+          15177,
+          15178,
+          15179,
+          15180,
+          15181,
+          15182,
+          15183,
+          15184,
+          15185,
+          15186,
+          15187,
+          15188,
+          15189,
+          15190,
+          15191,
+          15192,
+          15193,
+          15194,
+          15195,
+          16325,
+          16326,
+          16327,
+          16328,
+          16329,
+          16330,
+          16331,
+          16332,
+          16333,
+          16334,
+          16335,
+          16511,
+          16512,
+          16513,
+          16514,
+          16515,
+          16516,
+          16517,
+          16518,
+          16519,
+          16520,
+          16521,
+          16522,
+          16523,
+          16524,
+          16525,
+          16526,
+          16527,
+          16528,
+          16529,
+          16530,
+          16531,
+          16532,
+          16533,
+          16534,
+          16535,
+          16536,
+          16537,
+          16538,
+          16539,
+          16540,
+          16541,
+          16542,
+          16543,
+          16544,
+          16545,
+          16546,
+          16547,
+          16548,
+          16549,
+          16550,
+          16551,
+          16552,
+          17497,
+          17498,
+          17499,
+          17500,
+          17501,
+          17502,
+          17503,
+          17504,
+          17505,
+          17506,
+          17507,
+          17508,
+          17509,
+          17510,
+          17511,
+          17512,
+          17513,
+          17514,
+          17648,
+          17649,
+          17650,
+          17651,
+          17652,
+          17653,
+          17654,
+          17655,
+          17656,
+          17657,
+          17658,
+          17659,
+          17660,
+          17661,
+          17662,
+          17663,
+          17664,
+          17665,
+          17666,
+          17667,
+          17668,
+          17669,
+          17670,
+          17671,
+          17672,
+          17673,
+          17674,
+          17675,
+          17679,
+          17680,
+          17681,
+          17682,
+          17683,
+          17684,
+          17685,
+          17686,
+          17687,
+          17688,
+          17689,
+          17690,
+          17691,
+          17692,
+          17693,
+          17694,
+          17695,
+          17696,
+          17697,
+          17698,
+          17699,
+          17700,
+          17701,
+          17702,
+          17703,
+          17704,
+          17705,
+          17706,
+          17707,
+          17708,
+          17709,
+          17710,
+          17711,
+          17712,
+          17713,
+          21243,
+          21244,
+          21245,
+          21246,
+          21247,
+          21248,
+          21249,
+          21250,
+          21251,
+          21252,
+          21253,
+          21254,
+          21255,
+          21256,
+          21257,
+          21258,
+          21259,
+          21260,
+          21261,
+          21262,
+          21263,
+          21264,
+          21265,
+          21266,
+          21267,
+          21268,
+          21269,
+          21270,
+          21271,
+          21272,
+          21273,
+          21274,
+          21275,
+          21276,
+          21277,
+          21506,
+          21507,
+          21508,
+          21509,
+          21510,
+          21511,
+          21512,
+          21513,
+          21514,
+          21515,
+          21516,
+          21517,
+          21518,
+          21519,
+          21520,
+          21521,
+          21522,
+          21523,
+          21524,
+          21525,
+          21526,
+          21527,
+          21528,
+          21529,
+          21530,
+          21531,
+          21532,
+          21533,
+          21534,
+          21535,
+          21536,
+          21537,
+          21538,
+          21539,
+          21540,
+          21541,
+          21542,
+          21543,
+          21544,
+          21545,
+          21546,
+          21547,
+          21548,
+          21549,
+          21550,
+          21551,
+          21552,
+          21553,
+          21554,
+          21555,
+          21556,
+          21557,
+          21558,
+          21559,
+          21560,
+          21561,
+          21562,
+          21563,
+          21564,
+          21565,
+          21566,
+          21567,
+          21568,
+          22076,
+          22078,
+          22080,
+          22082,
+          22084,
+          22086,
+          22088,
+          22089,
+          22090,
+          22091,
+          22092,
+          22093,
+          22094,
+          22095,
+          22096,
+          22097,
+          22098,
+          22099,
+          22100,
+          22101,
+          22102,
+          22103,
+          22104,
+          22105,
+          22106,
+          22107,
+          22108,
+          22109,
+          52215,
+          52218,
+          52221,
+          52224,
+          52227,
+          52230,
+          52233,
+          52236,
+          52239,
+          52242,
+          52245,
+          52248,
+          52251,
+          52254,
+          52258,
+          52261,
+          52264,
+          52267,
+          52270,
+          52273,
+          52276,
+          52280,
+          52281,
+          52284,
+          52285,
+          52288,
+          52289,
+          52292,
+          52293,
+          52296,
+          52297,
+          52300,
+          52301,
+          52304,
+          52305
+        ],
+        "width": 1200,
+        "width_inches": 4.0
+      }
+    ],
+    "front": [
+      {
+        "dpi": 150,
+        "height": 2400,
+        "height_inches": 16.0,
+        "variant_ids": [
+          15114,
+          15115,
+          15116,
+          15117,
+          15118,
+          15119,
+          15120,
+          15121,
+          15122,
+          15123,
+          15124,
+          15125,
+          15126,
+          15127,
+          15128,
+          15156,
+          15157,
+          15158,
+          15159,
+          15160,
+          15161,
+          15162,
+          15163,
+          15164,
+          15165,
+          15166,
+          15167,
+          15168,
+          15169,
+          15170,
+          15171,
+          15172,
+          15173,
+          15174,
+          15175,
+          15176,
+          15177,
+          15178,
+          15179,
+          15180,
+          15181,
+          15182,
+          15183,
+          15184,
+          15185,
+          15186,
+          15187,
+          15188,
+          15189,
+          15190,
+          15191,
+          15192,
+          15193,
+          15194,
+          15195,
+          16325,
+          16326,
+          16327,
+          16328,
+          16329,
+          16330,
+          16331,
+          16332,
+          16333,
+          16334,
+          16335,
+          16511,
+          16512,
+          16513,
+          16514,
+          16515,
+          16516,
+          16517,
+          16518,
+          16519,
+          16520,
+          16521,
+          16522,
+          16523,
+          16524,
+          16525,
+          16526,
+          16527,
+          16528,
+          16529,
+          16530,
+          16531,
+          16532,
+          16533,
+          16534,
+          16535,
+          16536,
+          16537,
+          16538,
+          16539,
+          16540,
+          16541,
+          16542,
+          16543,
+          16544,
+          16545,
+          16546,
+          16547,
+          16548,
+          16549,
+          16550,
+          16551,
+          16552,
+          17497,
+          17498,
+          17499,
+          17500,
+          17501,
+          17502,
+          17503,
+          17504,
+          17505,
+          17506,
+          17507,
+          17508,
+          17509,
+          17510,
+          17511,
+          17512,
+          17513,
+          17514,
+          17648,
+          17649,
+          17650,
+          17651,
+          17652,
+          17653,
+          17654,
+          17655,
+          17656,
+          17657,
+          17658,
+          17659,
+          17660,
+          17661,
+          17662,
+          17663,
+          17664,
+          17665,
+          17666,
+          17667,
+          17668,
+          17669,
+          17670,
+          17671,
+          17672,
+          17673,
+          17674,
+          17675,
+          17679,
+          17680,
+          17681,
+          17682,
+          17683,
+          17684,
+          17685,
+          17686,
+          17687,
+          17688,
+          17689,
+          17690,
+          17691,
+          17692,
+          17693,
+          17694,
+          17695,
+          17696,
+          17697,
+          17698,
+          17699,
+          17700,
+          17701,
+          17702,
+          17703,
+          17704,
+          17705,
+          17706,
+          17707,
+          17708,
+          17709,
+          17710,
+          17711,
+          17712,
+          17713,
+          21243,
+          21244,
+          21245,
+          21246,
+          21247,
+          21248,
+          21249,
+          21250,
+          21251,
+          21252,
+          21253,
+          21254,
+          21255,
+          21256,
+          21257,
+          21258,
+          21259,
+          21260,
+          21261,
+          21262,
+          21263,
+          21264,
+          21265,
+          21266,
+          21267,
+          21268,
+          21269,
+          21270,
+          21271,
+          21272,
+          21273,
+          21274,
+          21275,
+          21276,
+          21277,
+          21506,
+          21507,
+          21508,
+          21509,
+          21510,
+          21511,
+          21512,
+          21513,
+          21514,
+          21515,
+          21516,
+          21517,
+          21518,
+          21519,
+          21520,
+          21521,
+          21522,
+          21523,
+          21524,
+          21525,
+          21526,
+          21527,
+          21528,
+          21529,
+          21530,
+          21531,
+          21532,
+          21533,
+          21534,
+          21535,
+          21536,
+          21537,
+          21538,
+          21539,
+          21540,
+          21541,
+          21542,
+          21543,
+          21544,
+          21545,
+          21546,
+          21547,
+          21548,
+          21549,
+          21550,
+          21551,
+          21552,
+          21553,
+          21554,
+          21555,
+          21556,
+          21557,
+          21558,
+          21559,
+          21560,
+          21561,
+          21562,
+          21563,
+          21564,
+          21565,
+          21566,
+          21567,
+          21568,
+          22076,
+          22078,
+          22080,
+          22082,
+          22084,
+          22086,
+          22088,
+          22089,
+          22090,
+          22091,
+          22092,
+          22093,
+          22094,
+          22095,
+          22096,
+          22097,
+          22098,
+          22099,
+          22100,
+          22101,
+          22102,
+          22103,
+          22104,
+          22105,
+          22106,
+          22107,
+          22108,
+          22109,
+          52215,
+          52218,
+          52221,
+          52224,
+          52227,
+          52230,
+          52233,
+          52236,
+          52239,
+          52242,
+          52245,
+          52248,
+          52251,
+          52254,
+          52258,
+          52261,
+          52264,
+          52267,
+          52270,
+          52273,
+          52276,
+          52280,
+          52281,
+          52284,
+          52285,
+          52288,
+          52289,
+          52292,
+          52293,
+          52296,
+          52297,
+          52300,
+          52301,
+          52304,
+          52305
+        ],
+        "width": 1800,
+        "width_inches": 12.0
+      }
+    ]
+  },
+  "product_id": 586,
+  "product_name": "Unisex Garment-Dyed Heavyweight T-Shirt | Comfort Colors 1717",
+  "templates": [
+    {
+      "background_color": "#1b1b1c",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/back/05_cc1717_ghost_back_base_whitebg.png?v=1787740739",
+      "placement": "back",
+      "print_area_height": 1432,
+      "print_area_left": 950,
+      "print_area_top": 295,
+      "print_area_width": 1074,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        15114,
+        15115,
+        15116,
+        15117,
+        15118,
+        16326,
+        17500
+      ]
+    },
+    {
+      "background_color": "#1b1b1c",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/embroidery/front/05_cc1717_ghost_emb_front_base_whitebg.png?v=1787740269",
+      "placement": "embroidery_chest_left",
+      "print_area_height": 586,
+      "print_area_left": 1813,
+      "print_area_top": 991,
+      "print_area_width": 586,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        15114,
+        15115,
+        15116,
+        15117,
+        15118,
+        16326,
+        17500
+      ]
+    },
+    {
+      "background_color": "#1b1b1c",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/front/05_cc1717_ghost_front_base_whitebg.png?v=1787740517",
+      "placement": "front",
+      "print_area_height": 1432,
+      "print_area_left": 958,
+      "print_area_top": 473,
+      "print_area_width": 1074,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        15114,
+        15115,
+        15116,
+        15117,
+        15118,
+        16326,
+        17500
+      ]
+    },
+    {
+      "background_color": "#1b1b1c",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/front/05_cc1717_ghost_front_base_whitebg.png?v=1787740518",
+      "placement": "embroidery_chest_left",
+      "print_area_height": 358,
+      "print_area_left": 1674,
+      "print_area_top": 602,
+      "print_area_width": 358,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        15114,
+        15115,
+        15116,
+        15117,
+        15118,
+        16326,
+        17500
+      ]
+    },
+    {
+      "background_color": "#1e2c4a",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/back/05_cc1717_ghost_back_base_whitebg.png?v=1787740739",
+      "placement": "back",
+      "print_area_height": 1432,
+      "print_area_left": 950,
+      "print_area_top": 295,
+      "print_area_width": 1074,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        15181,
+        15182,
+        15183,
+        15184,
+        15185,
+        16332,
+        17499
+      ]
+    },
+    {
+      "background_color": "#1e2c4a",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/embroidery/front/05_cc1717_ghost_emb_front_base_whitebg.png?v=1787740269",
+      "placement": "embroidery_chest_left",
+      "print_area_height": 586,
+      "print_area_left": 1813,
+      "print_area_top": 991,
+      "print_area_width": 586,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        15181,
+        15182,
+        15183,
+        15184,
+        15185,
+        16332,
+        17499
+      ]
+    },
+    {
+      "background_color": "#1e2c4a",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/front/05_cc1717_ghost_front_base_whitebg.png?v=1787740517",
+      "placement": "front",
+      "print_area_height": 1432,
+      "print_area_left": 958,
+      "print_area_top": 473,
+      "print_area_width": 1074,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        15181,
+        15182,
+        15183,
+        15184,
+        15185,
+        16332,
+        17499
+      ]
+    },
+    {
+      "background_color": "#1e2c4a",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/front/05_cc1717_ghost_front_base_whitebg.png?v=1787740518",
+      "placement": "embroidery_chest_left",
+      "print_area_height": 358,
+      "print_area_left": 1674,
+      "print_area_top": 602,
+      "print_area_width": 358,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        15181,
+        15182,
+        15183,
+        15184,
+        15185,
+        16332,
+        17499
+      ]
+    },
+    {
+      "background_color": "#306d6e",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/back/05_cc1717_ghost_back_base_whitebg.png?v=1787740739",
+      "placement": "back",
+      "print_area_height": 1432,
+      "print_area_left": 950,
+      "print_area_top": 295,
+      "print_area_width": 1074,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        52258,
+        52261,
+        52264,
+        52267,
+        52270,
+        52273,
+        52276
+      ]
+    },
+    {
+      "background_color": "#306d6e",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/embroidery/front/05_cc1717_ghost_emb_front_base_whitebg.png?v=1787740270",
+      "placement": "embroidery_chest_left",
+      "print_area_height": 586,
+      "print_area_left": 1813,
+      "print_area_top": 991,
+      "print_area_width": 586,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        52258,
+        52261,
+        52264,
+        52267,
+        52270,
+        52273,
+        52276
+      ]
+    },
+    {
+      "background_color": "#306d6e",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/front/05_cc1717_ghost_front_base_whitebg.png?v=1787740517",
+      "placement": "front",
+      "print_area_height": 1432,
+      "print_area_left": 958,
+      "print_area_top": 473,
+      "print_area_width": 1074,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        52258,
+        52261,
+        52264,
+        52267,
+        52270,
+        52273,
+        52276
+      ]
+    },
+    {
+      "background_color": "#306d6e",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/front/05_cc1717_ghost_front_base_whitebg.png?v=1787740518",
+      "placement": "embroidery_chest_left",
+      "print_area_height": 358,
+      "print_area_left": 1674,
+      "print_area_top": 602,
+      "print_area_width": 358,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        52258,
+        52261,
+        52264,
+        52267,
+        52270,
+        52273,
+        52276
+      ]
+    },
+    {
+      "background_color": "#3a4e63",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/back/05_cc1717_ghost_back_base_whitebg.png?v=1787740739",
+      "placement": "back",
+      "print_area_height": 1432,
+      "print_area_left": 950,
+      "print_area_top": 295,
+      "print_area_width": 1074,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        21541,
+        21542,
+        21543,
+        21544,
+        21545,
+        21546,
+        21547
+      ]
+    },
+    {
+      "background_color": "#3a4e63",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/embroidery/front/05_cc1717_ghost_emb_front_base_whitebg.png?v=1787740269",
+      "placement": "embroidery_chest_left",
+      "print_area_height": 586,
+      "print_area_left": 1813,
+      "print_area_top": 991,
+      "print_area_width": 586,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        21541,
+        21542,
+        21543,
+        21544,
+        21545,
+        21546,
+        21547
+      ]
+    },
+    {
+      "background_color": "#3a4e63",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/front/05_cc1717_ghost_front_base_whitebg.png?v=1787740517",
+      "placement": "front",
+      "print_area_height": 1432,
+      "print_area_left": 958,
+      "print_area_top": 473,
+      "print_area_width": 1074,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        21541,
+        21542,
+        21543,
+        21544,
+        21545,
+        21546,
+        21547
+      ]
+    },
+    {
+      "background_color": "#3a4e63",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/front/05_cc1717_ghost_front_base_whitebg.png?v=1787740518",
+      "placement": "embroidery_chest_left",
+      "print_area_height": 358,
+      "print_area_left": 1674,
+      "print_area_top": 602,
+      "print_area_width": 358,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        21541,
+        21542,
+        21543,
+        21544,
+        21545,
+        21546,
+        21547
+      ]
+    },
+    {
+      "background_color": "#3e3737",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/back/05_cc1717_ghost_back_base_whitebg.png?v=1787740739",
+      "placement": "back",
+      "print_area_height": 1432,
+      "print_area_left": 950,
+      "print_area_top": 295,
+      "print_area_width": 1074,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        21264,
+        21265,
+        21266,
+        21267,
+        21268,
+        21269,
+        21270
+      ]
+    },
+    {
+      "background_color": "#3e3737",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/embroidery/front/05_cc1717_ghost_emb_front_base_whitebg.png?v=1787740269",
+      "placement": "embroidery_chest_left",
+      "print_area_height": 586,
+      "print_area_left": 1813,
+      "print_area_top": 991,
+      "print_area_width": 586,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        21264,
+        21265,
+        21266,
+        21267,
+        21268,
+        21269,
+        21270
+      ]
+    },
+    {
+      "background_color": "#3e3737",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/front/05_cc1717_ghost_front_base_whitebg.png?v=1787740517",
+      "placement": "front",
+      "print_area_height": 1432,
+      "print_area_left": 958,
+      "print_area_top": 473,
+      "print_area_width": 1074,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        21264,
+        21265,
+        21266,
+        21267,
+        21268,
+        21269,
+        21270
+      ]
+    },
+    {
+      "background_color": "#3e3737",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/front/05_cc1717_ghost_front_base_whitebg.png?v=1787740518",
+      "placement": "embroidery_chest_left",
+      "print_area_height": 358,
+      "print_area_left": 1674,
+      "print_area_top": 602,
+      "print_area_width": 358,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        21264,
+        21265,
+        21266,
+        21267,
+        21268,
+        21269,
+        21270
+      ]
+    },
+    {
+      "background_color": "#424150",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/back/05_cc1717_ghost_back_base_whitebg.png?v=1787740739",
+      "placement": "back",
+      "print_area_height": 1432,
+      "print_area_left": 950,
+      "print_area_top": 295,
+      "print_area_width": 1074,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        21555,
+        21556,
+        21557,
+        21558,
+        21559,
+        21560,
+        21561
+      ]
+    },
+    {
+      "background_color": "#424150",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/embroidery/front/05_cc1717_ghost_emb_front_transparentlabel_base_whitebg.png?v=1787740269",
+      "placement": "embroidery_chest_left",
+      "print_area_height": 586,
+      "print_area_left": 1813,
+      "print_area_top": 991,
+      "print_area_width": 586,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        21555,
+        21556,
+        21557,
+        21558,
+        21559,
+        21560,
+        21561
+      ]
+    },
+    {
+      "background_color": "#424150",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/front/05_cc1717_ghost_front_transparentlabel_base_whitebg.png?v=1787740517",
+      "placement": "front",
+      "print_area_height": 1432,
+      "print_area_left": 958,
+      "print_area_top": 473,
+      "print_area_width": 1074,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        21555,
+        21556,
+        21557,
+        21558,
+        21559,
+        21560,
+        21561
+      ]
+    },
+    {
+      "background_color": "#424150",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/front/05_cc1717_ghost_front_transparentlabel_base_whitebg.png?v=1787740518",
+      "placement": "embroidery_chest_left",
+      "print_area_height": 358,
+      "print_area_left": 1674,
+      "print_area_top": 602,
+      "print_area_width": 358,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        21555,
+        21556,
+        21557,
+        21558,
+        21559,
+        21560,
+        21561
+      ]
+    },
+    {
+      "background_color": "#49482e",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/back/05_cc1717_ghost_back_base_whitebg.png?v=1787740739",
+      "placement": "back",
+      "print_area_height": 1432,
+      "print_area_left": 950,
+      "print_area_top": 295,
+      "print_area_width": 1074,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        21562,
+        21563,
+        21564,
+        21565,
+        21566,
+        21567,
+        21568
+      ]
+    },
+    {
+      "background_color": "#49482e",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/embroidery/front/05_cc1717_ghost_emb_front_transparentlabel_base_whitebg.png?v=1787740269",
+      "placement": "embroidery_chest_left",
+      "print_area_height": 586,
+      "print_area_left": 1813,
+      "print_area_top": 991,
+      "print_area_width": 586,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        21562,
+        21563,
+        21564,
+        21565,
+        21566,
+        21567,
+        21568
+      ]
+    },
+    {
+      "background_color": "#49482e",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/front/05_cc1717_ghost_front_transparentlabel_base_whitebg.png?v=1787740517",
+      "placement": "front",
+      "print_area_height": 1432,
+      "print_area_left": 958,
+      "print_area_top": 473,
+      "print_area_width": 1074,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        21562,
+        21563,
+        21564,
+        21565,
+        21566,
+        21567,
+        21568
+      ]
+    },
+    {
+      "background_color": "#49482e",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/front/05_cc1717_ghost_front_transparentlabel_base_whitebg.png?v=1787740518",
+      "placement": "embroidery_chest_left",
+      "print_area_height": 358,
+      "print_area_left": 1674,
+      "print_area_top": 602,
+      "print_area_width": 358,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        21562,
+        21563,
+        21564,
+        21565,
+        21566,
+        21567,
+        21568
+      ]
+    },
+    {
+      "background_color": "#4F5232",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/back/05_cc1717_ghost_back_base_whitebg.png?v=1787740739",
+      "placement": "back",
+      "print_area_height": 1432,
+      "print_area_left": 950,
+      "print_area_top": 295,
+      "print_area_width": 1074,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        22103,
+        22104,
+        22105,
+        22106,
+        22107,
+        22108,
+        22109
+      ]
+    },
+    {
+      "background_color": "#4F5232",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/embroidery/front/05_cc1717_ghost_emb_front_transparentlabel_base_whitebg.png?v=1787740269",
+      "placement": "embroidery_chest_left",
+      "print_area_height": 586,
+      "print_area_left": 1813,
+      "print_area_top": 991,
+      "print_area_width": 586,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        22103,
+        22104,
+        22105,
+        22106,
+        22107,
+        22108,
+        22109
+      ]
+    },
+    {
+      "background_color": "#4F5232",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/front/05_cc1717_ghost_front_transparentlabel_base_whitebg.png?v=1787740517",
+      "placement": "front",
+      "print_area_height": 1432,
+      "print_area_left": 958,
+      "print_area_top": 473,
+      "print_area_width": 1074,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        22103,
+        22104,
+        22105,
+        22106,
+        22107,
+        22108,
+        22109
+      ]
+    },
+    {
+      "background_color": "#4F5232",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/front/05_cc1717_ghost_front_transparentlabel_base_whitebg.png?v=1787740518",
+      "placement": "embroidery_chest_left",
+      "print_area_height": 358,
+      "print_area_left": 1674,
+      "print_area_top": 602,
+      "print_area_width": 358,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        22103,
+        22104,
+        22105,
+        22106,
+        22107,
+        22108,
+        22109
+      ]
+    },
+    {
+      "background_color": "#4c6151",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/back/05_cc1717_ghost_back_base_whitebg.png?v=1787740739",
+      "placement": "back",
+      "print_area_height": 1432,
+      "print_area_left": 950,
+      "print_area_top": 295,
+      "print_area_width": 1074,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        17686,
+        17687,
+        17688,
+        17689,
+        17690,
+        17691,
+        17692
+      ]
+    },
+    {
+      "background_color": "#4c6151",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/embroidery/front/05_cc1717_ghost_emb_front_base_whitebg.png?v=1787740269",
+      "placement": "embroidery_chest_left",
+      "print_area_height": 586,
+      "print_area_left": 1813,
+      "print_area_top": 991,
+      "print_area_width": 586,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        17686,
+        17687,
+        17688,
+        17689,
+        17690,
+        17691,
+        17692
+      ]
+    },
+    {
+      "background_color": "#4c6151",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/front/05_cc1717_ghost_front_base_whitebg.png?v=1787740517",
+      "placement": "front",
+      "print_area_height": 1432,
+      "print_area_left": 958,
+      "print_area_top": 473,
+      "print_area_width": 1074,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        17686,
+        17687,
+        17688,
+        17689,
+        17690,
+        17691,
+        17692
+      ]
+    },
+    {
+      "background_color": "#4c6151",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/front/05_cc1717_ghost_front_base_whitebg.png?v=1787740518",
+      "placement": "embroidery_chest_left",
+      "print_area_height": 358,
+      "print_area_left": 1674,
+      "print_area_top": 602,
+      "print_area_width": 358,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        17686,
+        17687,
+        17688,
+        17689,
+        17690,
+        17691,
+        17692
+      ]
+    },
+    {
+      "background_color": "#5068AB",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/back/05_cc1717_ghost_back_base_whitebg.png?v=1787740739",
+      "local_path": "static/printful-templates/410f60a32031ea80e9b0712d8b7ea962a720daeb4e8ce9a4f050d5c6b57e440e.png",
+      "placement": "back",
+      "print_area_height": 1432,
+      "print_area_left": 950,
+      "print_area_top": 295,
+      "print_area_width": 1074,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        22076,
+        22078,
+        22080,
+        22082,
+        22084,
+        22086,
+        22088
+      ]
+    },
+    {
+      "background_color": "#5068AB",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/embroidery/front/05_cc1717_ghost_emb_front_base_whitebg.png?v=1787740269",
+      "local_path": "static/printful-templates/905c3a8cc5e922ca10ce6ea44ff26d34976cf14ed5e2a7ed59c2482e2902c7fa.png",
+      "placement": "embroidery_chest_left",
+      "print_area_height": 586,
+      "print_area_left": 1813,
+      "print_area_top": 991,
+      "print_area_width": 586,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        22076,
+        22078,
+        22080,
+        22082,
+        22084,
+        22086,
+        22088
+      ]
+    },
+    {
+      "background_color": "#5068AB",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/front/05_cc1717_ghost_front_base_whitebg.png?v=1787740517",
+      "local_path": "static/printful-templates/a0979c34d803afcfc3cb54d1d24b11902cc8c06945d72919db6eae5d61bf6dec.png",
+      "placement": "front",
+      "print_area_height": 1432,
+      "print_area_left": 958,
+      "print_area_top": 473,
+      "print_area_width": 1074,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        22076,
+        22078,
+        22080,
+        22082,
+        22084,
+        22086,
+        22088
+      ]
+    },
+    {
+      "background_color": "#5068AB",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/front/05_cc1717_ghost_front_base_whitebg.png?v=1787740518",
+      "local_path": "static/printful-templates/a0979c34d803afcfc3cb54d1d24b11902cc8c06945d72919db6eae5d61bf6dec.png",
+      "placement": "embroidery_chest_left",
+      "print_area_height": 358,
+      "print_area_left": 1674,
+      "print_area_top": 602,
+      "print_area_width": 358,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        22076,
+        22078,
+        22080,
+        22082,
+        22084,
+        22086,
+        22088
+      ]
+    },
+    {
+      "background_color": "#514f4c",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/back/05_cc1717_ghost_back_base_whitebg.png?v=1787740739",
+      "placement": "back",
+      "print_area_height": 1432,
+      "print_area_left": 950,
+      "print_area_top": 295,
+      "print_area_width": 1074,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        17693,
+        17694,
+        17695,
+        17696,
+        17697,
+        17698,
+        17699
+      ]
+    },
+    {
+      "background_color": "#514f4c",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/embroidery/front/05_cc1717_ghost_emb_front_base_whitebg.png?v=1787740269",
+      "placement": "embroidery_chest_left",
+      "print_area_height": 586,
+      "print_area_left": 1813,
+      "print_area_top": 991,
+      "print_area_width": 586,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        17693,
+        17694,
+        17695,
+        17696,
+        17697,
+        17698,
+        17699
+      ]
+    },
+    {
+      "background_color": "#514f4c",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/front/05_cc1717_ghost_front_base_whitebg.png?v=1787740517",
+      "placement": "front",
+      "print_area_height": 1432,
+      "print_area_left": 958,
+      "print_area_top": 473,
+      "print_area_width": 1074,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        17693,
+        17694,
+        17695,
+        17696,
+        17697,
+        17698,
+        17699
+      ]
+    },
+    {
+      "background_color": "#514f4c",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/front/05_cc1717_ghost_front_base_whitebg.png?v=1787740518",
+      "placement": "embroidery_chest_left",
+      "print_area_height": 358,
+      "print_area_left": 1674,
+      "print_area_top": 602,
+      "print_area_width": 358,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        17693,
+        17694,
+        17695,
+        17696,
+        17697,
+        17698,
+        17699
+      ]
+    },
+    {
+      "background_color": "#565a67",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/back/05_cc1717_ghost_back_base_whitebg.png?v=1787740739",
+      "placement": "back",
+      "print_area_height": 1432,
+      "print_area_left": 950,
+      "print_area_top": 295,
+      "print_area_width": 1074,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        21520,
+        21521,
+        21522,
+        21523,
+        21524,
+        21525,
+        21526
+      ]
+    },
+    {
+      "background_color": "#565a67",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/embroidery/front/05_cc1717_ghost_emb_front_transparentlabel_base_whitebg.png?v=1787740269",
+      "placement": "embroidery_chest_left",
+      "print_area_height": 586,
+      "print_area_left": 1813,
+      "print_area_top": 991,
+      "print_area_width": 586,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        21520,
+        21521,
+        21522,
+        21523,
+        21524,
+        21525,
+        21526
+      ]
+    },
+    {
+      "background_color": "#565a67",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/front/05_cc1717_ghost_front_transparentlabel_base_whitebg.png?v=1787740517",
+      "placement": "front",
+      "print_area_height": 1432,
+      "print_area_left": 958,
+      "print_area_top": 473,
+      "print_area_width": 1074,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        21520,
+        21521,
+        21522,
+        21523,
+        21524,
+        21525,
+        21526
+      ]
+    },
+    {
+      "background_color": "#565a67",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/front/05_cc1717_ghost_front_transparentlabel_base_whitebg.png?v=1787740518",
+      "placement": "embroidery_chest_left",
+      "print_area_height": 358,
+      "print_area_left": 1674,
+      "print_area_top": 602,
+      "print_area_width": 358,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        21520,
+        21521,
+        21522,
+        21523,
+        21524,
+        21525,
+        21526
+      ]
+    },
+    {
+      "background_color": "#608267",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/back/05_cc1717_ghost_back_base_whitebg.png?v=1787740739",
+      "placement": "back",
+      "print_area_height": 1432,
+      "print_area_left": 950,
+      "print_area_top": 295,
+      "print_area_width": 1074,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        16535,
+        16536,
+        16537,
+        16538,
+        16539,
+        16540,
+        17510
+      ]
+    },
+    {
+      "background_color": "#608267",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/embroidery/front/05_cc1717_ghost_emb_front_transparentlabel_base_whitebg.png?v=1787740269",
+      "placement": "embroidery_chest_left",
+      "print_area_height": 586,
+      "print_area_left": 1813,
+      "print_area_top": 991,
+      "print_area_width": 586,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        16535,
+        16536,
+        16537,
+        16538,
+        16539,
+        16540,
+        17510
+      ]
+    },
+    {
+      "background_color": "#608267",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/front/05_cc1717_ghost_front_transparentlabel_base_whitebg.png?v=1787740517",
+      "placement": "front",
+      "print_area_height": 1432,
+      "print_area_left": 958,
+      "print_area_top": 473,
+      "print_area_width": 1074,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        16535,
+        16536,
+        16537,
+        16538,
+        16539,
+        16540,
+        17510
+      ]
+    },
+    {
+      "background_color": "#608267",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/front/05_cc1717_ghost_front_transparentlabel_base_whitebg.png?v=1787740518",
+      "placement": "embroidery_chest_left",
+      "print_area_height": 358,
+      "print_area_left": 1674,
+      "print_area_top": 602,
+      "print_area_width": 358,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        16535,
+        16536,
+        16537,
+        16538,
+        16539,
+        16540,
+        17510
+      ]
+    },
+    {
+      "background_color": "#644E6D",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/back/05_cc1717_ghost_back_base_whitebg.png?v=1787740739",
+      "placement": "back",
+      "print_area_height": 1432,
+      "print_area_left": 950,
+      "print_area_top": 295,
+      "print_area_width": 1074,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        22096,
+        22097,
+        22098,
+        22099,
+        22100,
+        22101,
+        22102
+      ]
+    },
+    {
+      "background_color": "#644E6D",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/embroidery/front/05_cc1717_ghost_emb_front_transparentlabel_base_whitebg.png?v=1787740269",
+      "placement": "embroidery_chest_left",
+      "print_area_height": 586,
+      "print_area_left": 1813,
+      "print_area_top": 991,
+      "print_area_width": 586,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        22096,
+        22097,
+        22098,
+        22099,
+        22100,
+        22101,
+        22102
+      ]
+    },
+    {
+      "background_color": "#644E6D",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/front/05_cc1717_ghost_front_transparentlabel_base_whitebg.png?v=1787740517",
+      "placement": "front",
+      "print_area_height": 1432,
+      "print_area_left": 958,
+      "print_area_top": 473,
+      "print_area_width": 1074,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        22096,
+        22097,
+        22098,
+        22099,
+        22100,
+        22101,
+        22102
+      ]
+    },
+    {
+      "background_color": "#644E6D",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/front/05_cc1717_ghost_front_transparentlabel_base_whitebg.png?v=1787740518",
+      "placement": "embroidery_chest_left",
+      "print_area_height": 358,
+      "print_area_left": 1674,
+      "print_area_top": 602,
+      "print_area_width": 358,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        22096,
+        22097,
+        22098,
+        22099,
+        22100,
+        22101,
+        22102
+      ]
+    },
+    {
+      "background_color": "#69a999",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/back/05_cc1717_ghost_back_base_whitebg.png?v=1787740739",
+      "placement": "back",
+      "print_area_height": 1432,
+      "print_area_left": 950,
+      "print_area_top": 295,
+      "print_area_width": 1074,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        16529,
+        16530,
+        16531,
+        16532,
+        16533,
+        16534,
+        17514
+      ]
+    },
+    {
+      "background_color": "#69a999",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/embroidery/front/05_cc1717_ghost_emb_front_base_whitebg.png?v=1787740269",
+      "placement": "embroidery_chest_left",
+      "print_area_height": 586,
+      "print_area_left": 1813,
+      "print_area_top": 991,
+      "print_area_width": 586,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        16529,
+        16530,
+        16531,
+        16532,
+        16533,
+        16534,
+        17514
+      ]
+    },
+    {
+      "background_color": "#69a999",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/front/05_cc1717_ghost_front_base_whitebg.png?v=1787740517",
+      "placement": "front",
+      "print_area_height": 1432,
+      "print_area_left": 958,
+      "print_area_top": 473,
+      "print_area_width": 1074,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        16529,
+        16530,
+        16531,
+        16532,
+        16533,
+        16534,
+        17514
+      ]
+    },
+    {
+      "background_color": "#69a999",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/front/05_cc1717_ghost_front_base_whitebg.png?v=1787740518",
+      "placement": "embroidery_chest_left",
+      "print_area_height": 358,
+      "print_area_left": 1674,
+      "print_area_top": 602,
+      "print_area_width": 358,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        16529,
+        16530,
+        16531,
+        16532,
+        16533,
+        16534,
+        17514
+      ]
+    },
+    {
+      "background_color": "#6b7053",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/back/05_cc1717_ghost_back_base_whitebg.png?v=1787740739",
+      "local_path": "static/printful-templates/410f60a32031ea80e9b0712d8b7ea962a720daeb4e8ce9a4f050d5c6b57e440e.png",
+      "placement": "back",
+      "print_area_height": 1432,
+      "print_area_left": 950,
+      "print_area_top": 295,
+      "print_area_width": 1074,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        17700,
+        17701,
+        17702,
+        17703,
+        17704,
+        17705,
+        17706
+      ]
+    },
+    {
+      "background_color": "#6b7053",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/embroidery/front/05_cc1717_ghost_emb_front_base_whitebg.png?v=1787740269",
+      "local_path": "static/printful-templates/905c3a8cc5e922ca10ce6ea44ff26d34976cf14ed5e2a7ed59c2482e2902c7fa.png",
+      "placement": "embroidery_chest_left",
+      "print_area_height": 586,
+      "print_area_left": 1813,
+      "print_area_top": 991,
+      "print_area_width": 586,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        17700,
+        17701,
+        17702,
+        17703,
+        17704,
+        17705,
+        17706
+      ]
+    },
+    {
+      "background_color": "#6b7053",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/front/05_cc1717_ghost_front_base_whitebg.png?v=1787740517",
+      "local_path": "static/printful-templates/a0979c34d803afcfc3cb54d1d24b11902cc8c06945d72919db6eae5d61bf6dec.png",
+      "placement": "front",
+      "print_area_height": 1432,
+      "print_area_left": 958,
+      "print_area_top": 473,
+      "print_area_width": 1074,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        17700,
+        17701,
+        17702,
+        17703,
+        17704,
+        17705,
+        17706
+      ]
+    },
+    {
+      "background_color": "#6b7053",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/front/05_cc1717_ghost_front_base_whitebg.png?v=1787740518",
+      "local_path": "static/printful-templates/a0979c34d803afcfc3cb54d1d24b11902cc8c06945d72919db6eae5d61bf6dec.png",
+      "placement": "embroidery_chest_left",
+      "print_area_height": 358,
+      "print_area_left": 1674,
+      "print_area_top": 602,
+      "print_area_width": 358,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        17700,
+        17701,
+        17702,
+        17703,
+        17704,
+        17705,
+        17706
+      ]
+    },
+    {
+      "background_color": "#707e8d",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/back/05_cc1717_ghost_back_base_whitebg.png?v=1787740739",
+      "placement": "back",
+      "print_area_height": 1432,
+      "print_area_left": 950,
+      "print_area_top": 295,
+      "print_area_width": 1074,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        16511,
+        16512,
+        16513,
+        16514,
+        16515,
+        16516,
+        17506
+      ]
+    },
+    {
+      "background_color": "#707e8d",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/embroidery/front/05_cc1717_ghost_emb_front_base_whitebg.png?v=1787740269",
+      "placement": "embroidery_chest_left",
+      "print_area_height": 586,
+      "print_area_left": 1813,
+      "print_area_top": 991,
+      "print_area_width": 586,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        16511,
+        16512,
+        16513,
+        16514,
+        16515,
+        16516,
+        17506
+      ]
+    },
+    {
+      "background_color": "#707e8d",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/front/05_cc1717_ghost_front_base_whitebg.png?v=1787740517",
+      "placement": "front",
+      "print_area_height": 1432,
+      "print_area_left": 958,
+      "print_area_top": 473,
+      "print_area_width": 1074,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        16511,
+        16512,
+        16513,
+        16514,
+        16515,
+        16516,
+        17506
+      ]
+    },
+    {
+      "background_color": "#707e8d",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/front/05_cc1717_ghost_front_base_whitebg.png?v=1787740518",
+      "placement": "embroidery_chest_left",
+      "print_area_height": 358,
+      "print_area_left": 1674,
+      "print_area_top": 602,
+      "print_area_width": 358,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        16511,
+        16512,
+        16513,
+        16514,
+        16515,
+        16516,
+        17506
+      ]
+    },
+    {
+      "background_color": "#7888d2",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/back/05_cc1717_ghost_back_base_whitebg.png?v=1791529132",
+      "placement": "back",
+      "print_area_height": 1432,
+      "print_area_left": 950,
+      "print_area_top": 295,
+      "print_area_width": 1074,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        15171,
+        15172,
+        15173,
+        15174,
+        15175,
+        16329,
+        17498
+      ]
+    },
+    {
+      "background_color": "#7888d2",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/embroidery/front/05_cc1717_ghost_emb_front_base_whitebg.png?v=1791529132",
+      "placement": "embroidery_chest_left",
+      "print_area_height": 586,
+      "print_area_left": 1813,
+      "print_area_top": 991,
+      "print_area_width": 586,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        15171,
+        15172,
+        15173,
+        15174,
+        15175,
+        16329,
+        17498
+      ]
+    },
+    {
+      "background_color": "#7888d2",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/front/05_cc1717_ghost_front_base_whitebg.png?v=1791529132",
+      "placement": "embroidery_chest_left",
+      "print_area_height": 358,
+      "print_area_left": 1674,
+      "print_area_top": 602,
+      "print_area_width": 358,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        15171,
+        15172,
+        15173,
+        15174,
+        15175,
+        16329,
+        17498
+      ]
+    },
+    {
+      "background_color": "#7888d2",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/front/05_cc1717_ghost_front_base_whitebg.png?v=1791529132",
+      "placement": "front",
+      "print_area_height": 1432,
+      "print_area_left": 958,
+      "print_area_top": 473,
+      "print_area_width": 1074,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        15171,
+        15172,
+        15173,
+        15174,
+        15175,
+        16329,
+        17498
+      ]
+    },
+    {
+      "background_color": "#7a9096",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/back/05_cc1717_ghost_back_base_whitebg.png?v=1787740739",
+      "local_path": "static/printful-templates/410f60a32031ea80e9b0712d8b7ea962a720daeb4e8ce9a4f050d5c6b57e440e.png",
+      "placement": "back",
+      "print_area_height": 1432,
+      "print_area_left": 950,
+      "print_area_top": 295,
+      "print_area_width": 1074,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        16517,
+        16518,
+        16519,
+        16520,
+        16521,
+        16522,
+        17504
+      ]
+    },
+    {
+      "background_color": "#7a9096",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/embroidery/front/05_cc1717_ghost_emb_front_base_whitebg.png?v=1787740269",
+      "local_path": "static/printful-templates/905c3a8cc5e922ca10ce6ea44ff26d34976cf14ed5e2a7ed59c2482e2902c7fa.png",
+      "placement": "embroidery_chest_left",
+      "print_area_height": 586,
+      "print_area_left": 1813,
+      "print_area_top": 991,
+      "print_area_width": 586,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        16517,
+        16518,
+        16519,
+        16520,
+        16521,
+        16522,
+        17504
+      ]
+    },
+    {
+      "background_color": "#7a9096",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/front/05_cc1717_ghost_front_base_whitebg.png?v=1787740517",
+      "local_path": "static/printful-templates/a0979c34d803afcfc3cb54d1d24b11902cc8c06945d72919db6eae5d61bf6dec.png",
+      "placement": "front",
+      "print_area_height": 1432,
+      "print_area_left": 958,
+      "print_area_top": 473,
+      "print_area_width": 1074,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        16517,
+        16518,
+        16519,
+        16520,
+        16521,
+        16522,
+        17504
+      ]
+    },
+    {
+      "background_color": "#7a9096",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/front/05_cc1717_ghost_front_base_whitebg.png?v=1787740518",
+      "local_path": "static/printful-templates/a0979c34d803afcfc3cb54d1d24b11902cc8c06945d72919db6eae5d61bf6dec.png",
+      "placement": "embroidery_chest_left",
+      "print_area_height": 358,
+      "print_area_left": 1674,
+      "print_area_top": 602,
+      "print_area_width": 358,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        16517,
+        16518,
+        16519,
+        16520,
+        16521,
+        16522,
+        17504
+      ]
+    },
+    {
+      "background_color": "#816977",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/back/05_cc1717_ghost_back_base_whitebg.png?v=1787740739",
+      "placement": "back",
+      "print_area_height": 1432,
+      "print_area_left": 950,
+      "print_area_top": 295,
+      "print_area_width": 1074,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        52281,
+        52285,
+        52289,
+        52293,
+        52297,
+        52301,
+        52305
+      ]
+    },
+    {
+      "background_color": "#816977",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/embroidery/front/05_cc1717_ghost_emb_front_base_whitebg.png?v=1787740270",
+      "placement": "embroidery_chest_left",
+      "print_area_height": 586,
+      "print_area_left": 1813,
+      "print_area_top": 991,
+      "print_area_width": 586,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        52281,
+        52285,
+        52289,
+        52293,
+        52297,
+        52301,
+        52305
+      ]
+    },
+    {
+      "background_color": "#816977",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/front/05_cc1717_ghost_front_base_whitebg.png?v=1787740517",
+      "placement": "front",
+      "print_area_height": 1432,
+      "print_area_left": 958,
+      "print_area_top": 473,
+      "print_area_width": 1074,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        52281,
+        52285,
+        52289,
+        52293,
+        52297,
+        52301,
+        52305
+      ]
+    },
+    {
+      "background_color": "#816977",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/front/05_cc1717_ghost_front_base_whitebg.png?v=1787740518",
+      "placement": "embroidery_chest_left",
+      "print_area_height": 358,
+      "print_area_left": 1674,
+      "print_area_top": 602,
+      "print_area_width": 358,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        52281,
+        52285,
+        52289,
+        52293,
+        52297,
+        52301,
+        52305
+      ]
+    },
+    {
+      "background_color": "#87634a",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/back/05_cc1717_ghost_back_base_whitebg.png?v=1787740739",
+      "placement": "back",
+      "print_area_height": 1432,
+      "print_area_left": 950,
+      "print_area_top": 295,
+      "print_area_width": 1074,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        21243,
+        21244,
+        21245,
+        21246,
+        21247,
+        21248,
+        21249
+      ]
+    },
+    {
+      "background_color": "#87634a",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/embroidery/front/05_cc1717_ghost_emb_front_transparentlabel_base_whitebg.png?v=1787740269",
+      "placement": "embroidery_chest_left",
+      "print_area_height": 586,
+      "print_area_left": 1813,
+      "print_area_top": 991,
+      "print_area_width": 586,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        21243,
+        21244,
+        21245,
+        21246,
+        21247,
+        21248,
+        21249
+      ]
+    },
+    {
+      "background_color": "#87634a",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/front/05_cc1717_ghost_front_transparentlabel_base_whitebg.png?v=1787740517",
+      "placement": "front",
+      "print_area_height": 1432,
+      "print_area_left": 958,
+      "print_area_top": 473,
+      "print_area_width": 1074,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        21243,
+        21244,
+        21245,
+        21246,
+        21247,
+        21248,
+        21249
+      ]
+    },
+    {
+      "background_color": "#87634a",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/front/05_cc1717_ghost_front_transparentlabel_base_whitebg.png?v=1787740518",
+      "placement": "embroidery_chest_left",
+      "print_area_height": 358,
+      "print_area_left": 1674,
+      "print_area_top": 602,
+      "print_area_width": 358,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        21243,
+        21244,
+        21245,
+        21246,
+        21247,
+        21248,
+        21249
+      ]
+    },
+    {
+      "background_color": "#8d4b54",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/back/05_cc1717_ghost_back_base_whitebg.png?v=1787740739",
+      "placement": "back",
+      "print_area_height": 1432,
+      "print_area_left": 950,
+      "print_area_top": 295,
+      "print_area_width": 1074,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        15161,
+        15162,
+        15163,
+        15164,
+        15165,
+        16327,
+        17509
+      ]
+    },
+    {
+      "background_color": "#8d4b54",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/embroidery/front/05_cc1717_ghost_emb_front_base_whitebg.png?v=1787740269",
+      "placement": "embroidery_chest_left",
+      "print_area_height": 586,
+      "print_area_left": 1813,
+      "print_area_top": 991,
+      "print_area_width": 586,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        15161,
+        15162,
+        15163,
+        15164,
+        15165,
+        16327,
+        17509
+      ]
+    },
+    {
+      "background_color": "#8d4b54",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/front/05_cc1717_ghost_front_base_whitebg.png?v=1787740517",
+      "placement": "front",
+      "print_area_height": 1432,
+      "print_area_left": 958,
+      "print_area_top": 473,
+      "print_area_width": 1074,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        15161,
+        15162,
+        15163,
+        15164,
+        15165,
+        16327,
+        17509
+      ]
+    },
+    {
+      "background_color": "#8d4b54",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/front/05_cc1717_ghost_front_base_whitebg.png?v=1787740518",
+      "placement": "embroidery_chest_left",
+      "print_area_height": 358,
+      "print_area_left": 1674,
+      "print_area_top": 602,
+      "print_area_width": 358,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        15161,
+        15162,
+        15163,
+        15164,
+        15165,
+        16327,
+        17509
+      ]
+    },
+    {
+      "background_color": "#8e5a7b",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/back/05_cc1717_ghost_back_base_whitebg.png?v=1787740739",
+      "placement": "back",
+      "print_area_height": 1432,
+      "print_area_left": 950,
+      "print_area_top": 295,
+      "print_area_width": 1074,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        15156,
+        15157,
+        15158,
+        15159,
+        15160,
+        16325,
+        17497
+      ]
+    },
+    {
+      "background_color": "#8e5a7b",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/embroidery/front/05_cc1717_ghost_emb_front_base_whitebg.png?v=1787740269",
+      "placement": "embroidery_chest_left",
+      "print_area_height": 586,
+      "print_area_left": 1813,
+      "print_area_top": 991,
+      "print_area_width": 586,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        15156,
+        15157,
+        15158,
+        15159,
+        15160,
+        16325,
+        17497
+      ]
+    },
+    {
+      "background_color": "#8e5a7b",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/front/05_cc1717_ghost_front_base_whitebg.png?v=1787740517",
+      "placement": "front",
+      "print_area_height": 1432,
+      "print_area_left": 958,
+      "print_area_top": 473,
+      "print_area_width": 1074,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        15156,
+        15157,
+        15158,
+        15159,
+        15160,
+        16325,
+        17497
+      ]
+    },
+    {
+      "background_color": "#8e5a7b",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/front/05_cc1717_ghost_front_base_whitebg.png?v=1787740518",
+      "placement": "embroidery_chest_left",
+      "print_area_height": 358,
+      "print_area_left": 1674,
+      "print_area_top": 602,
+      "print_area_width": 358,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        15156,
+        15157,
+        15158,
+        15159,
+        15160,
+        16325,
+        17497
+      ]
+    },
+    {
+      "background_color": "#92928f",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/back/05_cc1717_ghost_back_base_whitebg.png?v=1787740739",
+      "local_path": "static/printful-templates/410f60a32031ea80e9b0712d8b7ea962a720daeb4e8ce9a4f050d5c6b57e440e.png",
+      "placement": "back",
+      "print_area_height": 1432,
+      "print_area_left": 950,
+      "print_area_top": 295,
+      "print_area_width": 1074,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        15176,
+        15177,
+        15178,
+        15179,
+        15180,
+        16330,
+        17501
+      ]
+    },
+    {
+      "background_color": "#92928f",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/embroidery/front/05_cc1717_ghost_emb_front_base_whitebg.png?v=1787740269",
+      "local_path": "static/printful-templates/905c3a8cc5e922ca10ce6ea44ff26d34976cf14ed5e2a7ed59c2482e2902c7fa.png",
+      "placement": "embroidery_chest_left",
+      "print_area_height": 586,
+      "print_area_left": 1813,
+      "print_area_top": 991,
+      "print_area_width": 586,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        15176,
+        15177,
+        15178,
+        15179,
+        15180,
+        16330,
+        17501
+      ]
+    },
+    {
+      "background_color": "#92928f",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/front/05_cc1717_ghost_front_base_whitebg.png?v=1787740517",
+      "local_path": "static/printful-templates/a0979c34d803afcfc3cb54d1d24b11902cc8c06945d72919db6eae5d61bf6dec.png",
+      "placement": "front",
+      "print_area_height": 1432,
+      "print_area_left": 958,
+      "print_area_top": 473,
+      "print_area_width": 1074,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        15176,
+        15177,
+        15178,
+        15179,
+        15180,
+        16330,
+        17501
+      ]
+    },
+    {
+      "background_color": "#92928f",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/front/05_cc1717_ghost_front_base_whitebg.png?v=1787740518",
+      "local_path": "static/printful-templates/a0979c34d803afcfc3cb54d1d24b11902cc8c06945d72919db6eae5d61bf6dec.png",
+      "placement": "embroidery_chest_left",
+      "print_area_height": 358,
+      "print_area_left": 1674,
+      "print_area_top": 602,
+      "print_area_width": 358,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        15176,
+        15177,
+        15178,
+        15179,
+        15180,
+        16330,
+        17501
+      ]
+    },
+    {
+      "background_color": "#92dedb",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/back/05_cc1717_ghost_back_base_whitebg.png?v=1787740739",
+      "placement": "back",
+      "print_area_height": 1432,
+      "print_area_left": 950,
+      "print_area_top": 295,
+      "print_area_width": 1074,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        17679,
+        17680,
+        17681,
+        17682,
+        17683,
+        17684,
+        17685
+      ]
+    },
+    {
+      "background_color": "#92dedb",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/embroidery/front/05_cc1717_ghost_emb_front_base_whitebg.png?v=1787740269",
+      "placement": "embroidery_chest_left",
+      "print_area_height": 586,
+      "print_area_left": 1813,
+      "print_area_top": 991,
+      "print_area_width": 586,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        17679,
+        17680,
+        17681,
+        17682,
+        17683,
+        17684,
+        17685
+      ]
+    },
+    {
+      "background_color": "#92dedb",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/front/05_cc1717_ghost_front_base_whitebg.png?v=1787740517",
+      "placement": "front",
+      "print_area_height": 1432,
+      "print_area_left": 958,
+      "print_area_top": 473,
+      "print_area_width": 1074,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        17679,
+        17680,
+        17681,
+        17682,
+        17683,
+        17684,
+        17685
+      ]
+    },
+    {
+      "background_color": "#92dedb",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/front/05_cc1717_ghost_front_base_whitebg.png?v=1787740518",
+      "placement": "embroidery_chest_left",
+      "print_area_height": 358,
+      "print_area_left": 1674,
+      "print_area_top": 602,
+      "print_area_width": 358,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        17679,
+        17680,
+        17681,
+        17682,
+        17683,
+        17684,
+        17685
+      ]
+    },
+    {
+      "background_color": "#938a6f",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/back/05_cc1717_ghost_back_base_whitebg.png?v=1787740739",
+      "placement": "back",
+      "print_area_height": 1432,
+      "print_area_left": 950,
+      "print_area_top": 295,
+      "print_area_width": 1074,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        52280,
+        52284,
+        52288,
+        52292,
+        52296,
+        52300,
+        52304
+      ]
+    },
+    {
+      "background_color": "#938a6f",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/embroidery/front/05_cc1717_ghost_emb_front_base_whitebg.png?v=1787740270",
+      "placement": "embroidery_chest_left",
+      "print_area_height": 586,
+      "print_area_left": 1813,
+      "print_area_top": 991,
+      "print_area_width": 586,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        52280,
+        52284,
+        52288,
+        52292,
+        52296,
+        52300,
+        52304
+      ]
+    },
+    {
+      "background_color": "#938a6f",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/front/05_cc1717_ghost_front_base_whitebg.png?v=1787740517",
+      "placement": "front",
+      "print_area_height": 1432,
+      "print_area_left": 958,
+      "print_area_top": 473,
+      "print_area_width": 1074,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        52280,
+        52284,
+        52288,
+        52292,
+        52296,
+        52300,
+        52304
+      ]
+    },
+    {
+      "background_color": "#938a6f",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/front/05_cc1717_ghost_front_base_whitebg.png?v=1787740518",
+      "placement": "embroidery_chest_left",
+      "print_area_height": 358,
+      "print_area_left": 1674,
+      "print_area_top": 602,
+      "print_area_width": 358,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        52280,
+        52284,
+        52288,
+        52292,
+        52296,
+        52300,
+        52304
+      ]
+    },
+    {
+      "background_color": "#98aed1",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/back/05_cc1717_ghost_back_base_whitebg.png?v=1787740739",
+      "placement": "back",
+      "print_area_height": 1432,
+      "print_area_left": 950,
+      "print_area_top": 295,
+      "print_area_width": 1074,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        21506,
+        21507,
+        21508,
+        21509,
+        21510,
+        21511,
+        21512
+      ]
+    },
+    {
+      "background_color": "#98aed1",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/embroidery/front/05_cc1717_ghost_emb_front_transparentlabel_base_whitebg.png?v=1787740269",
+      "placement": "embroidery_chest_left",
+      "print_area_height": 586,
+      "print_area_left": 1813,
+      "print_area_top": 991,
+      "print_area_width": 586,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        21506,
+        21507,
+        21508,
+        21509,
+        21510,
+        21511,
+        21512
+      ]
+    },
+    {
+      "background_color": "#98aed1",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/front/05_cc1717_ghost_front_transparentlabel_base_whitebg.png?v=1787740517",
+      "placement": "front",
+      "print_area_height": 1432,
+      "print_area_left": 958,
+      "print_area_top": 473,
+      "print_area_width": 1074,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        21506,
+        21507,
+        21508,
+        21509,
+        21510,
+        21511,
+        21512
+      ]
+    },
+    {
+      "background_color": "#98aed1",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/front/05_cc1717_ghost_front_transparentlabel_base_whitebg.png?v=1787740518",
+      "placement": "embroidery_chest_left",
+      "print_area_height": 358,
+      "print_area_left": 1674,
+      "print_area_top": 602,
+      "print_area_width": 358,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        21506,
+        21507,
+        21508,
+        21509,
+        21510,
+        21511,
+        21512
+      ]
+    },
+    {
+      "background_color": "#9a8ad2",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/back/05_cc1717_ghost_back_base_whitebg.png?v=1787740739",
+      "placement": "back",
+      "print_area_height": 1432,
+      "print_area_left": 950,
+      "print_area_top": 295,
+      "print_area_width": 1074,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        15186,
+        15187,
+        15188,
+        15189,
+        15190,
+        16333,
+        17502
+      ]
+    },
+    {
+      "background_color": "#9a8ad2",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/embroidery/front/05_cc1717_ghost_emb_front_base_whitebg.png?v=1787740269",
+      "placement": "embroidery_chest_left",
+      "print_area_height": 586,
+      "print_area_left": 1813,
+      "print_area_top": 991,
+      "print_area_width": 586,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        15186,
+        15187,
+        15188,
+        15189,
+        15190,
+        16333,
+        17502
+      ]
+    },
+    {
+      "background_color": "#9a8ad2",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/front/05_cc1717_ghost_front_base_whitebg.png?v=1787740517",
+      "placement": "front",
+      "print_area_height": 1432,
+      "print_area_left": 958,
+      "print_area_top": 473,
+      "print_area_width": 1074,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        15186,
+        15187,
+        15188,
+        15189,
+        15190,
+        16333,
+        17502
+      ]
+    },
+    {
+      "background_color": "#9a8ad2",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/front/05_cc1717_ghost_front_base_whitebg.png?v=1787740518",
+      "placement": "embroidery_chest_left",
+      "print_area_height": 358,
+      "print_area_left": 1674,
+      "print_area_top": 602,
+      "print_area_width": 358,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        15186,
+        15187,
+        15188,
+        15189,
+        15190,
+        16333,
+        17502
+      ]
+    },
+    {
+      "background_color": "#FF7842",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/back/05_cc1717_ghost_back_base_whitebg.png?v=1787740739",
+      "placement": "back",
+      "print_area_height": 1432,
+      "print_area_left": 950,
+      "print_area_top": 295,
+      "print_area_width": 1074,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        22089,
+        22090,
+        22091,
+        22092,
+        22093,
+        22094,
+        22095
+      ]
+    },
+    {
+      "background_color": "#FF7842",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/embroidery/front/05_cc1717_ghost_emb_front_transparentlabel_base_whitebg.png?v=1787740269",
+      "placement": "embroidery_chest_left",
+      "print_area_height": 586,
+      "print_area_left": 1813,
+      "print_area_top": 991,
+      "print_area_width": 586,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        22089,
+        22090,
+        22091,
+        22092,
+        22093,
+        22094,
+        22095
+      ]
+    },
+    {
+      "background_color": "#FF7842",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/front/05_cc1717_ghost_front_transparentlabel_base_whitebg.png?v=1787740517",
+      "placement": "front",
+      "print_area_height": 1432,
+      "print_area_left": 958,
+      "print_area_top": 473,
+      "print_area_width": 1074,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        22089,
+        22090,
+        22091,
+        22092,
+        22093,
+        22094,
+        22095
+      ]
+    },
+    {
+      "background_color": "#FF7842",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/front/05_cc1717_ghost_front_transparentlabel_base_whitebg.png?v=1787740518",
+      "placement": "embroidery_chest_left",
+      "print_area_height": 358,
+      "print_area_left": 1674,
+      "print_area_top": 602,
+      "print_area_width": 358,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        22089,
+        22090,
+        22091,
+        22092,
+        22093,
+        22094,
+        22095
+      ]
+    },
+    {
+      "background_color": "#a1f2dc",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/back/05_cc1717_ghost_back_base_whitebg.png?v=1787740739",
+      "placement": "back",
+      "print_area_height": 1432,
+      "print_area_left": 950,
+      "print_area_top": 295,
+      "print_area_width": 1074,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        21513,
+        21514,
+        21515,
+        21516,
+        21517,
+        21518,
+        21519
+      ]
+    },
+    {
+      "background_color": "#a1f2dc",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/embroidery/front/05_cc1717_ghost_emb_front_transparentlabel_base_whitebg.png?v=1787740269",
+      "placement": "embroidery_chest_left",
+      "print_area_height": 586,
+      "print_area_left": 1813,
+      "print_area_top": 991,
+      "print_area_width": 586,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        21513,
+        21514,
+        21515,
+        21516,
+        21517,
+        21518,
+        21519
+      ]
+    },
+    {
+      "background_color": "#a1f2dc",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/front/05_cc1717_ghost_front_transparentlabel_base_whitebg.png?v=1787740517",
+      "placement": "front",
+      "print_area_height": 1432,
+      "print_area_left": 958,
+      "print_area_top": 473,
+      "print_area_width": 1074,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        21513,
+        21514,
+        21515,
+        21516,
+        21517,
+        21518,
+        21519
+      ]
+    },
+    {
+      "background_color": "#a1f2dc",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/front/05_cc1717_ghost_front_transparentlabel_base_whitebg.png?v=1787740518",
+      "placement": "embroidery_chest_left",
+      "print_area_height": 358,
+      "print_area_left": 1674,
+      "print_area_top": 602,
+      "print_area_width": 358,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        21513,
+        21514,
+        21515,
+        21516,
+        21517,
+        21518,
+        21519
+      ]
+    },
+    {
+      "background_color": "#a6abaa",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/back/05_cc1717_ghost_back_base_whitebg.png?v=1787740739",
+      "placement": "back",
+      "print_area_height": 1432,
+      "print_area_left": 950,
+      "print_area_top": 295,
+      "print_area_width": 1074,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        17655,
+        17656,
+        17657,
+        17658,
+        17659,
+        17660,
+        17661
+      ]
+    },
+    {
+      "background_color": "#a6abaa",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/embroidery/front/05_cc1717_ghost_emb_front_base_whitebg.png?v=1787740269",
+      "placement": "embroidery_chest_left",
+      "print_area_height": 586,
+      "print_area_left": 1813,
+      "print_area_top": 991,
+      "print_area_width": 586,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        17655,
+        17656,
+        17657,
+        17658,
+        17659,
+        17660,
+        17661
+      ]
+    },
+    {
+      "background_color": "#a6abaa",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/front/05_cc1717_ghost_front_base_whitebg.png?v=1787740517",
+      "placement": "front",
+      "print_area_height": 1432,
+      "print_area_left": 958,
+      "print_area_top": 473,
+      "print_area_width": 1074,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        17655,
+        17656,
+        17657,
+        17658,
+        17659,
+        17660,
+        17661
+      ]
+    },
+    {
+      "background_color": "#a6abaa",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/front/05_cc1717_ghost_front_base_whitebg.png?v=1787740518",
+      "placement": "embroidery_chest_left",
+      "print_area_height": 358,
+      "print_area_left": 1674,
+      "print_area_top": 602,
+      "print_area_width": 358,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        17655,
+        17656,
+        17657,
+        17658,
+        17659,
+        17660,
+        17661
+      ]
+    },
+    {
+      "background_color": "#b3ab8b",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/back/05_cc1717_ghost_back_base_whitebg.png?v=1787740739",
+      "placement": "back",
+      "print_area_height": 1432,
+      "print_area_left": 950,
+      "print_area_top": 295,
+      "print_area_width": 1074,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        21534,
+        21535,
+        21536,
+        21537,
+        21538,
+        21539,
+        21540
+      ]
+    },
+    {
+      "background_color": "#b3ab8b",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/embroidery/front/05_cc1717_ghost_emb_front_transparentlabel_base_whitebg.png?v=1787740269",
+      "placement": "embroidery_chest_left",
+      "print_area_height": 586,
+      "print_area_left": 1813,
+      "print_area_top": 991,
+      "print_area_width": 586,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        21534,
+        21535,
+        21536,
+        21537,
+        21538,
+        21539,
+        21540
+      ]
+    },
+    {
+      "background_color": "#b3ab8b",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/front/05_cc1717_ghost_front_transparentlabel_base_whitebg.png?v=1787740517",
+      "placement": "front",
+      "print_area_height": 1432,
+      "print_area_left": 958,
+      "print_area_top": 473,
+      "print_area_width": 1074,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        21534,
+        21535,
+        21536,
+        21537,
+        21538,
+        21539,
+        21540
+      ]
+    },
+    {
+      "background_color": "#b3ab8b",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/front/05_cc1717_ghost_front_transparentlabel_base_whitebg.png?v=1787740518",
+      "placement": "embroidery_chest_left",
+      "print_area_height": 358,
+      "print_area_left": 1674,
+      "print_area_top": 602,
+      "print_area_width": 358,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        21534,
+        21535,
+        21536,
+        21537,
+        21538,
+        21539,
+        21540
+      ]
+    },
+    {
+      "background_color": "#b8bfab",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/back/05_cc1717_ghost_back_base_whitebg.png?v=1787740739",
+      "local_path": "static/printful-templates/410f60a32031ea80e9b0712d8b7ea962a720daeb4e8ce9a4f050d5c6b57e440e.png",
+      "placement": "back",
+      "print_area_height": 1432,
+      "print_area_left": 950,
+      "print_area_top": 295,
+      "print_area_width": 1074,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        17707,
+        17708,
+        17709,
+        17710,
+        17711,
+        17712,
+        17713
+      ]
+    },
+    {
+      "background_color": "#b8bfab",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/embroidery/front/05_cc1717_ghost_emb_front_base_whitebg.png?v=1787740269",
+      "local_path": "static/printful-templates/905c3a8cc5e922ca10ce6ea44ff26d34976cf14ed5e2a7ed59c2482e2902c7fa.png",
+      "placement": "embroidery_chest_left",
+      "print_area_height": 586,
+      "print_area_left": 1813,
+      "print_area_top": 991,
+      "print_area_width": 586,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        17707,
+        17708,
+        17709,
+        17710,
+        17711,
+        17712,
+        17713
+      ]
+    },
+    {
+      "background_color": "#b8bfab",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/front/05_cc1717_ghost_front_base_whitebg.png?v=1787740517",
+      "local_path": "static/printful-templates/a0979c34d803afcfc3cb54d1d24b11902cc8c06945d72919db6eae5d61bf6dec.png",
+      "placement": "front",
+      "print_area_height": 1432,
+      "print_area_left": 958,
+      "print_area_top": 473,
+      "print_area_width": 1074,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        17707,
+        17708,
+        17709,
+        17710,
+        17711,
+        17712,
+        17713
+      ]
+    },
+    {
+      "background_color": "#b8bfab",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/front/05_cc1717_ghost_front_base_whitebg.png?v=1787740518",
+      "local_path": "static/printful-templates/a0979c34d803afcfc3cb54d1d24b11902cc8c06945d72919db6eae5d61bf6dec.png",
+      "placement": "embroidery_chest_left",
+      "print_area_height": 358,
+      "print_area_left": 1674,
+      "print_area_top": 602,
+      "print_area_width": 358,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        17707,
+        17708,
+        17709,
+        17710,
+        17711,
+        17712,
+        17713
+      ]
+    },
+    {
+      "background_color": "#b8ffca",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/back/05_cc1717_ghost_back_base_whitebg.png?v=1787740739",
+      "placement": "back",
+      "print_area_height": 1432,
+      "print_area_left": 950,
+      "print_area_top": 295,
+      "print_area_width": 1074,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        21527,
+        21528,
+        21529,
+        21530,
+        21531,
+        21532,
+        21533
+      ]
+    },
+    {
+      "background_color": "#b8ffca",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/embroidery/front/05_cc1717_ghost_emb_front_transparentlabel_base_whitebg.png?v=1787740269",
+      "placement": "embroidery_chest_left",
+      "print_area_height": 586,
+      "print_area_left": 1813,
+      "print_area_top": 991,
+      "print_area_width": 586,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        21527,
+        21528,
+        21529,
+        21530,
+        21531,
+        21532,
+        21533
+      ]
+    },
+    {
+      "background_color": "#b8ffca",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/front/05_cc1717_ghost_front_transparentlabel_base_whitebg.png?v=1787740517",
+      "placement": "front",
+      "print_area_height": 1432,
+      "print_area_left": 958,
+      "print_area_top": 473,
+      "print_area_width": 1074,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        21527,
+        21528,
+        21529,
+        21530,
+        21531,
+        21532,
+        21533
+      ]
+    },
+    {
+      "background_color": "#b8ffca",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/front/05_cc1717_ghost_front_transparentlabel_base_whitebg.png?v=1787740518",
+      "placement": "embroidery_chest_left",
+      "print_area_height": 358,
+      "print_area_left": 1674,
+      "print_area_top": 602,
+      "print_area_width": 358,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        21527,
+        21528,
+        21529,
+        21530,
+        21531,
+        21532,
+        21533
+      ]
+    },
+    {
+      "background_color": "#bb1035",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/back/05_cc1717_ghost_back_base_whitebg.png?v=1787740739",
+      "placement": "back",
+      "print_area_height": 1432,
+      "print_area_left": 950,
+      "print_area_top": 295,
+      "print_area_width": 1074,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        15119,
+        15120,
+        15121,
+        15122,
+        15123,
+        16331,
+        17512
+      ]
+    },
+    {
+      "background_color": "#bb1035",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/embroidery/front/05_cc1717_ghost_emb_front_base_whitebg.png?v=1787740269",
+      "placement": "embroidery_chest_left",
+      "print_area_height": 586,
+      "print_area_left": 1813,
+      "print_area_top": 991,
+      "print_area_width": 586,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        15119,
+        15120,
+        15121,
+        15122,
+        15123,
+        16331,
+        17512
+      ]
+    },
+    {
+      "background_color": "#bb1035",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/front/05_cc1717_ghost_front_base_whitebg.png?v=1787740517",
+      "placement": "front",
+      "print_area_height": 1432,
+      "print_area_left": 958,
+      "print_area_top": 473,
+      "print_area_width": 1074,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        15119,
+        15120,
+        15121,
+        15122,
+        15123,
+        16331,
+        17512
+      ]
+    },
+    {
+      "background_color": "#bb1035",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/front/05_cc1717_ghost_front_base_whitebg.png?v=1787740518",
+      "placement": "embroidery_chest_left",
+      "print_area_height": 358,
+      "print_area_left": 1674,
+      "print_area_top": 602,
+      "print_area_width": 358,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        15119,
+        15120,
+        15121,
+        15122,
+        15123,
+        16331,
+        17512
+      ]
+    },
+    {
+      "background_color": "#bb5151",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/back/05_cc1717_ghost_back_base_whitebg.png?v=1787740739",
+      "placement": "back",
+      "print_area_height": 1432,
+      "print_area_left": 950,
+      "print_area_top": 295,
+      "print_area_width": 1074,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        16547,
+        16548,
+        16549,
+        16550,
+        16551,
+        16552,
+        17513
+      ]
+    },
+    {
+      "background_color": "#bb5151",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/embroidery/front/05_cc1717_ghost_emb_front_base_whitebg.png?v=1787740269",
+      "placement": "embroidery_chest_left",
+      "print_area_height": 586,
+      "print_area_left": 1813,
+      "print_area_top": 991,
+      "print_area_width": 586,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        16547,
+        16548,
+        16549,
+        16550,
+        16551,
+        16552,
+        17513
+      ]
+    },
+    {
+      "background_color": "#bb5151",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/front/05_cc1717_ghost_front_base_whitebg.png?v=1787740517",
+      "placement": "front",
+      "print_area_height": 1432,
+      "print_area_left": 958,
+      "print_area_top": 473,
+      "print_area_width": 1074,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        16547,
+        16548,
+        16549,
+        16550,
+        16551,
+        16552,
+        17513
+      ]
+    },
+    {
+      "background_color": "#bb5151",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/front/05_cc1717_ghost_front_base_whitebg.png?v=1787740518",
+      "placement": "embroidery_chest_left",
+      "print_area_height": 358,
+      "print_area_left": 1674,
+      "print_area_top": 602,
+      "print_area_width": 358,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        16547,
+        16548,
+        16549,
+        16550,
+        16551,
+        16552,
+        17513
+      ]
+    },
+    {
+      "background_color": "#d15c68",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/back/05_cc1717_ghost_back_base_whitebg.png?v=1787740739",
+      "placement": "back",
+      "print_area_height": 1432,
+      "print_area_left": 950,
+      "print_area_top": 295,
+      "print_area_width": 1074,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        15191,
+        15192,
+        15193,
+        15194,
+        15195,
+        16334,
+        17505
+      ]
+    },
+    {
+      "background_color": "#d15c68",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/embroidery/front/05_cc1717_ghost_emb_front_base_whitebg.png?v=1787740269",
+      "placement": "embroidery_chest_left",
+      "print_area_height": 586,
+      "print_area_left": 1813,
+      "print_area_top": 991,
+      "print_area_width": 586,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        15191,
+        15192,
+        15193,
+        15194,
+        15195,
+        16334,
+        17505
+      ]
+    },
+    {
+      "background_color": "#d15c68",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/front/05_cc1717_ghost_front_base_whitebg.png?v=1787740517",
+      "placement": "front",
+      "print_area_height": 1432,
+      "print_area_left": 958,
+      "print_area_top": 473,
+      "print_area_width": 1074,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        15191,
+        15192,
+        15193,
+        15194,
+        15195,
+        16334,
+        17505
+      ]
+    },
+    {
+      "background_color": "#d15c68",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/front/05_cc1717_ghost_front_base_whitebg.png?v=1787740518",
+      "placement": "embroidery_chest_left",
+      "print_area_height": 358,
+      "print_area_left": 1674,
+      "print_area_top": 602,
+      "print_area_width": 358,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        15191,
+        15192,
+        15193,
+        15194,
+        15195,
+        16334,
+        17505
+      ]
+    },
+    {
+      "background_color": "#d9f3ff",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/back/05_cc1717_ghost_back_base_whitebg.png?v=1787740739",
+      "placement": "back",
+      "print_area_height": 1432,
+      "print_area_left": 950,
+      "print_area_top": 295,
+      "print_area_width": 1074,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        17648,
+        17649,
+        17650,
+        17651,
+        17652,
+        17653,
+        17654
+      ]
+    },
+    {
+      "background_color": "#d9f3ff",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/embroidery/front/05_cc1717_ghost_emb_front_base_whitebg.png?v=1787740269",
+      "placement": "embroidery_chest_left",
+      "print_area_height": 586,
+      "print_area_left": 1813,
+      "print_area_top": 991,
+      "print_area_width": 586,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        17648,
+        17649,
+        17650,
+        17651,
+        17652,
+        17653,
+        17654
+      ]
+    },
+    {
+      "background_color": "#d9f3ff",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/front/05_cc1717_ghost_front_base_whitebg.png?v=1787740517",
+      "placement": "front",
+      "print_area_height": 1432,
+      "print_area_left": 958,
+      "print_area_top": 473,
+      "print_area_width": 1074,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        17648,
+        17649,
+        17650,
+        17651,
+        17652,
+        17653,
+        17654
+      ]
+    },
+    {
+      "background_color": "#d9f3ff",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/front/05_cc1717_ghost_front_base_whitebg.png?v=1787740518",
+      "placement": "embroidery_chest_left",
+      "print_area_height": 358,
+      "print_area_left": 1674,
+      "print_area_top": 602,
+      "print_area_width": 358,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        17648,
+        17649,
+        17650,
+        17651,
+        17652,
+        17653,
+        17654
+      ]
+    },
+    {
+      "background_color": "#db642f",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/back/05_cc1717_ghost_back_base_whitebg.png?v=1787740739",
+      "placement": "back",
+      "print_area_height": 1432,
+      "print_area_left": 950,
+      "print_area_top": 295,
+      "print_area_width": 1074,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        21271,
+        21272,
+        21273,
+        21274,
+        21275,
+        21276,
+        21277
+      ]
+    },
+    {
+      "background_color": "#db642f",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/embroidery/front/05_cc1717_ghost_emb_front_transparentlabel_base_whitebg.png?v=1787740269",
+      "placement": "embroidery_chest_left",
+      "print_area_height": 586,
+      "print_area_left": 1813,
+      "print_area_top": 991,
+      "print_area_width": 586,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        21271,
+        21272,
+        21273,
+        21274,
+        21275,
+        21276,
+        21277
+      ]
+    },
+    {
+      "background_color": "#db642f",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/front/05_cc1717_ghost_front_transparentlabel_base_whitebg.png?v=1787740517",
+      "placement": "front",
+      "print_area_height": 1432,
+      "print_area_left": 958,
+      "print_area_top": 473,
+      "print_area_width": 1074,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        21271,
+        21272,
+        21273,
+        21274,
+        21275,
+        21276,
+        21277
+      ]
+    },
+    {
+      "background_color": "#db642f",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/front/05_cc1717_ghost_front_transparentlabel_base_whitebg.png?v=1787740518",
+      "placement": "embroidery_chest_left",
+      "print_area_height": 358,
+      "print_area_left": 1674,
+      "print_area_top": 602,
+      "print_area_width": 358,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        21271,
+        21272,
+        21273,
+        21274,
+        21275,
+        21276,
+        21277
+      ]
+    },
+    {
+      "background_color": "#ead3f2",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/back/05_cc1717_ghost_back_base_whitebg.png?v=1787740739",
+      "placement": "back",
+      "print_area_height": 1432,
+      "print_area_left": 950,
+      "print_area_top": 295,
+      "print_area_width": 1074,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        21257,
+        21258,
+        21259,
+        21260,
+        21261,
+        21262,
+        21263
+      ]
+    },
+    {
+      "background_color": "#ead3f2",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/embroidery/front/05_cc1717_ghost_emb_front_transparentlabel_base_whitebg.png?v=1787740269",
+      "placement": "embroidery_chest_left",
+      "print_area_height": 586,
+      "print_area_left": 1813,
+      "print_area_top": 991,
+      "print_area_width": 586,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        21257,
+        21258,
+        21259,
+        21260,
+        21261,
+        21262,
+        21263
+      ]
+    },
+    {
+      "background_color": "#ead3f2",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/front/05_cc1717_ghost_front_transparentlabel_base_whitebg.png?v=1787740517",
+      "placement": "front",
+      "print_area_height": 1432,
+      "print_area_left": 958,
+      "print_area_top": 473,
+      "print_area_width": 1074,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        21257,
+        21258,
+        21259,
+        21260,
+        21261,
+        21262,
+        21263
+      ]
+    },
+    {
+      "background_color": "#ead3f2",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/front/05_cc1717_ghost_front_transparentlabel_base_whitebg.png?v=1787740518",
+      "placement": "embroidery_chest_left",
+      "print_area_height": 358,
+      "print_area_left": 1674,
+      "print_area_top": 602,
+      "print_area_width": 358,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        21257,
+        21258,
+        21259,
+        21260,
+        21261,
+        21262,
+        21263
+      ]
+    },
+    {
+      "background_color": "#efff99",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/back/05_cc1717_ghost_back_base_whitebg.png?v=1787745395",
+      "placement": "back",
+      "print_area_height": 1432,
+      "print_area_left": 950,
+      "print_area_top": 295,
+      "print_area_width": 1074,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        52215,
+        52218,
+        52221,
+        52224,
+        52227,
+        52230,
+        52233
+      ]
+    },
+    {
+      "background_color": "#efff99",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/embroidery/front/05_cc1717_ghost_emb_front_base_whitebg.png?v=1787745395",
+      "placement": "embroidery_chest_left",
+      "print_area_height": 586,
+      "print_area_left": 1813,
+      "print_area_top": 991,
+      "print_area_width": 586,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        52215,
+        52218,
+        52221,
+        52224,
+        52227,
+        52230,
+        52233
+      ]
+    },
+    {
+      "background_color": "#efff99",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/front/05_cc1717_ghost_front_base_whitebg.png?v=1787745395",
+      "placement": "embroidery_chest_left",
+      "print_area_height": 358,
+      "print_area_left": 1674,
+      "print_area_top": 602,
+      "print_area_width": 358,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        52215,
+        52218,
+        52221,
+        52224,
+        52227,
+        52230,
+        52233
+      ]
+    },
+    {
+      "background_color": "#efff99",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/front/05_cc1717_ghost_front_base_whitebg.png?v=1787745395",
+      "placement": "front",
+      "print_area_height": 1432,
+      "print_area_left": 958,
+      "print_area_top": 473,
+      "print_area_width": 1074,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        52215,
+        52218,
+        52221,
+        52224,
+        52227,
+        52230,
+        52233
+      ]
+    },
+    {
+      "background_color": "#fe4747",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/back/05_cc1717_ghost_back_base_whitebg.png?v=1787740739",
+      "placement": "back",
+      "print_area_height": 1432,
+      "print_area_left": 950,
+      "print_area_top": 295,
+      "print_area_width": 1074,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        17669,
+        17670,
+        17671,
+        17672,
+        17673,
+        17674,
+        17675
+      ]
+    },
+    {
+      "background_color": "#fe4747",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/embroidery/front/05_cc1717_ghost_emb_front_base_whitebg.png?v=1787740269",
+      "placement": "embroidery_chest_left",
+      "print_area_height": 586,
+      "print_area_left": 1813,
+      "print_area_top": 991,
+      "print_area_width": 586,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        17669,
+        17670,
+        17671,
+        17672,
+        17673,
+        17674,
+        17675
+      ]
+    },
+    {
+      "background_color": "#fe4747",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/front/05_cc1717_ghost_front_base_whitebg.png?v=1787740517",
+      "placement": "front",
+      "print_area_height": 1432,
+      "print_area_left": 958,
+      "print_area_top": 473,
+      "print_area_width": 1074,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        17669,
+        17670,
+        17671,
+        17672,
+        17673,
+        17674,
+        17675
+      ]
+    },
+    {
+      "background_color": "#fe4747",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/front/05_cc1717_ghost_front_base_whitebg.png?v=1787740518",
+      "placement": "embroidery_chest_left",
+      "print_area_height": 358,
+      "print_area_left": 1674,
+      "print_area_top": 602,
+      "print_area_width": 358,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        17669,
+        17670,
+        17671,
+        17672,
+        17673,
+        17674,
+        17675
+      ]
+    },
+    {
+      "background_color": "#ff5ea1",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/back/05_cc1717_ghost_back_base_whitebg.png?v=1787745289",
+      "placement": "back",
+      "print_area_height": 1432,
+      "print_area_left": 950,
+      "print_area_top": 295,
+      "print_area_width": 1074,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        52236,
+        52239,
+        52242,
+        52245,
+        52248,
+        52251,
+        52254
+      ]
+    },
+    {
+      "background_color": "#ff5ea1",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/embroidery/front/05_cc1717_ghost_emb_front_base_whitebg.png?v=1787745289",
+      "placement": "embroidery_chest_left",
+      "print_area_height": 586,
+      "print_area_left": 1813,
+      "print_area_top": 991,
+      "print_area_width": 586,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        52236,
+        52239,
+        52242,
+        52245,
+        52248,
+        52251,
+        52254
+      ]
+    },
+    {
+      "background_color": "#ff5ea1",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/front/05_cc1717_ghost_front_base_whitebg.png?v=1787745289",
+      "placement": "embroidery_chest_left",
+      "print_area_height": 358,
+      "print_area_left": 1674,
+      "print_area_top": 602,
+      "print_area_width": 358,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        52236,
+        52239,
+        52242,
+        52245,
+        52248,
+        52251,
+        52254
+      ]
+    },
+    {
+      "background_color": "#ff5ea1",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/front/05_cc1717_ghost_front_base_whitebg.png?v=1787745289",
+      "placement": "front",
+      "print_area_height": 1432,
+      "print_area_left": 958,
+      "print_area_top": 473,
+      "print_area_width": 1074,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        52236,
+        52239,
+        52242,
+        52245,
+        52248,
+        52251,
+        52254
+      ]
+    },
+    {
+      "background_color": "#ff748e",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/back/05_cc1717_ghost_back_base_whitebg.png?v=1787740739",
+      "placement": "back",
+      "print_area_height": 1432,
+      "print_area_left": 950,
+      "print_area_top": 295,
+      "print_area_width": 1074,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        21250,
+        21251,
+        21252,
+        21253,
+        21254,
+        21255,
+        21256
+      ]
+    },
+    {
+      "background_color": "#ff748e",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/embroidery/front/05_cc1717_ghost_emb_front_transparentlabel_base_whitebg.png?v=1787740269",
+      "placement": "embroidery_chest_left",
+      "print_area_height": 586,
+      "print_area_left": 1813,
+      "print_area_top": 991,
+      "print_area_width": 586,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        21250,
+        21251,
+        21252,
+        21253,
+        21254,
+        21255,
+        21256
+      ]
+    },
+    {
+      "background_color": "#ff748e",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/front/05_cc1717_ghost_front_transparentlabel_base_whitebg.png?v=1787740517",
+      "placement": "front",
+      "print_area_height": 1432,
+      "print_area_left": 958,
+      "print_area_top": 473,
+      "print_area_width": 1074,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        21250,
+        21251,
+        21252,
+        21253,
+        21254,
+        21255,
+        21256
+      ]
+    },
+    {
+      "background_color": "#ff748e",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/front/05_cc1717_ghost_front_transparentlabel_base_whitebg.png?v=1787740518",
+      "placement": "embroidery_chest_left",
+      "print_area_height": 358,
+      "print_area_left": 1674,
+      "print_area_top": 602,
+      "print_area_width": 358,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        21250,
+        21251,
+        21252,
+        21253,
+        21254,
+        21255,
+        21256
+      ]
+    },
+    {
+      "background_color": "#ff9364",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/back/05_cc1717_ghost_back_base_whitebg.png?v=1787740739",
+      "placement": "back",
+      "print_area_height": 1432,
+      "print_area_left": 950,
+      "print_area_top": 295,
+      "print_area_width": 1074,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        17662,
+        17663,
+        17664,
+        17665,
+        17666,
+        17667,
+        17668
+      ]
+    },
+    {
+      "background_color": "#ff9364",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/embroidery/front/05_cc1717_ghost_emb_front_base_whitebg.png?v=1787740269",
+      "placement": "embroidery_chest_left",
+      "print_area_height": 586,
+      "print_area_left": 1813,
+      "print_area_top": 991,
+      "print_area_width": 586,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        17662,
+        17663,
+        17664,
+        17665,
+        17666,
+        17667,
+        17668
+      ]
+    },
+    {
+      "background_color": "#ff9364",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/front/05_cc1717_ghost_front_base_whitebg.png?v=1787740517",
+      "placement": "front",
+      "print_area_height": 1432,
+      "print_area_left": 958,
+      "print_area_top": 473,
+      "print_area_width": 1074,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        17662,
+        17663,
+        17664,
+        17665,
+        17666,
+        17667,
+        17668
+      ]
+    },
+    {
+      "background_color": "#ff9364",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/front/05_cc1717_ghost_front_base_whitebg.png?v=1787740518",
+      "placement": "embroidery_chest_left",
+      "print_area_height": 358,
+      "print_area_left": 1674,
+      "print_area_top": 602,
+      "print_area_width": 358,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        17662,
+        17663,
+        17664,
+        17665,
+        17666,
+        17667,
+        17668
+      ]
+    },
+    {
+      "background_color": "#ffbc5a",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/back/05_cc1717_ghost_back_base_whitebg.png?v=1787740739",
+      "placement": "back",
+      "print_area_height": 1432,
+      "print_area_left": 950,
+      "print_area_top": 295,
+      "print_area_width": 1074,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        21548,
+        21549,
+        21550,
+        21551,
+        21552,
+        21553,
+        21554
+      ]
+    },
+    {
+      "background_color": "#ffbc5a",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/embroidery/front/05_cc1717_ghost_emb_front_transparentlabel_base_whitebg.png?v=1787740269",
+      "placement": "embroidery_chest_left",
+      "print_area_height": 586,
+      "print_area_left": 1813,
+      "print_area_top": 991,
+      "print_area_width": 586,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        21548,
+        21549,
+        21550,
+        21551,
+        21552,
+        21553,
+        21554
+      ]
+    },
+    {
+      "background_color": "#ffbc5a",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/front/05_cc1717_ghost_front_transparentlabel_base_whitebg.png?v=1787740517",
+      "placement": "front",
+      "print_area_height": 1432,
+      "print_area_left": 958,
+      "print_area_top": 473,
+      "print_area_width": 1074,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        21548,
+        21549,
+        21550,
+        21551,
+        21552,
+        21553,
+        21554
+      ]
+    },
+    {
+      "background_color": "#ffbc5a",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/front/05_cc1717_ghost_front_transparentlabel_base_whitebg.png?v=1787740518",
+      "placement": "embroidery_chest_left",
+      "print_area_height": 358,
+      "print_area_left": 1674,
+      "print_area_top": 602,
+      "print_area_width": 358,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        21548,
+        21549,
+        21550,
+        21551,
+        21552,
+        21553,
+        21554
+      ]
+    },
+    {
+      "background_color": "#ffd6e1",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/back/05_cc1717_ghost_back_base_whitebg.png?v=1787740739",
+      "placement": "back",
+      "print_area_height": 1432,
+      "print_area_left": 950,
+      "print_area_top": 295,
+      "print_area_width": 1074,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        16541,
+        16542,
+        16543,
+        16544,
+        16545,
+        16546,
+        17503
+      ]
+    },
+    {
+      "background_color": "#ffd6e1",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/embroidery/front/05_cc1717_ghost_emb_front_base_whitebg.png?v=1787740269",
+      "placement": "embroidery_chest_left",
+      "print_area_height": 586,
+      "print_area_left": 1813,
+      "print_area_top": 991,
+      "print_area_width": 586,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        16541,
+        16542,
+        16543,
+        16544,
+        16545,
+        16546,
+        17503
+      ]
+    },
+    {
+      "background_color": "#ffd6e1",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/front/05_cc1717_ghost_front_base_whitebg.png?v=1787740517",
+      "placement": "front",
+      "print_area_height": 1432,
+      "print_area_left": 958,
+      "print_area_top": 473,
+      "print_area_width": 1074,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        16541,
+        16542,
+        16543,
+        16544,
+        16545,
+        16546,
+        17503
+      ]
+    },
+    {
+      "background_color": "#ffd6e1",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/front/05_cc1717_ghost_front_base_whitebg.png?v=1787740518",
+      "placement": "embroidery_chest_left",
+      "print_area_height": 358,
+      "print_area_left": 1674,
+      "print_area_top": 602,
+      "print_area_width": 358,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        16541,
+        16542,
+        16543,
+        16544,
+        16545,
+        16546,
+        17503
+      ]
+    },
+    {
+      "background_color": "#ffe09e",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/back/05_cc1717_ghost_back_base_whitebg.png?v=1787740739",
+      "placement": "back",
+      "print_area_height": 1432,
+      "print_area_left": 950,
+      "print_area_top": 295,
+      "print_area_width": 1074,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        15166,
+        15167,
+        15168,
+        15169,
+        15170,
+        16328,
+        17511
+      ]
+    },
+    {
+      "background_color": "#ffe09e",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/embroidery/front/05_cc1717_ghost_emb_front_base_whitebg.png?v=1787740269",
+      "placement": "embroidery_chest_left",
+      "print_area_height": 586,
+      "print_area_left": 1813,
+      "print_area_top": 991,
+      "print_area_width": 586,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        15166,
+        15167,
+        15168,
+        15169,
+        15170,
+        16328,
+        17511
+      ]
+    },
+    {
+      "background_color": "#ffe09e",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/front/05_cc1717_ghost_front_base_whitebg.png?v=1787740517",
+      "placement": "front",
+      "print_area_height": 1432,
+      "print_area_left": 958,
+      "print_area_top": 473,
+      "print_area_width": 1074,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        15166,
+        15167,
+        15168,
+        15169,
+        15170,
+        16328,
+        17511
+      ]
+    },
+    {
+      "background_color": "#ffe09e",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/front/05_cc1717_ghost_front_base_whitebg.png?v=1787740518",
+      "placement": "embroidery_chest_left",
+      "print_area_height": 358,
+      "print_area_left": 1674,
+      "print_area_top": 602,
+      "print_area_width": 358,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        15166,
+        15167,
+        15168,
+        15169,
+        15170,
+        16328,
+        17511
+      ]
+    },
+    {
+      "background_color": "#fff4d9",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/back/05_cc1717_ghost_back_base_whitebg.png?v=1787740739",
+      "local_path": "static/printful-templates/410f60a32031ea80e9b0712d8b7ea962a720daeb4e8ce9a4f050d5c6b57e440e.png",
+      "placement": "back",
+      "print_area_height": 1432,
+      "print_area_left": 950,
+      "print_area_top": 295,
+      "print_area_width": 1074,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        16523,
+        16524,
+        16525,
+        16526,
+        16527,
+        16528,
+        17507
+      ]
+    },
+    {
+      "background_color": "#fff4d9",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/embroidery/front/05_cc1717_ghost_emb_front_base_whitebg.png?v=1787740269",
+      "local_path": "static/printful-templates/905c3a8cc5e922ca10ce6ea44ff26d34976cf14ed5e2a7ed59c2482e2902c7fa.png",
+      "placement": "embroidery_chest_left",
+      "print_area_height": 586,
+      "print_area_left": 1813,
+      "print_area_top": 991,
+      "print_area_width": 586,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        16523,
+        16524,
+        16525,
+        16526,
+        16527,
+        16528,
+        17507
+      ]
+    },
+    {
+      "background_color": "#fff4d9",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/front/05_cc1717_ghost_front_base_whitebg.png?v=1787740517",
+      "local_path": "static/printful-templates/a0979c34d803afcfc3cb54d1d24b11902cc8c06945d72919db6eae5d61bf6dec.png",
+      "placement": "front",
+      "print_area_height": 1432,
+      "print_area_left": 958,
+      "print_area_top": 473,
+      "print_area_width": 1074,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        16523,
+        16524,
+        16525,
+        16526,
+        16527,
+        16528,
+        17507
+      ]
+    },
+    {
+      "background_color": "#fff4d9",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/front/05_cc1717_ghost_front_base_whitebg.png?v=1787740518",
+      "local_path": "static/printful-templates/a0979c34d803afcfc3cb54d1d24b11902cc8c06945d72919db6eae5d61bf6dec.png",
+      "placement": "embroidery_chest_left",
+      "print_area_height": 358,
+      "print_area_left": 1674,
+      "print_area_top": 602,
+      "print_area_width": 358,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        16523,
+        16524,
+        16525,
+        16526,
+        16527,
+        16528,
+        17507
+      ]
+    },
+    {
+      "background_color": "#ffffff",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/back/05_cc1717_ghost_back_base_whitebg.png?v=1787740739",
+      "placement": "back",
+      "print_area_height": 1432,
+      "print_area_left": 950,
+      "print_area_top": 295,
+      "print_area_width": 1074,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        15124,
+        15125,
+        15126,
+        15127,
+        15128,
+        16335,
+        17508
+      ]
+    },
+    {
+      "background_color": "#ffffff",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/embroidery/front/05_cc1717_ghost_emb_front_base_whitebg.png?v=1787740269",
+      "placement": "embroidery_chest_left",
+      "print_area_height": 586,
+      "print_area_left": 1813,
+      "print_area_top": 991,
+      "print_area_width": 586,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        15124,
+        15125,
+        15126,
+        15127,
+        15128,
+        16335,
+        17508
+      ]
+    },
+    {
+      "background_color": "#ffffff",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/front/05_cc1717_ghost_front_base_whitebg.png?v=1787740517",
+      "placement": "front",
+      "print_area_height": 1432,
+      "print_area_left": 958,
+      "print_area_top": 473,
+      "print_area_width": 1074,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        15124,
+        15125,
+        15126,
+        15127,
+        15128,
+        16335,
+        17508
+      ]
+    },
+    {
+      "background_color": "#ffffff",
+      "image_url": "https://files.cdn.printful.com/m/comfortcolors_1717/medium/ghost/front/05_cc1717_ghost_front_base_whitebg.png?v=1787740518",
+      "placement": "embroidery_chest_left",
+      "print_area_height": 358,
+      "print_area_left": 1674,
+      "print_area_top": 602,
+      "print_area_width": 358,
+      "template_height": 3000,
+      "template_width": 3000,
+      "variant_ids": [
+        15124,
+        15125,
+        15126,
+        15127,
+        15128,
+        16335,
+        17508
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "color": "Black",
+      "color_code": "#1b1b1c",
+      "id": 15114,
+      "size": "S"
+    },
+    {
+      "color": "Black",
+      "color_code": "#1b1b1c",
+      "id": 15115,
+      "size": "M"
+    },
+    {
+      "color": "Black",
+      "color_code": "#1b1b1c",
+      "id": 15116,
+      "size": "L"
+    },
+    {
+      "color": "Black",
+      "color_code": "#1b1b1c",
+      "id": 15117,
+      "size": "XL"
+    },
+    {
+      "color": "Black",
+      "color_code": "#1b1b1c",
+      "id": 15118,
+      "size": "2XL"
+    },
+    {
+      "color": "Red",
+      "color_code": "#bb1035",
+      "id": 15119,
+      "size": "S"
+    },
+    {
+      "color": "Red",
+      "color_code": "#bb1035",
+      "id": 15120,
+      "size": "M"
+    },
+    {
+      "color": "Red",
+      "color_code": "#bb1035",
+      "id": 15121,
+      "size": "L"
+    },
+    {
+      "color": "Red",
+      "color_code": "#bb1035",
+      "id": 15122,
+      "size": "2XL"
+    },
+    {
+      "color": "Red",
+      "color_code": "#bb1035",
+      "id": 15123,
+      "size": "XL"
+    },
+    {
+      "color": "White",
+      "color_code": "#ffffff",
+      "id": 15124,
+      "size": "S"
+    },
+    {
+      "color": "White",
+      "color_code": "#ffffff",
+      "id": 15125,
+      "size": "M"
+    },
+    {
+      "color": "White",
+      "color_code": "#ffffff",
+      "id": 15126,
+      "size": "L"
+    },
+    {
+      "color": "White",
+      "color_code": "#ffffff",
+      "id": 15127,
+      "size": "XL"
+    },
+    {
+      "color": "White",
+      "color_code": "#ffffff",
+      "id": 15128,
+      "size": "2XL"
+    },
+    {
+      "color": "Berry",
+      "color_code": "#8e5a7b",
+      "id": 15156,
+      "size": "S"
+    },
+    {
+      "color": "Berry",
+      "color_code": "#8e5a7b",
+      "id": 15157,
+      "size": "M"
+    },
+    {
+      "color": "Berry",
+      "color_code": "#8e5a7b",
+      "id": 15158,
+      "size": "L"
+    },
+    {
+      "color": "Berry",
+      "color_code": "#8e5a7b",
+      "id": 15159,
+      "size": "XL"
+    },
+    {
+      "color": "Berry",
+      "color_code": "#8e5a7b",
+      "id": 15160,
+      "size": "2XL"
+    },
+    {
+      "color": "Brick",
+      "color_code": "#8d4b54",
+      "id": 15161,
+      "size": "S"
+    },
+    {
+      "color": "Brick",
+      "color_code": "#8d4b54",
+      "id": 15162,
+      "size": "M"
+    },
+    {
+      "color": "Brick",
+      "color_code": "#8d4b54",
+      "id": 15163,
+      "size": "L"
+    },
+    {
+      "color": "Brick",
+      "color_code": "#8d4b54",
+      "id": 15164,
+      "size": "XL"
+    },
+    {
+      "color": "Brick",
+      "color_code": "#8d4b54",
+      "id": 15165,
+      "size": "2XL"
+    },
+    {
+      "color": "Butter",
+      "color_code": "#ffe09e",
+      "id": 15166,
+      "size": "S"
+    },
+    {
+      "color": "Butter",
+      "color_code": "#ffe09e",
+      "id": 15167,
+      "size": "M"
+    },
+    {
+      "color": "Butter",
+      "color_code": "#ffe09e",
+      "id": 15168,
+      "size": "L"
+    },
+    {
+      "color": "Butter",
+      "color_code": "#ffe09e",
+      "id": 15169,
+      "size": "XL"
+    },
+    {
+      "color": "Butter",
+      "color_code": "#ffe09e",
+      "id": 15170,
+      "size": "2XL"
+    },
+    {
+      "color": "Flo Blue",
+      "color_code": "#7888d2",
+      "id": 15171,
+      "size": "S"
+    },
+    {
+      "color": "Flo Blue",
+      "color_code": "#7888d2",
+      "id": 15172,
+      "size": "M"
+    },
+    {
+      "color": "Flo Blue",
+      "color_code": "#7888d2",
+      "id": 15173,
+      "size": "L"
+    },
+    {
+      "color": "Flo Blue",
+      "color_code": "#7888d2",
+      "id": 15174,
+      "size": "XL"
+    },
+    {
+      "color": "Flo Blue",
+      "color_code": "#7888d2",
+      "id": 15175,
+      "size": "2XL"
+    },
+    {
+      "color": "Grey",
+      "color_code": "#92928f",
+      "id": 15176,
+      "size": "S"
+    },
+    {
+      "color": "Grey",
+      "color_code": "#92928f",
+      "id": 15177,
+      "size": "M"
+    },
+    {
+      "color": "Grey",
+      "color_code": "#92928f",
+      "id": 15178,
+      "size": "L"
+    },
+    {
+      "color": "Grey",
+      "color_code": "#92928f",
+      "id": 15179,
+      "size": "XL"
+    },
+    {
+      "color": "Grey",
+      "color_code": "#92928f",
+      "id": 15180,
+      "size": "2XL"
+    },
+    {
+      "color": "True Navy",
+      "color_code": "#1e2c4a",
+      "id": 15181,
+      "size": "S"
+    },
+    {
+      "color": "True Navy",
+      "color_code": "#1e2c4a",
+      "id": 15182,
+      "size": "M"
+    },
+    {
+      "color": "True Navy",
+      "color_code": "#1e2c4a",
+      "id": 15183,
+      "size": "L"
+    },
+    {
+      "color": "True Navy",
+      "color_code": "#1e2c4a",
+      "id": 15184,
+      "size": "XL"
+    },
+    {
+      "color": "True Navy",
+      "color_code": "#1e2c4a",
+      "id": 15185,
+      "size": "2XL"
+    },
+    {
+      "color": "Violet",
+      "color_code": "#9a8ad2",
+      "id": 15186,
+      "size": "S"
+    },
+    {
+      "color": "Violet",
+      "color_code": "#9a8ad2",
+      "id": 15187,
+      "size": "M"
+    },
+    {
+      "color": "Violet",
+      "color_code": "#9a8ad2",
+      "id": 15188,
+      "size": "L"
+    },
+    {
+      "color": "Violet",
+      "color_code": "#9a8ad2",
+      "id": 15189,
+      "size": "XL"
+    },
+    {
+      "color": "Violet",
+      "color_code": "#9a8ad2",
+      "id": 15190,
+      "size": "2XL"
+    },
+    {
+      "color": "Watermelon",
+      "color_code": "#d15c68",
+      "id": 15191,
+      "size": "S"
+    },
+    {
+      "color": "Watermelon",
+      "color_code": "#d15c68",
+      "id": 15192,
+      "size": "M"
+    },
+    {
+      "color": "Watermelon",
+      "color_code": "#d15c68",
+      "id": 15193,
+      "size": "L"
+    },
+    {
+      "color": "Watermelon",
+      "color_code": "#d15c68",
+      "id": 15194,
+      "size": "XL"
+    },
+    {
+      "color": "Watermelon",
+      "color_code": "#d15c68",
+      "id": 15195,
+      "size": "2XL"
+    },
+    {
+      "color": "Berry",
+      "color_code": "#8e5a7b",
+      "id": 16325,
+      "size": "3XL"
+    },
+    {
+      "color": "Black",
+      "color_code": "#1b1b1c",
+      "id": 16326,
+      "size": "3XL"
+    },
+    {
+      "color": "Brick",
+      "color_code": "#8d4b54",
+      "id": 16327,
+      "size": "3XL"
+    },
+    {
+      "color": "Butter",
+      "color_code": "#ffe09e",
+      "id": 16328,
+      "size": "3XL"
+    },
+    {
+      "color": "Flo Blue",
+      "color_code": "#7888d2",
+      "id": 16329,
+      "size": "3XL"
+    },
+    {
+      "color": "Grey",
+      "color_code": "#92928f",
+      "id": 16330,
+      "size": "3XL"
+    },
+    {
+      "color": "Red",
+      "color_code": "#bb1035",
+      "id": 16331,
+      "size": "3XL"
+    },
+    {
+      "color": "True Navy",
+      "color_code": "#1e2c4a",
+      "id": 16332,
+      "size": "3XL"
+    },
+    {
+      "color": "Violet",
+      "color_code": "#9a8ad2",
+      "id": 16333,
+      "size": "3XL"
+    },
+    {
+      "color": "Watermelon",
+      "color_code": "#d15c68",
+      "id": 16334,
+      "size": "3XL"
+    },
+    {
+      "color": "White",
+      "color_code": "#ffffff",
+      "id": 16335,
+      "size": "3XL"
+    },
+    {
+      "color": "Blue Jean",
+      "color_code": "#707e8d",
+      "id": 16511,
+      "size": "S"
+    },
+    {
+      "color": "Blue Jean",
+      "color_code": "#707e8d",
+      "id": 16512,
+      "size": "M"
+    },
+    {
+      "color": "Blue Jean",
+      "color_code": "#707e8d",
+      "id": 16513,
+      "size": "L"
+    },
+    {
+      "color": "Blue Jean",
+      "color_code": "#707e8d",
+      "id": 16514,
+      "size": "XL"
+    },
+    {
+      "color": "Blue Jean",
+      "color_code": "#707e8d",
+      "id": 16515,
+      "size": "2XL"
+    },
+    {
+      "color": "Blue Jean",
+      "color_code": "#707e8d",
+      "id": 16516,
+      "size": "3XL"
+    },
+    {
+      "color": "Ice Blue",
+      "color_code": "#7a9096",
+      "id": 16517,
+      "size": "S"
+    },
+    {
+      "color": "Ice Blue",
+      "color_code": "#7a9096",
+      "id": 16518,
+      "size": "M"
+    },
+    {
+      "color": "Ice Blue",
+      "color_code": "#7a9096",
+      "id": 16519,
+      "size": "L"
+    },
+    {
+      "color": "Ice Blue",
+      "color_code": "#7a9096",
+      "id": 16520,
+      "size": "XL"
+    },
+    {
+      "color": "Ice Blue",
+      "color_code": "#7a9096",
+      "id": 16521,
+      "size": "2XL"
+    },
+    {
+      "color": "Ice Blue",
+      "color_code": "#7a9096",
+      "id": 16522,
+      "size": "3XL"
+    },
+    {
+      "color": "Ivory",
+      "color_code": "#fff4d9",
+      "id": 16523,
+      "size": "S"
+    },
+    {
+      "color": "Ivory",
+      "color_code": "#fff4d9",
+      "id": 16524,
+      "size": "M"
+    },
+    {
+      "color": "Ivory",
+      "color_code": "#fff4d9",
+      "id": 16525,
+      "size": "L"
+    },
+    {
+      "color": "Ivory",
+      "color_code": "#fff4d9",
+      "id": 16526,
+      "size": "XL"
+    },
+    {
+      "color": "Ivory",
+      "color_code": "#fff4d9",
+      "id": 16527,
+      "size": "2XL"
+    },
+    {
+      "color": "Ivory",
+      "color_code": "#fff4d9",
+      "id": 16528,
+      "size": "3XL"
+    },
+    {
+      "color": "Seafoam",
+      "color_code": "#69a999",
+      "id": 16529,
+      "size": "S"
+    },
+    {
+      "color": "Seafoam",
+      "color_code": "#69a999",
+      "id": 16530,
+      "size": "M"
+    },
+    {
+      "color": "Seafoam",
+      "color_code": "#69a999",
+      "id": 16531,
+      "size": "L"
+    },
+    {
+      "color": "Seafoam",
+      "color_code": "#69a999",
+      "id": 16532,
+      "size": "XL"
+    },
+    {
+      "color": "Seafoam",
+      "color_code": "#69a999",
+      "id": 16533,
+      "size": "2XL"
+    },
+    {
+      "color": "Seafoam",
+      "color_code": "#69a999",
+      "id": 16534,
+      "size": "3XL"
+    },
+    {
+      "color": "Light Green",
+      "color_code": "#608267",
+      "id": 16535,
+      "size": "S"
+    },
+    {
+      "color": "Light Green",
+      "color_code": "#608267",
+      "id": 16536,
+      "size": "M"
+    },
+    {
+      "color": "Light Green",
+      "color_code": "#608267",
+      "id": 16537,
+      "size": "L"
+    },
+    {
+      "color": "Light Green",
+      "color_code": "#608267",
+      "id": 16538,
+      "size": "XL"
+    },
+    {
+      "color": "Light Green",
+      "color_code": "#608267",
+      "id": 16539,
+      "size": "2XL"
+    },
+    {
+      "color": "Light Green",
+      "color_code": "#608267",
+      "id": 16540,
+      "size": "3XL"
+    },
+    {
+      "color": "Blossom",
+      "color_code": "#ffd6e1",
+      "id": 16541,
+      "size": "S"
+    },
+    {
+      "color": "Blossom",
+      "color_code": "#ffd6e1",
+      "id": 16542,
+      "size": "M"
+    },
+    {
+      "color": "Blossom",
+      "color_code": "#ffd6e1",
+      "id": 16543,
+      "size": "L"
+    },
+    {
+      "color": "Blossom",
+      "color_code": "#ffd6e1",
+      "id": 16544,
+      "size": "XL"
+    },
+    {
+      "color": "Blossom",
+      "color_code": "#ffd6e1",
+      "id": 16545,
+      "size": "2XL"
+    },
+    {
+      "color": "Blossom",
+      "color_code": "#ffd6e1",
+      "id": 16546,
+      "size": "3XL"
+    },
+    {
+      "color": "Crimson",
+      "color_code": "#bb5151",
+      "id": 16547,
+      "size": "S"
+    },
+    {
+      "color": "Crimson",
+      "color_code": "#bb5151",
+      "id": 16548,
+      "size": "M"
+    },
+    {
+      "color": "Crimson",
+      "color_code": "#bb5151",
+      "id": 16549,
+      "size": "L"
+    },
+    {
+      "color": "Crimson",
+      "color_code": "#bb5151",
+      "id": 16550,
+      "size": "XL"
+    },
+    {
+      "color": "Crimson",
+      "color_code": "#bb5151",
+      "id": 16551,
+      "size": "2XL"
+    },
+    {
+      "color": "Crimson",
+      "color_code": "#bb5151",
+      "id": 16552,
+      "size": "3XL"
+    },
+    {
+      "color": "Berry",
+      "color_code": "#8e5a7b",
+      "id": 17497,
+      "size": "4XL"
+    },
+    {
+      "color": "Flo Blue",
+      "color_code": "#7888d2",
+      "id": 17498,
+      "size": "4XL"
+    },
+    {
+      "color": "True Navy",
+      "color_code": "#1e2c4a",
+      "id": 17499,
+      "size": "4XL"
+    },
+    {
+      "color": "Black",
+      "color_code": "#1b1b1c",
+      "id": 17500,
+      "size": "4XL"
+    },
+    {
+      "color": "Grey",
+      "color_code": "#92928f",
+      "id": 17501,
+      "size": "4XL"
+    },
+    {
+      "color": "Violet",
+      "color_code": "#9a8ad2",
+      "id": 17502,
+      "size": "4XL"
+    },
+    {
+      "color": "Blossom",
+      "color_code": "#ffd6e1",
+      "id": 17503,
+      "size": "4XL"
+    },
+    {
+      "color": "Ice Blue",
+      "color_code": "#7a9096",
+      "id": 17504,
+      "size": "4XL"
+    },
+    {
+      "color": "Watermelon",
+      "color_code": "#d15c68",
+      "id": 17505,
+      "size": "4XL"
+    },
+    {
+      "color": "Blue Jean",
+      "color_code": "#707e8d",
+      "id": 17506,
+      "size": "4XL"
+    },
+    {
+      "color": "Ivory",
+      "color_code": "#fff4d9",
+      "id": 17507,
+      "size": "4XL"
+    },
+    {
+      "color": "White",
+      "color_code": "#ffffff",
+      "id": 17508,
+      "size": "4XL"
+    },
+    {
+      "color": "Brick",
+      "color_code": "#8d4b54",
+      "id": 17509,
+      "size": "4XL"
+    },
+    {
+      "color": "Light Green",
+      "color_code": "#608267",
+      "id": 17510,
+      "size": "4XL"
+    },
+    {
+      "color": "Butter",
+      "color_code": "#ffe09e",
+      "id": 17511,
+      "size": "4XL"
+    },
+    {
+      "color": "Red",
+      "color_code": "#bb1035",
+      "id": 17512,
+      "size": "4XL"
+    },
+    {
+      "color": "Crimson",
+      "color_code": "#bb5151",
+      "id": 17513,
+      "size": "4XL"
+    },
+    {
+      "color": "Seafoam",
+      "color_code": "#69a999",
+      "id": 17514,
+      "size": "4XL"
+    },
+    {
+      "color": "Chambray",
+      "color_code": "#d9f3ff",
+      "id": 17648,
+      "size": "S"
+    },
+    {
+      "color": "Chambray",
+      "color_code": "#d9f3ff",
+      "id": 17649,
+      "size": "M"
+    },
+    {
+      "color": "Chambray",
+      "color_code": "#d9f3ff",
+      "id": 17650,
+      "size": "L"
+    },
+    {
+      "color": "Chambray",
+      "color_code": "#d9f3ff",
+      "id": 17651,
+      "size": "XL"
+    },
+    {
+      "color": "Chambray",
+      "color_code": "#d9f3ff",
+      "id": 17652,
+      "size": "2XL"
+    },
+    {
+      "color": "Chambray",
+      "color_code": "#d9f3ff",
+      "id": 17653,
+      "size": "3XL"
+    },
+    {
+      "color": "Chambray",
+      "color_code": "#d9f3ff",
+      "id": 17654,
+      "size": "4XL"
+    },
+    {
+      "color": "Granite",
+      "color_code": "#a6abaa",
+      "id": 17655,
+      "size": "S"
+    },
+    {
+      "color": "Granite",
+      "color_code": "#a6abaa",
+      "id": 17656,
+      "size": "M"
+    },
+    {
+      "color": "Granite",
+      "color_code": "#a6abaa",
+      "id": 17657,
+      "size": "L"
+    },
+    {
+      "color": "Granite",
+      "color_code": "#a6abaa",
+      "id": 17658,
+      "size": "XL"
+    },
+    {
+      "color": "Granite",
+      "color_code": "#a6abaa",
+      "id": 17659,
+      "size": "2XL"
+    },
+    {
+      "color": "Granite",
+      "color_code": "#a6abaa",
+      "id": 17660,
+      "size": "3XL"
+    },
+    {
+      "color": "Granite",
+      "color_code": "#a6abaa",
+      "id": 17661,
+      "size": "4XL"
+    },
+    {
+      "color": "Terracotta",
+      "color_code": "#ff9364",
+      "id": 17662,
+      "size": "S"
+    },
+    {
+      "color": "Terracotta",
+      "color_code": "#ff9364",
+      "id": 17663,
+      "size": "M"
+    },
+    {
+      "color": "Terracotta",
+      "color_code": "#ff9364",
+      "id": 17664,
+      "size": "L"
+    },
+    {
+      "color": "Terracotta",
+      "color_code": "#ff9364",
+      "id": 17665,
+      "size": "XL"
+    },
+    {
+      "color": "Terracotta",
+      "color_code": "#ff9364",
+      "id": 17666,
+      "size": "2XL"
+    },
+    {
+      "color": "Terracotta",
+      "color_code": "#ff9364",
+      "id": 17667,
+      "size": "3XL"
+    },
+    {
+      "color": "Terracotta",
+      "color_code": "#ff9364",
+      "id": 17668,
+      "size": "4XL"
+    },
+    {
+      "color": "Paprika",
+      "color_code": "#fe4747",
+      "id": 17669,
+      "size": "S"
+    },
+    {
+      "color": "Paprika",
+      "color_code": "#fe4747",
+      "id": 17670,
+      "size": "M"
+    },
+    {
+      "color": "Paprika",
+      "color_code": "#fe4747",
+      "id": 17671,
+      "size": "L"
+    },
+    {
+      "color": "Paprika",
+      "color_code": "#fe4747",
+      "id": 17672,
+      "size": "XL"
+    },
+    {
+      "color": "Paprika",
+      "color_code": "#fe4747",
+      "id": 17673,
+      "size": "2XL"
+    },
+    {
+      "color": "Paprika",
+      "color_code": "#fe4747",
+      "id": 17674,
+      "size": "3XL"
+    },
+    {
+      "color": "Paprika",
+      "color_code": "#fe4747",
+      "id": 17675,
+      "size": "4XL"
+    },
+    {
+      "color": "Lagoon Blue",
+      "color_code": "#92dedb",
+      "id": 17679,
+      "size": "S"
+    },
+    {
+      "color": "Lagoon Blue",
+      "color_code": "#92dedb",
+      "id": 17680,
+      "size": "L"
+    },
+    {
+      "color": "Lagoon Blue",
+      "color_code": "#92dedb",
+      "id": 17681,
+      "size": "M"
+    },
+    {
+      "color": "Lagoon Blue",
+      "color_code": "#92dedb",
+      "id": 17682,
+      "size": "XL"
+    },
+    {
+      "color": "Lagoon Blue",
+      "color_code": "#92dedb",
+      "id": 17683,
+      "size": "2XL"
+    },
+    {
+      "color": "Lagoon Blue",
+      "color_code": "#92dedb",
+      "id": 17684,
+      "size": "3XL"
+    },
+    {
+      "color": "Lagoon Blue",
+      "color_code": "#92dedb",
+      "id": 17685,
+      "size": "4XL"
+    },
+    {
+      "color": "Blue Spruce",
+      "color_code": "#4c6151",
+      "id": 17686,
+      "size": "S"
+    },
+    {
+      "color": "Blue Spruce",
+      "color_code": "#4c6151",
+      "id": 17687,
+      "size": "M"
+    },
+    {
+      "color": "Blue Spruce",
+      "color_code": "#4c6151",
+      "id": 17688,
+      "size": "L"
+    },
+    {
+      "color": "Blue Spruce",
+      "color_code": "#4c6151",
+      "id": 17689,
+      "size": "XL"
+    },
+    {
+      "color": "Blue Spruce",
+      "color_code": "#4c6151",
+      "id": 17690,
+      "size": "2XL"
+    },
+    {
+      "color": "Blue Spruce",
+      "color_code": "#4c6151",
+      "id": 17691,
+      "size": "3XL"
+    },
+    {
+      "color": "Blue Spruce",
+      "color_code": "#4c6151",
+      "id": 17692,
+      "size": "4XL"
+    },
+    {
+      "color": "Pepper",
+      "color_code": "#514f4c",
+      "id": 17693,
+      "size": "S"
+    },
+    {
+      "color": "Pepper",
+      "color_code": "#514f4c",
+      "id": 17694,
+      "size": "M"
+    },
+    {
+      "color": "Pepper",
+      "color_code": "#514f4c",
+      "id": 17695,
+      "size": "L"
+    },
+    {
+      "color": "Pepper",
+      "color_code": "#514f4c",
+      "id": 17696,
+      "size": "XL"
+    },
+    {
+      "color": "Pepper",
+      "color_code": "#514f4c",
+      "id": 17697,
+      "size": "2XL"
+    },
+    {
+      "color": "Pepper",
+      "color_code": "#514f4c",
+      "id": 17698,
+      "size": "3XL"
+    },
+    {
+      "color": "Pepper",
+      "color_code": "#514f4c",
+      "id": 17699,
+      "size": "4XL"
+    },
+    {
+      "color": "Moss",
+      "color_code": "#6b7053",
+      "id": 17700,
+      "size": "S"
+    },
+    {
+      "color": "Moss",
+      "color_code": "#6b7053",
+      "id": 17701,
+      "size": "M"
+    },
+    {
+      "color": "Moss",
+      "color_code": "#6b7053",
+      "id": 17702,
+      "size": "XL"
+    },
+    {
+      "color": "Moss",
+      "color_code": "#6b7053",
+      "id": 17703,
+      "size": "L"
+    },
+    {
+      "color": "Moss",
+      "color_code": "#6b7053",
+      "id": 17704,
+      "size": "2XL"
+    },
+    {
+      "color": "Moss",
+      "color_code": "#6b7053",
+      "id": 17705,
+      "size": "3XL"
+    },
+    {
+      "color": "Moss",
+      "color_code": "#6b7053",
+      "id": 17706,
+      "size": "4XL"
+    },
+    {
+      "color": "Bay",
+      "color_code": "#b8bfab",
+      "id": 17707,
+      "size": "S"
+    },
+    {
+      "color": "Bay",
+      "color_code": "#b8bfab",
+      "id": 17708,
+      "size": "M"
+    },
+    {
+      "color": "Bay",
+      "color_code": "#b8bfab",
+      "id": 17709,
+      "size": "L"
+    },
+    {
+      "color": "Bay",
+      "color_code": "#b8bfab",
+      "id": 17710,
+      "size": "XL"
+    },
+    {
+      "color": "Bay",
+      "color_code": "#b8bfab",
+      "id": 17711,
+      "size": "2XL"
+    },
+    {
+      "color": "Bay",
+      "color_code": "#b8bfab",
+      "id": 17712,
+      "size": "3XL"
+    },
+    {
+      "color": "Bay",
+      "color_code": "#b8bfab",
+      "id": 17713,
+      "size": "4XL"
+    },
+    {
+      "color": "Espresso",
+      "color_code": "#87634a",
+      "id": 21243,
+      "size": "S"
+    },
+    {
+      "color": "Espresso",
+      "color_code": "#87634a",
+      "id": 21244,
+      "size": "M"
+    },
+    {
+      "color": "Espresso",
+      "color_code": "#87634a",
+      "id": 21245,
+      "size": "L"
+    },
+    {
+      "color": "Espresso",
+      "color_code": "#87634a",
+      "id": 21246,
+      "size": "XL"
+    },
+    {
+      "color": "Espresso",
+      "color_code": "#87634a",
+      "id": 21247,
+      "size": "2XL"
+    },
+    {
+      "color": "Espresso",
+      "color_code": "#87634a",
+      "id": 21248,
+      "size": "3XL"
+    },
+    {
+      "color": "Espresso",
+      "color_code": "#87634a",
+      "id": 21249,
+      "size": "4XL"
+    },
+    {
+      "color": "Crunchberry",
+      "color_code": "#ff748e",
+      "id": 21250,
+      "size": "S"
+    },
+    {
+      "color": "Crunchberry",
+      "color_code": "#ff748e",
+      "id": 21251,
+      "size": "M"
+    },
+    {
+      "color": "Crunchberry",
+      "color_code": "#ff748e",
+      "id": 21252,
+      "size": "L"
+    },
+    {
+      "color": "Crunchberry",
+      "color_code": "#ff748e",
+      "id": 21253,
+      "size": "XL"
+    },
+    {
+      "color": "Crunchberry",
+      "color_code": "#ff748e",
+      "id": 21254,
+      "size": "2XL"
+    },
+    {
+      "color": "Crunchberry",
+      "color_code": "#ff748e",
+      "id": 21255,
+      "size": "3XL"
+    },
+    {
+      "color": "Crunchberry",
+      "color_code": "#ff748e",
+      "id": 21256,
+      "size": "4XL"
+    },
+    {
+      "color": "Orchid",
+      "color_code": "#ead3f2",
+      "id": 21257,
+      "size": "S"
+    },
+    {
+      "color": "Orchid",
+      "color_code": "#ead3f2",
+      "id": 21258,
+      "size": "M"
+    },
+    {
+      "color": "Orchid",
+      "color_code": "#ead3f2",
+      "id": 21259,
+      "size": "L"
+    },
+    {
+      "color": "Orchid",
+      "color_code": "#ead3f2",
+      "id": 21260,
+      "size": "XL"
+    },
+    {
+      "color": "Orchid",
+      "color_code": "#ead3f2",
+      "id": 21261,
+      "size": "2XL"
+    },
+    {
+      "color": "Orchid",
+      "color_code": "#ead3f2",
+      "id": 21262,
+      "size": "3XL"
+    },
+    {
+      "color": "Orchid",
+      "color_code": "#ead3f2",
+      "id": 21263,
+      "size": "4XL"
+    },
+    {
+      "color": "Graphite",
+      "color_code": "#3e3737",
+      "id": 21264,
+      "size": "S"
+    },
+    {
+      "color": "Graphite",
+      "color_code": "#3e3737",
+      "id": 21265,
+      "size": "M"
+    },
+    {
+      "color": "Graphite",
+      "color_code": "#3e3737",
+      "id": 21266,
+      "size": "L"
+    },
+    {
+      "color": "Graphite",
+      "color_code": "#3e3737",
+      "id": 21267,
+      "size": "XL"
+    },
+    {
+      "color": "Graphite",
+      "color_code": "#3e3737",
+      "id": 21268,
+      "size": "2XL"
+    },
+    {
+      "color": "Graphite",
+      "color_code": "#3e3737",
+      "id": 21269,
+      "size": "3XL"
+    },
+    {
+      "color": "Graphite",
+      "color_code": "#3e3737",
+      "id": 21270,
+      "size": "4XL"
+    },
+    {
+      "color": "Yam",
+      "color_code": "#db642f",
+      "id": 21271,
+      "size": "S"
+    },
+    {
+      "color": "Yam",
+      "color_code": "#db642f",
+      "id": 21272,
+      "size": "M"
+    },
+    {
+      "color": "Yam",
+      "color_code": "#db642f",
+      "id": 21273,
+      "size": "L"
+    },
+    {
+      "color": "Yam",
+      "color_code": "#db642f",
+      "id": 21274,
+      "size": "XL"
+    },
+    {
+      "color": "Yam",
+      "color_code": "#db642f",
+      "id": 21275,
+      "size": "2XL"
+    },
+    {
+      "color": "Yam",
+      "color_code": "#db642f",
+      "id": 21276,
+      "size": "3XL"
+    },
+    {
+      "color": "Yam",
+      "color_code": "#db642f",
+      "id": 21277,
+      "size": "4XL"
+    },
+    {
+      "color": "Washed Denim",
+      "color_code": "#98aed1",
+      "id": 21506,
+      "size": "S"
+    },
+    {
+      "color": "Washed Denim",
+      "color_code": "#98aed1",
+      "id": 21507,
+      "size": "M"
+    },
+    {
+      "color": "Washed Denim",
+      "color_code": "#98aed1",
+      "id": 21508,
+      "size": "L"
+    },
+    {
+      "color": "Washed Denim",
+      "color_code": "#98aed1",
+      "id": 21509,
+      "size": "XL"
+    },
+    {
+      "color": "Washed Denim",
+      "color_code": "#98aed1",
+      "id": 21510,
+      "size": "2XL"
+    },
+    {
+      "color": "Washed Denim",
+      "color_code": "#98aed1",
+      "id": 21511,
+      "size": "3XL"
+    },
+    {
+      "color": "Washed Denim",
+      "color_code": "#98aed1",
+      "id": 21512,
+      "size": "4XL"
+    },
+    {
+      "color": "Chalky Mint",
+      "color_code": "#a1f2dc",
+      "id": 21513,
+      "size": "S"
+    },
+    {
+      "color": "Chalky Mint",
+      "color_code": "#a1f2dc",
+      "id": 21514,
+      "size": "M"
+    },
+    {
+      "color": "Chalky Mint",
+      "color_code": "#a1f2dc",
+      "id": 21515,
+      "size": "L"
+    },
+    {
+      "color": "Chalky Mint",
+      "color_code": "#a1f2dc",
+      "id": 21516,
+      "size": "XL"
+    },
+    {
+      "color": "Chalky Mint",
+      "color_code": "#a1f2dc",
+      "id": 21517,
+      "size": "2XL"
+    },
+    {
+      "color": "Chalky Mint",
+      "color_code": "#a1f2dc",
+      "id": 21518,
+      "size": "3XL"
+    },
+    {
+      "color": "Chalky Mint",
+      "color_code": "#a1f2dc",
+      "id": 21519,
+      "size": "4XL"
+    },
+    {
+      "color": "Denim",
+      "color_code": "#565a67",
+      "id": 21520,
+      "size": "S"
+    },
+    {
+      "color": "Denim",
+      "color_code": "#565a67",
+      "id": 21521,
+      "size": "M"
+    },
+    {
+      "color": "Denim",
+      "color_code": "#565a67",
+      "id": 21522,
+      "size": "L"
+    },
+    {
+      "color": "Denim",
+      "color_code": "#565a67",
+      "id": 21523,
+      "size": "XL"
+    },
+    {
+      "color": "Denim",
+      "color_code": "#565a67",
+      "id": 21524,
+      "size": "2XL"
+    },
+    {
+      "color": "Denim",
+      "color_code": "#565a67",
+      "id": 21525,
+      "size": "3XL"
+    },
+    {
+      "color": "Denim",
+      "color_code": "#565a67",
+      "id": 21526,
+      "size": "4XL"
+    },
+    {
+      "color": "Island Reef",
+      "color_code": "#b8ffca",
+      "id": 21527,
+      "size": "S"
+    },
+    {
+      "color": "Island Reef",
+      "color_code": "#b8ffca",
+      "id": 21528,
+      "size": "M"
+    },
+    {
+      "color": "Island Reef",
+      "color_code": "#b8ffca",
+      "id": 21529,
+      "size": "L"
+    },
+    {
+      "color": "Island Reef",
+      "color_code": "#b8ffca",
+      "id": 21530,
+      "size": "XL"
+    },
+    {
+      "color": "Island Reef",
+      "color_code": "#b8ffca",
+      "id": 21531,
+      "size": "2XL"
+    },
+    {
+      "color": "Island Reef",
+      "color_code": "#b8ffca",
+      "id": 21532,
+      "size": "3XL"
+    },
+    {
+      "color": "Island Reef",
+      "color_code": "#b8ffca",
+      "id": 21533,
+      "size": "4XL"
+    },
+    {
+      "color": "Khaki",
+      "color_code": "#b3ab8b",
+      "id": 21534,
+      "size": "S"
+    },
+    {
+      "color": "Khaki",
+      "color_code": "#b3ab8b",
+      "id": 21535,
+      "size": "M"
+    },
+    {
+      "color": "Khaki",
+      "color_code": "#b3ab8b",
+      "id": 21536,
+      "size": "L"
+    },
+    {
+      "color": "Khaki",
+      "color_code": "#b3ab8b",
+      "id": 21537,
+      "size": "XL"
+    },
+    {
+      "color": "Khaki",
+      "color_code": "#b3ab8b",
+      "id": 21538,
+      "size": "2XL"
+    },
+    {
+      "color": "Khaki",
+      "color_code": "#b3ab8b",
+      "id": 21539,
+      "size": "3XL"
+    },
+    {
+      "color": "Khaki",
+      "color_code": "#b3ab8b",
+      "id": 21540,
+      "size": "4XL"
+    },
+    {
+      "color": "Midnight",
+      "color_code": "#3a4e63",
+      "id": 21541,
+      "size": "S"
+    },
+    {
+      "color": "Midnight",
+      "color_code": "#3a4e63",
+      "id": 21542,
+      "size": "M"
+    },
+    {
+      "color": "Midnight",
+      "color_code": "#3a4e63",
+      "id": 21543,
+      "size": "L"
+    },
+    {
+      "color": "Midnight",
+      "color_code": "#3a4e63",
+      "id": 21544,
+      "size": "XL"
+    },
+    {
+      "color": "Midnight",
+      "color_code": "#3a4e63",
+      "id": 21545,
+      "size": "2XL"
+    },
+    {
+      "color": "Midnight",
+      "color_code": "#3a4e63",
+      "id": 21546,
+      "size": "3XL"
+    },
+    {
+      "color": "Midnight",
+      "color_code": "#3a4e63",
+      "id": 21547,
+      "size": "4XL"
+    },
+    {
+      "color": "Mustard",
+      "color_code": "#ffbc5a",
+      "id": 21548,
+      "size": "S"
+    },
+    {
+      "color": "Mustard",
+      "color_code": "#ffbc5a",
+      "id": 21549,
+      "size": "M"
+    },
+    {
+      "color": "Mustard",
+      "color_code": "#ffbc5a",
+      "id": 21550,
+      "size": "L"
+    },
+    {
+      "color": "Mustard",
+      "color_code": "#ffbc5a",
+      "id": 21551,
+      "size": "XL"
+    },
+    {
+      "color": "Mustard",
+      "color_code": "#ffbc5a",
+      "id": 21552,
+      "size": "2XL"
+    },
+    {
+      "color": "Mustard",
+      "color_code": "#ffbc5a",
+      "id": 21553,
+      "size": "3XL"
+    },
+    {
+      "color": "Mustard",
+      "color_code": "#ffbc5a",
+      "id": 21554,
+      "size": "4XL"
+    },
+    {
+      "color": "Navy",
+      "color_code": "#424150",
+      "id": 21555,
+      "size": "S"
+    },
+    {
+      "color": "Navy",
+      "color_code": "#424150",
+      "id": 21556,
+      "size": "M"
+    },
+    {
+      "color": "Navy",
+      "color_code": "#424150",
+      "id": 21557,
+      "size": "L"
+    },
+    {
+      "color": "Navy",
+      "color_code": "#424150",
+      "id": 21558,
+      "size": "XL"
+    },
+    {
+      "color": "Navy",
+      "color_code": "#424150",
+      "id": 21559,
+      "size": "2XL"
+    },
+    {
+      "color": "Navy",
+      "color_code": "#424150",
+      "id": 21560,
+      "size": "3XL"
+    },
+    {
+      "color": "Navy",
+      "color_code": "#424150",
+      "id": 21561,
+      "size": "4XL"
+    },
+    {
+      "color": "Sage",
+      "color_code": "#49482e",
+      "id": 21562,
+      "size": "S"
+    },
+    {
+      "color": "Sage",
+      "color_code": "#49482e",
+      "id": 21563,
+      "size": "M"
+    },
+    {
+      "color": "Sage",
+      "color_code": "#49482e",
+      "id": 21564,
+      "size": "L"
+    },
+    {
+      "color": "Sage",
+      "color_code": "#49482e",
+      "id": 21565,
+      "size": "XL"
+    },
+    {
+      "color": "Sage",
+      "color_code": "#49482e",
+      "id": 21566,
+      "size": "2XL"
+    },
+    {
+      "color": "Sage",
+      "color_code": "#49482e",
+      "id": 21567,
+      "size": "3XL"
+    },
+    {
+      "color": "Sage",
+      "color_code": "#49482e",
+      "id": 21568,
+      "size": "4XL"
+    },
+    {
+      "color": "Mystic Blue",
+      "color_code": "#5068AB",
+      "id": 22076,
+      "size": "S"
+    },
+    {
+      "color": "Mystic Blue",
+      "color_code": "#5068AB",
+      "id": 22078,
+      "size": "M"
+    },
+    {
+      "color": "Mystic Blue",
+      "color_code": "#5068AB",
+      "id": 22080,
+      "size": "L"
+    },
+    {
+      "color": "Mystic Blue",
+      "color_code": "#5068AB",
+      "id": 22082,
+      "size": "XL"
+    },
+    {
+      "color": "Mystic Blue",
+      "color_code": "#5068AB",
+      "id": 22084,
+      "size": "2XL"
+    },
+    {
+      "color": "Mystic Blue",
+      "color_code": "#5068AB",
+      "id": 22086,
+      "size": "3XL"
+    },
+    {
+      "color": "Mystic Blue",
+      "color_code": "#5068AB",
+      "id": 22088,
+      "size": "4XL"
+    },
+    {
+      "color": "Burnt orange",
+      "color_code": "#FF7842",
+      "id": 22089,
+      "size": "S"
+    },
+    {
+      "color": "Burnt orange",
+      "color_code": "#FF7842",
+      "id": 22090,
+      "size": "M"
+    },
+    {
+      "color": "Burnt orange",
+      "color_code": "#FF7842",
+      "id": 22091,
+      "size": "L"
+    },
+    {
+      "color": "Burnt orange",
+      "color_code": "#FF7842",
+      "id": 22092,
+      "size": "XL"
+    },
+    {
+      "color": "Burnt orange",
+      "color_code": "#FF7842",
+      "id": 22093,
+      "size": "2XL"
+    },
+    {
+      "color": "Burnt orange",
+      "color_code": "#FF7842",
+      "id": 22094,
+      "size": "3XL"
+    },
+    {
+      "color": "Burnt orange",
+      "color_code": "#FF7842",
+      "id": 22095,
+      "size": "4XL"
+    },
+    {
+      "color": "Grape",
+      "color_code": "#644E6D",
+      "id": 22096,
+      "size": "S"
+    },
+    {
+      "color": "Grape",
+      "color_code": "#644E6D",
+      "id": 22097,
+      "size": "M"
+    },
+    {
+      "color": "Grape",
+      "color_code": "#644E6D",
+      "id": 22098,
+      "size": "L"
+    },
+    {
+      "color": "Grape",
+      "color_code": "#644E6D",
+      "id": 22099,
+      "size": "XL"
+    },
+    {
+      "color": "Grape",
+      "color_code": "#644E6D",
+      "id": 22100,
+      "size": "2XL"
+    },
+    {
+      "color": "Grape",
+      "color_code": "#644E6D",
+      "id": 22101,
+      "size": "3XL"
+    },
+    {
+      "color": "Grape",
+      "color_code": "#644E6D",
+      "id": 22102,
+      "size": "4XL"
+    },
+    {
+      "color": "Hemp",
+      "color_code": "#4F5232",
+      "id": 22103,
+      "size": "S"
+    },
+    {
+      "color": "Hemp",
+      "color_code": "#4F5232",
+      "id": 22104,
+      "size": "M"
+    },
+    {
+      "color": "Hemp",
+      "color_code": "#4F5232",
+      "id": 22105,
+      "size": "L"
+    },
+    {
+      "color": "Hemp",
+      "color_code": "#4F5232",
+      "id": 22106,
+      "size": "XL"
+    },
+    {
+      "color": "Hemp",
+      "color_code": "#4F5232",
+      "id": 22107,
+      "size": "2XL"
+    },
+    {
+      "color": "Hemp",
+      "color_code": "#4F5232",
+      "id": 22108,
+      "size": "3XL"
+    },
+    {
+      "color": "Hemp",
+      "color_code": "#4F5232",
+      "id": 22109,
+      "size": "4XL"
+    },
+    {
+      "color": "Neon Lemon",
+      "color_code": "#efff99",
+      "id": 52215,
+      "size": "S"
+    },
+    {
+      "color": "Neon Lemon",
+      "color_code": "#efff99",
+      "id": 52218,
+      "size": "M"
+    },
+    {
+      "color": "Neon Lemon",
+      "color_code": "#efff99",
+      "id": 52221,
+      "size": "L"
+    },
+    {
+      "color": "Neon Lemon",
+      "color_code": "#efff99",
+      "id": 52224,
+      "size": "XL"
+    },
+    {
+      "color": "Neon Lemon",
+      "color_code": "#efff99",
+      "id": 52227,
+      "size": "2XL"
+    },
+    {
+      "color": "Neon Lemon",
+      "color_code": "#efff99",
+      "id": 52230,
+      "size": "3XL"
+    },
+    {
+      "color": "Neon Lemon",
+      "color_code": "#efff99",
+      "id": 52233,
+      "size": "4XL"
+    },
+    {
+      "color": "Neon Pink",
+      "color_code": "#ff5ea1",
+      "id": 52236,
+      "size": "S"
+    },
+    {
+      "color": "Neon Pink",
+      "color_code": "#ff5ea1",
+      "id": 52239,
+      "size": "M"
+    },
+    {
+      "color": "Neon Pink",
+      "color_code": "#ff5ea1",
+      "id": 52242,
+      "size": "L"
+    },
+    {
+      "color": "Neon Pink",
+      "color_code": "#ff5ea1",
+      "id": 52245,
+      "size": "XL"
+    },
+    {
+      "color": "Neon Pink",
+      "color_code": "#ff5ea1",
+      "id": 52248,
+      "size": "2XL"
+    },
+    {
+      "color": "Neon Pink",
+      "color_code": "#ff5ea1",
+      "id": 52251,
+      "size": "3XL"
+    },
+    {
+      "color": "Neon Pink",
+      "color_code": "#ff5ea1",
+      "id": 52254,
+      "size": "4XL"
+    },
+    {
+      "color": "Emerald",
+      "color_code": "#306d6e",
+      "id": 52258,
+      "size": "S"
+    },
+    {
+      "color": "Emerald",
+      "color_code": "#306d6e",
+      "id": 52261,
+      "size": "M"
+    },
+    {
+      "color": "Emerald",
+      "color_code": "#306d6e",
+      "id": 52264,
+      "size": "L"
+    },
+    {
+      "color": "Emerald",
+      "color_code": "#306d6e",
+      "id": 52267,
+      "size": "XL"
+    },
+    {
+      "color": "Emerald",
+      "color_code": "#306d6e",
+      "id": 52270,
+      "size": "2XL"
+    },
+    {
+      "color": "Emerald",
+      "color_code": "#306d6e",
+      "id": 52273,
+      "size": "3XL"
+    },
+    {
+      "color": "Emerald",
+      "color_code": "#306d6e",
+      "id": 52276,
+      "size": "4XL"
+    },
+    {
+      "color": "Sandstone",
+      "color_code": "#938a6f",
+      "id": 52280,
+      "size": "S"
+    },
+    {
+      "color": "Wine",
+      "color_code": "#816977",
+      "id": 52281,
+      "size": "S"
+    },
+    {
+      "color": "Sandstone",
+      "color_code": "#938a6f",
+      "id": 52284,
+      "size": "M"
+    },
+    {
+      "color": "Wine",
+      "color_code": "#816977",
+      "id": 52285,
+      "size": "M"
+    },
+    {
+      "color": "Sandstone",
+      "color_code": "#938a6f",
+      "id": 52288,
+      "size": "L"
+    },
+    {
+      "color": "Wine",
+      "color_code": "#816977",
+      "id": 52289,
+      "size": "L"
+    },
+    {
+      "color": "Sandstone",
+      "color_code": "#938a6f",
+      "id": 52292,
+      "size": "XL"
+    },
+    {
+      "color": "Wine",
+      "color_code": "#816977",
+      "id": 52293,
+      "size": "XL"
+    },
+    {
+      "color": "Sandstone",
+      "color_code": "#938a6f",
+      "id": 52296,
+      "size": "2XL"
+    },
+    {
+      "color": "Wine",
+      "color_code": "#816977",
+      "id": 52297,
+      "size": "2XL"
+    },
+    {
+      "color": "Sandstone",
+      "color_code": "#938a6f",
+      "id": 52300,
+      "size": "3XL"
+    },
+    {
+      "color": "Wine",
+      "color_code": "#816977",
+      "id": 52301,
+      "size": "3XL"
+    },
+    {
+      "color": "Sandstone",
+      "color_code": "#938a6f",
+      "id": 52304,
+      "size": "4XL"
+    },
+    {
+      "color": "Wine",
+      "color_code": "#816977",
+      "id": 52305,
+      "size": "4XL"
+    }
+  ]
+}
