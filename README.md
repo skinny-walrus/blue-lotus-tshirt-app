@@ -60,3 +60,20 @@ Google SMTP defaults: `SMTP_HOST=smtp.gmail.com`, `SMTP_PORT=587`, `SMTP_USE_SSL
 Before deployment, set a persistent `FLASK_SECRET_KEY`, `SESSION_COOKIE_SECURE=true`, and enable HTTPS-only hosting. Keep the database and mail credentials outside static/public directories, accessible only to the application owner. Back up the existing database and review personal-data retention. Verify SMTP connectivity and send one explicitly authorized synthetic order to confirm inbox receipt before enabling customer submissions. Google account/admin policy may require another authentication method if app passwords are unavailable.
 
 Testing mocks SMTP; no real customer email is sent by the test suite.
+
+### Product photos from Printful
+
+Run the mockup generator from the repository root with `PRINTFUL_TOKEN` in
+your environment. Set `PRINTFUL_STORE_ID` for an account-level token. Use
+`--base-url` with the public HTTPS origin that serves the original artwork PNGs
+at `/static/`.
+
+```sh
+python -m scripts.generate_mockups --base-url https://your-store.example \
+  --design "Rescue Dog" --design "Mettā Loving-kindness" --color Gray
+```
+
+Omit the filters to generate all shirt designs and colors. Each photo represents
+size M. The generator writes the JPEGs and manifest to `static/mockups/` and
+keeps unfinished task keys in the ignored `instance/` directory. Rerun in the
+same checkout to resume and skip photos whose artwork and settings still match.

@@ -18,6 +18,7 @@ from PIL import Image
 from order_requests import register_order_requests, mail_ready
 from printful_layout import load_layout, placements_for, to_printful_position
 from printful_preview import build_preview_layout
+from printful_mockups import available_mockups
 
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -88,6 +89,9 @@ def create_app(test_config: dict[str, Any] | None = None) -> Flask:
     app.config["PRINTFUL_CATALOG_VARIANTS"] = _catalog_variant_ids(layout)
     preview_layout = build_preview_layout(layout, COLORS, SIZES, app.static_url_path, BASE_DIR / "static")
 
+    def collection_mockups(designs):
+        return available_mockups(BASE_DIR / "static/mockups", app.static_url_path, designs, COLORS)
+
     def collection_preview(designs):
         return {
             color: {name: views[name] for name in designs}
@@ -153,6 +157,7 @@ def create_app(test_config: dict[str, Any] | None = None) -> Flask:
         return render_template(
             "app.html", breeds=BREEDS, artworks=CATALOG, colors=COLORS, sizes=SIZES,
             initial_breed=INITIAL_BREED, preview_layout=collection_preview(ARTWORKS),
+            mockup_photos=collection_mockups(ARTWORKS),
             csrf_token=csrf_token(), base_price_cents=BASE_PRICE_CENTS,
             two_xl_surcharge_cents=TWO_XL_SURCHARGE_CENTS, checkout_configured=checkout_ready(),
         )
@@ -162,6 +167,7 @@ def create_app(test_config: dict[str, Any] | None = None) -> Flask:
         return render_template(
             "virtues.html",
             preview_layout=collection_preview(VIRTUE_ARTWORKS),
+            mockup_photos=collection_mockups(VIRTUE_ARTWORKS),
             color_config={"colors": color_options(), "sizes": SIZES},
         )
 

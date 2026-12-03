@@ -25,6 +25,7 @@ let state={virtue:'metta',color:'Gray',size:'M',side:'back'};
 const $=id=>document.getElementById(id);
 const artwork=$('mettaArt');
 const previewLayout=JSON.parse($('virtuePreviewLayout').textContent);
+const mockupPhotos=JSON.parse($('virtueMockupPhotos').textContent);
 const money=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(n/100);
 let cart=[];try{const saved=JSON.parse(localStorage.getItem('blueLotusCart')||'[]');if(Array.isArray(saved))cart=saved.filter(x=>x&&typeof x.breed==='string'&&(Object.values(products).some(p=>p.cap&&p.name===x.breed)?x.color==='Stone'&&x.size==='One size fits all':Object.hasOwn(colors,x.color)&&sizes.includes(x.size))&&Number.isInteger(x.quantity)&&x.quantity>=1&&x.quantity<=10)}catch{}
 function quantity(){return Number($('quantity').value)}
@@ -40,7 +41,8 @@ function update(){
  if(!cap){
   const view=previewLayout[state.color]?.[product?.name]?.[state.side];
   $('garment').alt=state.color+' shirt '+state.side;
-  if(!applyPrintfulPreview($('shirt'),view,state.side)){
+  const photo=mockupPhotos[state.color]?.[product?.name]?.[state.side];
+  if(!applyPrintfulPreview($('shirt'),view,state.side,photo)){
    const channels=c.hex.slice(1).match(/../g).map(h=>parseInt(h,16)/220);
    $('garmentTintMatrix').setAttribute('values',channels.flatMap(v=>[.2126*v,.7152*v,.0722*v,0,0]).concat([0,0,0,1,0]).join(' '));
    $('garment').src=c.colorized_templates
