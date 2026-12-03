@@ -20,7 +20,7 @@ from PIL import Image
 API = "https://api.printful.com"
 USER_AGENT = "blue-lotus-layout-fetcher/1.0"
 PRODUCT_ID = 586
-PLACEMENTS = ("front", "back", "embroidery_chest_left")
+PLACEMENTS = ("front", "back", "embroidery_chest_left", "label_outside")
 ROOT = Path(__file__).resolve().parents[1]
 IMAGE_EXTENSIONS = {"PNG": "png", "JPEG": "jpg", "WEBP": "webp"}
 
@@ -236,6 +236,18 @@ def fetch_layout(token, root, colors, sizes, *, store_id=None):
         require(site_ids <= covered, f"{face} print files missing for variants {sorted(site_ids - covered)}.")
 
     templates = get_templates(token, variant_ids, site_ids)
+    label = "label_outside"
+    if label in placements:
+        covered = {id_ for area in placements[label] for id_ in area["variant_ids"]}
+        missing = sorted(site_ids - covered)
+        if missing:
+            print(f"Outside label print area missing for storefront variants: {missing}", file=sys.stderr)
+        label_templates = {id_ for row in templates or [] if row["placement"] == label for id_ in row["variant_ids"]}
+        missing_templates = sorted(site_ids - label_templates)
+        if missing_templates:
+            print(f"Outside label mockup missing for storefront variants: {missing_templates}", file=sys.stderr)
+    else:
+        print("Printful did not return a V1 outside label print area.", file=sys.stderr)
     chest = "embroidery_chest_left"
     offers_embroidery = any(
         technique["key"] == "EMBROIDERY" for technique in catalog["product"].get("techniques", [])

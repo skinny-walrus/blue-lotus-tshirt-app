@@ -10,11 +10,11 @@
     },
     {
       "align": "center",
-      "file": "blue-lotus-logo.png",
-      "placement": "back",
+      "file": "bhante-sujatha-logo.png",
+      "placement": "label_outside",
       "status": "CONFIRM",
-      "top_in": 1.0,
-      "width_in": 4.0
+      "top_in": 0.0,
+      "width_in": 3.0
     }
   ],
   "Boston Terrier": [
@@ -28,11 +28,11 @@
     },
     {
       "align": "center",
-      "file": "blue-lotus-logo.png",
-      "placement": "back",
+      "file": "bhante-sujatha-logo.png",
+      "placement": "label_outside",
       "status": "CONFIRM",
-      "top_in": 1.0,
-      "width_in": 4.0
+      "top_in": 0.0,
+      "width_in": 3.0
     }
   ],
   "Dachshund": [
@@ -46,11 +46,11 @@
     },
     {
       "align": "center",
-      "file": "blue-lotus-logo.png",
-      "placement": "back",
+      "file": "bhante-sujatha-logo.png",
+      "placement": "label_outside",
       "status": "CONFIRM",
-      "top_in": 1.0,
-      "width_in": 4.0
+      "top_in": 0.0,
+      "width_in": 3.0
     }
   ],
   "French Bulldog": [
@@ -64,11 +64,11 @@
     },
     {
       "align": "center",
-      "file": "blue-lotus-logo.png",
-      "placement": "back",
+      "file": "bhante-sujatha-logo.png",
+      "placement": "label_outside",
       "status": "CONFIRM",
-      "top_in": 1.0,
-      "width_in": 4.0
+      "top_in": 0.0,
+      "width_in": 3.0
     }
   ],
   "German Shepherd": [
@@ -82,11 +82,11 @@
     },
     {
       "align": "center",
-      "file": "blue-lotus-logo.png",
-      "placement": "back",
+      "file": "bhante-sujatha-logo.png",
+      "placement": "label_outside",
       "status": "CONFIRM",
-      "top_in": 1.0,
-      "width_in": 4.0
+      "top_in": 0.0,
+      "width_in": 3.0
     }
   ],
   "Golden Retriever": [
@@ -100,11 +100,11 @@
     },
     {
       "align": "center",
-      "file": "blue-lotus-logo.png",
-      "placement": "back",
+      "file": "bhante-sujatha-logo.png",
+      "placement": "label_outside",
       "status": "CONFIRM",
-      "top_in": 1.0,
-      "width_in": 4.0
+      "top_in": 0.0,
+      "width_in": 3.0
     }
   ],
   "Jagdterrier": [
@@ -118,11 +118,11 @@
     },
     {
       "align": "center",
-      "file": "blue-lotus-logo.png",
-      "placement": "back",
+      "file": "bhante-sujatha-logo.png",
+      "placement": "label_outside",
       "status": "CONFIRM",
-      "top_in": 1.0,
-      "width_in": 4.0
+      "top_in": 0.0,
+      "width_in": 3.0
     }
   ],
   "Karuṇā Compassion": [
@@ -174,11 +174,11 @@
     },
     {
       "align": "center",
-      "file": "blue-lotus-logo.png",
-      "placement": "back",
+      "file": "bhante-sujatha-logo.png",
+      "placement": "label_outside",
       "status": "CONFIRM",
-      "top_in": 1.0,
-      "width_in": 4.0
+      "top_in": 0.0,
+      "width_in": 3.0
     }
   ],
   "Labrador Retriever": [
@@ -192,11 +192,11 @@
     },
     {
       "align": "center",
-      "file": "blue-lotus-logo.png",
-      "placement": "back",
+      "file": "bhante-sujatha-logo.png",
+      "placement": "label_outside",
       "status": "CONFIRM",
-      "top_in": 1.0,
-      "width_in": 4.0
+      "top_in": 0.0,
+      "width_in": 3.0
     }
   ],
   "Lhasa Apso": [
@@ -210,11 +210,11 @@
     },
     {
       "align": "center",
-      "file": "blue-lotus-logo.png",
-      "placement": "back",
+      "file": "bhante-sujatha-logo.png",
+      "placement": "label_outside",
       "status": "CONFIRM",
-      "top_in": 1.0,
-      "width_in": 4.0
+      "top_in": 0.0,
+      "width_in": 3.0
     }
   ],
   "Living and Dying": [
@@ -228,11 +228,11 @@
     },
     {
       "align": "center",
-      "file": "blue-lotus-logo.png",
-      "placement": "back",
+      "file": "bhante-sujatha-logo.png",
+      "placement": "label_outside",
       "status": "CONFIRM",
-      "top_in": 1.0,
-      "width_in": 4.0
+      "top_in": 0.0,
+      "width_in": 3.0
     }
   ],
   "Mettā Loving-kindness": [
@@ -284,11 +284,11 @@
     },
     {
       "align": "center",
-      "file": "blue-lotus-logo.png",
-      "placement": "back",
+      "file": "bhante-sujatha-logo.png",
+      "placement": "label_outside",
       "status": "CONFIRM",
-      "top_in": 1.0,
-      "width_in": 4.0
+      "top_in": 0.0,
+      "width_in": 3.0
     }
   ],
   "Pit Bull": [
@@ -302,11 +302,11 @@
     },
     {
       "align": "center",
-      "file": "blue-lotus-logo.png",
-      "placement": "back",
+      "file": "bhante-sujatha-logo.png",
+      "placement": "label_outside",
       "status": "CONFIRM",
-      "top_in": 1.0,
-      "width_in": 4.0
+      "top_in": 0.0,
+      "width_in": 3.0
     }
   ],
   "Rescue Dog": [
@@ -320,11 +320,11 @@
     },
     {
       "align": "center",
-      "file": "blue-lotus-logo.png",
-      "placement": "back",
+      "file": "bhante-sujatha-logo.png",
+      "placement": "label_outside",
       "status": "CONFIRM",
-      "top_in": 1.0,
-      "width_in": 4.0
+      "top_in": 0.0,
+      "width_in": 3.0
     }
   ],
   "Rottweiler": [
@@ -338,11 +338,11 @@
     },
     {
       "align": "center",
-      "file": "blue-lotus-logo.png",
-      "placement": "back",
+      "file": "bhante-sujatha-logo.png",
+      "placement": "label_outside",
       "status": "CONFIRM",
-      "top_in": 1.0,
-      "width_in": 4.0
+      "top_in": 0.0,
+      "width_in": 3.0
     }
   ],
   "Sinhala Hound": [
@@ -356,11 +356,11 @@
     },
     {
       "align": "center",
-      "file": "blue-lotus-logo.png",
-      "placement": "back",
+      "file": "bhante-sujatha-logo.png",
+      "placement": "label_outside",
       "status": "CONFIRM",
-      "top_in": 1.0,
-      "width_in": 4.0
+      "top_in": 0.0,
+      "width_in": 3.0
     }
   ],
   "Upekkhā Equanimity": [

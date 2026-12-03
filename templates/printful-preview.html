@@ -1,0 +1,11 @@
+{% macro artwork_style(view) -%}
+  {%- if view %} style="left:{{ view.box.left }}%;top:{{ view.box.top }}%;width:{{ view.box.width }}%"{% endif -%}
+{%- endmacro %}
+
+{% macro garment_style(view) -%}
+  {%- if view and view.background_color %} style="background-color:{{ view.background_color }}"{% endif -%}
+{%- endmacro %}
+
+{% macro shirt_style(view) -%}
+  {%- if view %} style="aspect-ratio:{{ view.aspect_ratio }}"{% endif -%}
+{%- endmacro %}

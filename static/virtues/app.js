@@ -12,7 +12,8 @@ products.karuna_cap={name:'Karuṇā Compassion Cap',file:'compassion-cap.png',c
 const selections={...virtues,metta_cap:{...virtues.metta},karuna_cap:{...virtues.karuna},upekkha_koi:{...virtues.upekkha,name:'Equanimity – Koi'},karuna_crane:{...virtues.karuna,name:'Compassion · Crane'}};
 let state={virtue:'metta',color:'Gray',size:'M',side:'back'};
 const $=id=>document.getElementById(id);
-const artwork=document.createElement('img');artwork.id='mettaArt';artwork.className='metta-art';artwork.src='/static/metta-loving-kindness.png';artwork.alt='Mettā Loving Kindness artwork with Buddha, lotus, landscape and blessing';$('shirt').append(artwork);
+const artwork=$('mettaArt');
+const previewLayout=JSON.parse($('virtuePreviewLayout').textContent);
 const money=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(n/100);
 let cart=[];try{const saved=JSON.parse(localStorage.getItem('blueLotusCart')||'[]');if(Array.isArray(saved))cart=saved.filter(x=>x&&typeof x.breed==='string'&&(Object.values(products).some(p=>p.cap&&p.name===x.breed)?x.color==='Stone'&&x.size==='One size fits all':Object.hasOwn(colors,x.color)&&sizes.includes(x.size))&&Number.isInteger(x.quantity)&&x.quantity>=1&&x.quantity<=10)}catch{}
 function quantity(){return Number($('quantity').value)}
@@ -24,13 +25,19 @@ function update(){
  $('meaning').textContent=v.meaning;$('practice').textContent=v.practice;$('pali').textContent=v.pali+' / '+v.name;
  $('printName').textContent=v.print;$('printName').style.whiteSpace='pre-line';$('printPali').textContent=v.pali;$('printPhrase').textContent=v.phrase;
  $('shirt').className='shirt '+state.side;
- $('garment').src='/static/garment-ivory.png';$('garment').alt=state.color+' shirt '+state.side;
- // Keep the Ivory silhouette and folds for every color; tint only the garment layer.
- const channels=c.hex.slice(1).match(/../g).map(h=>parseInt(h,16)/220);
- $('garmentTintMatrix').setAttribute('values',channels.flatMap(v=>[.2126*v,.7152*v,.0722*v,0,0]).concat([0,0,0,1,0]).join(' '));
- $('garment').style.filter=state.color==='Ivory'?'none':'url(#garmentTint)';
  const product=products[state.virtue];
- if(product&&!cap){artwork.src='/static/previews/'+product.file.replace(/\.png$/,'.webp');artwork.alt=product.name+' artwork and blessing'}
+ if(!cap){
+  const view=previewLayout[state.color]?.[product?.name]?.[state.side];
+  $('garment').alt=state.color+' shirt '+state.side;
+  if(!applyPrintfulPreview($('shirt'),view,state.side)){
+   const channels=c.hex.slice(1).match(/../g).map(h=>parseInt(h,16)/220);
+   $('garmentTintMatrix').setAttribute('values',channels.flatMap(v=>[.2126*v,.7152*v,.0722*v,0,0]).concat([0,0,0,1,0]).join(' '));
+   $('garment').src='/static/garment-ivory.png';
+   $('garment').style.filter=state.color==='Ivory'?'none':'url(#garmentTint)';
+   if(product)artwork.src='/static/previews/'+product.file.replace(/\.png$/,'.webp');
+  }
+  if(product)artwork.alt=product.name+' artwork and blessing';
+ }
  $('chestLogo').hidden=!front;$('printArea').hidden=front||Boolean(product);artwork.hidden=front||!product;$('placement').textContent=front?'Front · Bhante Sujatha logo on wearer’s left chest':product?'Back · '+v.pali+' artwork':'Back · Planned virtue artwork placement';
  $('frontButton').setAttribute('aria-pressed',String(front));$('backButton').setAttribute('aria-pressed',String(!front));
  $('price').textContent=state.size==='2XL'?'$38.00':'$35.00';
