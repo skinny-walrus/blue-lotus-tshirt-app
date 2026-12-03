@@ -7,3 +7,10 @@ header,.top,.hero,.intro,.product,.virtues,.story-inner,footer:not(.footer){max-
 
 /* Allow all three collection links to wrap on smaller screens. */
 header .collections{flex-wrap:wrap;gap:10px 22px}header:has(.collections){height:auto;min-height:88px;flex-wrap:wrap;gap:14px;padding-top:14px;padding-bottom:14px}@media(max-width:600px){header .collections{width:100%;gap:8px 16px}}
+
+/* Keep the Bhante logo the same size in the Kindness and Virtues headers. */
+.collection-header .brand img {
+  width: 108px;
+  height: 58px;
+  object-fit: contain;
+}
