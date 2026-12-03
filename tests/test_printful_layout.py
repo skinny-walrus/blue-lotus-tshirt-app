@@ -16,7 +16,7 @@ def test_every_shirt_has_a_named_record_and_its_original_art(layout):
     for design, artwork in ARTWORKS.items():
         front, back = printing.placements_for(design, layout)
         assert (front["placement"], front["file"]) == ("front", artwork)
-        assert (back["placement"], back["file"]) == ("back", "blue-lotus-logo.png")
+        assert (back["placement"], back["file"]) == ("label_outside", "bhante-sujatha-logo.png")
         assert front["status"] == back["status"] == "CONFIRM"
     for design, artwork in VIRTUE_ARTWORKS.items():
         front, back = printing.placements_for(design, layout)
@@ -127,3 +127,17 @@ def test_design_placement_can_override_the_starting_size(placement_file):
     other, _ = printing.placements_for("Dachshund", layout)
     assert printing.to_printful_position(beagle, layout)["width"] == 1200
     assert printing.to_printful_position(other, layout)["width"] == 1350
+
+
+
+def test_outside_label_uses_its_own_three_inch_print_area(layout):
+    _, label = printing.placements_for("Beagle", layout)
+    assert printing.to_printful_position(label, layout) == {
+        "area_width": 450,
+        "area_height": 450,
+        "width": 450,
+        "height": 450,
+        "top": 0,
+        "left": 0,
+        "limit_to_print_area": True,
+    }
