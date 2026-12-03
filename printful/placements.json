@@ -1,0 +1,404 @@
+{
+  "Beagle": [
+    {
+      "align": "center",
+      "file": "beagle-loving-kindness.png",
+      "placement": "front",
+      "status": "CONFIRM",
+      "top_in": 1.0,
+      "width_in": 9.0
+    },
+    {
+      "align": "center",
+      "file": "blue-lotus-logo.png",
+      "placement": "back",
+      "status": "CONFIRM",
+      "top_in": 1.0,
+      "width_in": 4.0
+    }
+  ],
+  "Boston Terrier": [
+    {
+      "align": "center",
+      "file": "boston-terrier-loving-kindness.png",
+      "placement": "front",
+      "status": "CONFIRM",
+      "top_in": 1.0,
+      "width_in": 9.0
+    },
+    {
+      "align": "center",
+      "file": "blue-lotus-logo.png",
+      "placement": "back",
+      "status": "CONFIRM",
+      "top_in": 1.0,
+      "width_in": 4.0
+    }
+  ],
+  "Dachshund": [
+    {
+      "align": "center",
+      "file": "dachshund-loving-kindness.png",
+      "placement": "front",
+      "status": "CONFIRM",
+      "top_in": 1.0,
+      "width_in": 9.0
+    },
+    {
+      "align": "center",
+      "file": "blue-lotus-logo.png",
+      "placement": "back",
+      "status": "CONFIRM",
+      "top_in": 1.0,
+      "width_in": 4.0
+    }
+  ],
+  "French Bulldog": [
+    {
+      "align": "center",
+      "file": "french-bulldog-loving-kindness.png",
+      "placement": "front",
+      "status": "CONFIRM",
+      "top_in": 1.0,
+      "width_in": 9.0
+    },
+    {
+      "align": "center",
+      "file": "blue-lotus-logo.png",
+      "placement": "back",
+      "status": "CONFIRM",
+      "top_in": 1.0,
+      "width_in": 4.0
+    }
+  ],
+  "German Shepherd": [
+    {
+      "align": "center",
+      "file": "german-shepherd-loving-kindness.png",
+      "placement": "front",
+      "status": "CONFIRM",
+      "top_in": 1.0,
+      "width_in": 9.0
+    },
+    {
+      "align": "center",
+      "file": "blue-lotus-logo.png",
+      "placement": "back",
+      "status": "CONFIRM",
+      "top_in": 1.0,
+      "width_in": 4.0
+    }
+  ],
+  "Golden Retriever": [
+    {
+      "align": "center",
+      "file": "golden-retriever-loving-kindness.png",
+      "placement": "front",
+      "status": "CONFIRM",
+      "top_in": 1.0,
+      "width_in": 9.0
+    },
+    {
+      "align": "center",
+      "file": "blue-lotus-logo.png",
+      "placement": "back",
+      "status": "CONFIRM",
+      "top_in": 1.0,
+      "width_in": 4.0
+    }
+  ],
+  "Jagdterrier": [
+    {
+      "align": "center",
+      "file": "jagdterrier-loving-kindness.png",
+      "placement": "front",
+      "status": "CONFIRM",
+      "top_in": 1.0,
+      "width_in": 9.0
+    },
+    {
+      "align": "center",
+      "file": "blue-lotus-logo.png",
+      "placement": "back",
+      "status": "CONFIRM",
+      "top_in": 1.0,
+      "width_in": 4.0
+    }
+  ],
+  "Karuṇā Compassion": [
+    {
+      "align": "wearer_left_chest",
+      "edge_margin_in": 1.0,
+      "file": "bhante-sujatha-logo.png",
+      "placement": "front",
+      "status": "CONFIRM",
+      "top_in": 1.0,
+      "width_in": 3.5
+    },
+    {
+      "align": "center",
+      "file": "karuna-softer-heart.png",
+      "placement": "back",
+      "status": "CONFIRM",
+      "top_in": 1.0,
+      "width_in": 11.0
+    }
+  ],
+  "Karuṇā Compassion · Crane": [
+    {
+      "align": "wearer_left_chest",
+      "edge_margin_in": 1.0,
+      "file": "bhante-sujatha-logo.png",
+      "placement": "front",
+      "status": "CONFIRM",
+      "top_in": 1.0,
+      "width_in": 3.5
+    },
+    {
+      "align": "center",
+      "file": "compassion-crane.png",
+      "placement": "back",
+      "status": "CONFIRM",
+      "top_in": 1.0,
+      "width_in": 11.0
+    }
+  ],
+  "Labradoodle": [
+    {
+      "align": "center",
+      "file": "labradoodle-loving-kindness.png",
+      "placement": "front",
+      "status": "CONFIRM",
+      "top_in": 1.0,
+      "width_in": 9.0
+    },
+    {
+      "align": "center",
+      "file": "blue-lotus-logo.png",
+      "placement": "back",
+      "status": "CONFIRM",
+      "top_in": 1.0,
+      "width_in": 4.0
+    }
+  ],
+  "Labrador Retriever": [
+    {
+      "align": "center",
+      "file": "labrador-retriever-loving-kindness.png",
+      "placement": "front",
+      "status": "CONFIRM",
+      "top_in": 1.0,
+      "width_in": 9.0
+    },
+    {
+      "align": "center",
+      "file": "blue-lotus-logo.png",
+      "placement": "back",
+      "status": "CONFIRM",
+      "top_in": 1.0,
+      "width_in": 4.0
+    }
+  ],
+  "Lhasa Apso": [
+    {
+      "align": "center",
+      "file": "lhasa-apso-loving-kindness.png",
+      "placement": "front",
+      "status": "CONFIRM",
+      "top_in": 1.0,
+      "width_in": 9.0
+    },
+    {
+      "align": "center",
+      "file": "blue-lotus-logo.png",
+      "placement": "back",
+      "status": "CONFIRM",
+      "top_in": 1.0,
+      "width_in": 4.0
+    }
+  ],
+  "Living and Dying": [
+    {
+      "align": "center",
+      "file": "living-and-dying.png",
+      "placement": "front",
+      "status": "CONFIRM",
+      "top_in": 1.0,
+      "width_in": 9.0
+    },
+    {
+      "align": "center",
+      "file": "blue-lotus-logo.png",
+      "placement": "back",
+      "status": "CONFIRM",
+      "top_in": 1.0,
+      "width_in": 4.0
+    }
+  ],
+  "Mettā Loving-kindness": [
+    {
+      "align": "wearer_left_chest",
+      "edge_margin_in": 1.0,
+      "file": "bhante-sujatha-logo.png",
+      "placement": "front",
+      "status": "CONFIRM",
+      "top_in": 1.0,
+      "width_in": 3.5
+    },
+    {
+      "align": "center",
+      "file": "metta-loving-kindness.png",
+      "placement": "back",
+      "status": "CONFIRM",
+      "top_in": 1.0,
+      "width_in": 11.0
+    }
+  ],
+  "Muditā Joy": [
+    {
+      "align": "wearer_left_chest",
+      "edge_margin_in": 1.0,
+      "file": "bhante-sujatha-logo.png",
+      "placement": "front",
+      "status": "CONFIRM",
+      "top_in": 1.0,
+      "width_in": 3.5
+    },
+    {
+      "align": "center",
+      "file": "mudita-joy.png",
+      "placement": "back",
+      "status": "CONFIRM",
+      "top_in": 1.0,
+      "width_in": 11.0
+    }
+  ],
+  "Norwich Terrier": [
+    {
+      "align": "center",
+      "file": "norwich-terrier-loving-kindness.png",
+      "placement": "front",
+      "status": "CONFIRM",
+      "top_in": 1.0,
+      "width_in": 9.0
+    },
+    {
+      "align": "center",
+      "file": "blue-lotus-logo.png",
+      "placement": "back",
+      "status": "CONFIRM",
+      "top_in": 1.0,
+      "width_in": 4.0
+    }
+  ],
+  "Pit Bull": [
+    {
+      "align": "center",
+      "file": "pit-bull-loving-kindness.png",
+      "placement": "front",
+      "status": "CONFIRM",
+      "top_in": 1.0,
+      "width_in": 9.0
+    },
+    {
+      "align": "center",
+      "file": "blue-lotus-logo.png",
+      "placement": "back",
+      "status": "CONFIRM",
+      "top_in": 1.0,
+      "width_in": 4.0
+    }
+  ],
+  "Rescue Dog": [
+    {
+      "align": "center",
+      "file": "rescue-dog-loving-kindness.png",
+      "placement": "front",
+      "status": "CONFIRM",
+      "top_in": 1.0,
+      "width_in": 9.0
+    },
+    {
+      "align": "center",
+      "file": "blue-lotus-logo.png",
+      "placement": "back",
+      "status": "CONFIRM",
+      "top_in": 1.0,
+      "width_in": 4.0
+    }
+  ],
+  "Rottweiler": [
+    {
+      "align": "center",
+      "file": "rottweiler-loving-kindness.png",
+      "placement": "front",
+      "status": "CONFIRM",
+      "top_in": 1.0,
+      "width_in": 9.0
+    },
+    {
+      "align": "center",
+      "file": "blue-lotus-logo.png",
+      "placement": "back",
+      "status": "CONFIRM",
+      "top_in": 1.0,
+      "width_in": 4.0
+    }
+  ],
+  "Sinhala Hound": [
+    {
+      "align": "center",
+      "file": "sinhala-hound-loving-kindness.png",
+      "placement": "front",
+      "status": "CONFIRM",
+      "top_in": 1.0,
+      "width_in": 9.0
+    },
+    {
+      "align": "center",
+      "file": "blue-lotus-logo.png",
+      "placement": "back",
+      "status": "CONFIRM",
+      "top_in": 1.0,
+      "width_in": 4.0
+    }
+  ],
+  "Upekkhā Equanimity": [
+    {
+      "align": "wearer_left_chest",
+      "edge_margin_in": 1.0,
+      "file": "bhante-sujatha-logo.png",
+      "placement": "front",
+      "status": "CONFIRM",
+      "top_in": 1.0,
+      "width_in": 3.5
+    },
+    {
+      "align": "center",
+      "file": "upekkha-equanimity.png",
+      "placement": "back",
+      "status": "CONFIRM",
+      "top_in": 1.0,
+      "width_in": 11.0
+    }
+  ],
+  "Upekkhā Equanimity – Koi": [
+    {
+      "align": "wearer_left_chest",
+      "edge_margin_in": 1.0,
+      "file": "bhante-sujatha-logo.png",
+      "placement": "front",
+      "status": "CONFIRM",
+      "top_in": 1.0,
+      "width_in": 3.5
+    },
+    {
+      "align": "center",
+      "file": "upekkha-equanimity-koi.png",
+      "placement": "back",
+      "status": "CONFIRM",
+      "top_in": 1.0,
+      "width_in": 11.0
+    }
+  ]
+}

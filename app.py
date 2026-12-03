@@ -16,6 +16,7 @@ from typing import Any
 from flask import Flask, abort, jsonify, render_template, request, send_file, session, url_for
 from PIL import Image
 from order_requests import register_order_requests, mail_ready
+from printful_layout import load_layout
 
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -74,6 +75,7 @@ POLICIES = {
 
 
 def create_app(test_config: dict[str, Any] | None = None) -> Flask:
+    load_layout(designs=(*ARTWORKS, *VIRTUE_ARTWORKS))
     app = Flask(__name__)
     app.config.from_mapping(
         SECRET_KEY=os.environ.get("FLASK_SECRET_KEY") or secrets.token_hex(32),
