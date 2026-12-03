@@ -22,3 +22,7 @@
 .stage:has(.printful-template)::after {
   display: none;
 }
+
+.shirt.has-mockup [data-printful-art] {
+  display: none;
+}

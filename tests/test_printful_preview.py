@@ -34,7 +34,8 @@ def test_config_uses_selected_colors_and_original_placement_geometry():
             assert client.get(view["image_path"]).status_code == 200
 
 
-def test_both_pages_render_first_template_and_inline_box():
+def test_both_pages_render_first_template_and_inline_box(monkeypatch):
+    monkeypatch.setattr(storefront, "available_mockups", lambda *args: {})
     with storefront.app.test_client() as client:
         for path, artwork in (("/", b"rescue-dog-loving-kindness.webp"), ("/virtues/", b"metta-loving-kindness.webp")):
             page = client.get(path).data
@@ -45,6 +46,7 @@ def test_both_pages_render_first_template_and_inline_box():
 
 
 def test_photo_fallback_requires_snapshot_without_templates(monkeypatch, tmp_path):
+    monkeypatch.setattr(storefront, "available_mockups", lambda *args: {})
     layout = load_layout()
     layout.pop("templates")
     monkeypatch.setattr(storefront, "load_layout", lambda **_: layout)

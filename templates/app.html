@@ -58,7 +58,7 @@
 /* Use the same garment silhouette and layer treatment as Virtues. */
 .shirt{filter:none}
 </style>
-<link rel="stylesheet" href="/static/collection-layout.css?v=2"><style>header .brand img,header>a>img{width:99px;height:99px;object-fit:contain}footer img{width:90px;height:90px;object-fit:contain}</style><link rel="stylesheet" href="{{ url_for('static', filename='printful-preview.css') }}"></head>
+<link rel="stylesheet" href="/static/collection-layout.css?v=2"><style>header .brand img,header>a>img{width:99px;height:99px;object-fit:contain}footer img{width:90px;height:90px;object-fit:contain}</style><link rel="stylesheet" href="{{ url_for('static', filename='printful-preview.css', v='mockups1') }}"></head>
 <body>
 <svg width="0" height="0" aria-hidden="true" style="position:absolute;pointer-events:none"><defs><filter id="garmentTint" color-interpolation-filters="sRGB"><feColorMatrix id="garmentTintMatrix" type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 1 0"/></filter></defs></svg>
   <header class="top"><a class="brand" href="/"><img src="{{ url_for('static',filename='bhante-sujatha-logo.png') }}" alt="Bhante Sujatha"></a><nav class="collections" aria-label="Collections"><a href="/virtues/">The Virtues Collection</a><a href="/" aria-current="page">The Kindness Collection</a><a href="/malas/">The Malas Collection</a></nav><nav class="section-nav" aria-label="On this page"><a href="#story">Love In Action</a></nav></header><button class="cart-button collection-cart" id="cartOpen">Cart <b id="cartCount">0</b></button>
@@ -70,9 +70,10 @@
       {% set initial_views = preview_layout.get('Gray', {}).get(initial_breed, {}) %}
       {% set front = initial_views.get('front') %}
       {% set back = initial_views.get('back') %}
+      {% set front_photo = mockup_photos.get('Gray', {}).get(initial_breed, {}).get('front') %}
       <div class="stage">
-        <div class="shirt front{% if front %} printful-template{% endif %}" id="shirt"{{ shirt_style(front) }}>
-          <img class="garment" id="garment" src="{{ front.image_path if front else url_for('static', filename='garment-ivory.png') }}" alt="Gray shirt front"{{ garment_style(front) }}>
+        <div class="shirt front{% if front or front_photo %} printful-template{% endif %}{% if front_photo %} has-mockup{% endif %}" id="shirt"{{ shirt_style(front_photo or front) }}>
+          <img class="garment" id="garment" src="{{ (front_photo or front).image_path if front_photo or front else url_for('static', filename='garment-ivory.png') }}" alt="Gray shirt front"{{ garment_style(front if not front_photo else none) }}>
           <img class="front-art" id="frontArt" data-printful-art="front" src="{{ front.artwork_path if front else url_for('static', filename=artworks[initial_breed]) }}" alt="{{ initial_breed }} Choose Loving Kindness artwork"{{ artwork_style(front) }}>
           <img class="back-art hide" id="backArt" data-printful-art="back" src="{{ back.artwork_path if back else url_for('static', filename='bhante-sujatha-logo.png') }}" alt="Bhante Sujatha outside collar logo"{{ artwork_style(back) }}>
         </div>
@@ -96,9 +97,10 @@
   <div class="drawer-shade" id="drawerShade"></div><aside class="drawer" id="drawer" aria-label="Shopping cart"><div class="drawer-head"><h2>Your cart</h2><button class="icon-button" id="cartClose" aria-label="Close cart">×</button></div><div class="cart-items" id="cartItems"></div><div class="drawer-foot"><div class="subtotal"><span>Subtotal</span><span id="subtotal">$0.00</span></div><p class="shipping-note">Shipping and tax will be confirmed by email. No payment is collected here.</p><button class="checkout" id="checkout">Review order request</button><div class="cart-error hide" id="cartError"></div></div></aside>
   <div class="zoom" id="zoom"><div class="zoom-head"><strong id="zoomTitle">{{ initial_breed }} · Front</strong><button class="icon-button" id="zoomClose" aria-label="Close magnified view">×</button></div><div class="zoom-viewport" id="zoomViewport"><div class="zoom-canvas" id="zoomCanvas"></div></div><div class="zoom-tools"><button id="zoomOut">−</button><button class="wide" id="zoomReset">Reset</button><button id="zoomIn">+</button><button class="wide" id="zoomFlip">Show back</button></div></div>
   <div class="toast" id="toast">Added to your cart</div>
-<script src="{{ url_for('static', filename='printful-preview.js') }}"></script>
+<script src="{{ url_for('static', filename='printful-preview.js', v='mockups1') }}"></script>
 <script>
 const previewLayout = {{ preview_layout|tojson }};
+const mockupPhotos = {{ mockup_photos|tojson }};
 const artworks={{ artworks|tojson }},colors={{ colors|tojson }},staticBase={{ url_for('static',filename='')|tojson }},csrf=document.querySelector('meta[name="csrf-token"]').content;
 const basePrice={{ base_price_cents }},xlSurcharge={{ two_xl_surcharge_cents }},checkoutConfigured={{ checkout_configured|tojson }};
 const $=s=>document.querySelector(s),money=c=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(c/100);
@@ -107,7 +109,7 @@ let color='Gray',size='M',side='front',cart=JSON.parse(localStorage.getItem('blu
 function applyGarment(target,view){
  const image=target.querySelector('.garment');
  image.alt=color+' shirt '+view;
- if(applyPrintfulPreview(target,previewLayout[color]?.[breed.value]?.[view],view))return;
+ if(applyPrintfulPreview(target,previewLayout[color]?.[breed.value]?.[view],view,mockupPhotos[color]?.[breed.value]?.[view]))return;
  const details=colors[color];
  if(details.colorized_templates){
   target.classList.add('single-garment');

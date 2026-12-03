@@ -1,0 +1,44 @@
+{
+  "images": [
+    {
+      "artwork_sha256": "6b9e762f04eb4b1932e27d16927e9034c14e7da6ee1c46530e83a0d8b5b762d0",
+      "color": "Gray",
+      "design": "Mettā Loving-kindness",
+      "fingerprint": "db8d507d6534138cb6cd7dd03af6107444eee06f91e3732a52e3ab8b27982515",
+      "height": 1000,
+      "image": "metta-loving-kindness-gray-back.jpg",
+      "side": "back",
+      "width": 1000
+    },
+    {
+      "artwork_sha256": "e8c75bee4f16b44e7d21c8420dc2ff09a6429bdeed2af6a5ba576700cca1423f",
+      "color": "Gray",
+      "design": "Mettā Loving-kindness",
+      "fingerprint": "e1af7d491b24c58464f82d92339aec2efea8d0627943b061c801549ed948a165",
+      "height": 1000,
+      "image": "metta-loving-kindness-gray-front.jpg",
+      "side": "front",
+      "width": 1000
+    },
+    {
+      "artwork_sha256": "e8c75bee4f16b44e7d21c8420dc2ff09a6429bdeed2af6a5ba576700cca1423f",
+      "color": "Gray",
+      "design": "Rescue Dog",
+      "fingerprint": "415cd90d9e6f9be874a0f7a9966e8ce3870395c4d31abea82f8a61dd685c2007",
+      "height": 1000,
+      "image": "rescue-dog-gray-back.jpg",
+      "side": "back",
+      "width": 1000
+    },
+    {
+      "artwork_sha256": "e5ad36f0593c5f69dfea78f0d2171ad932f31d132963afbe2e32654d82a07d29",
+      "color": "Gray",
+      "design": "Rescue Dog",
+      "fingerprint": "6f11bfcded0c5236f39d2de2ada5a76caf99dcd5c6cc08083b6c6d3991f68e16",
+      "height": 1000,
+      "image": "rescue-dog-gray-front.jpg",
+      "side": "front",
+      "width": 1000
+    }
+  ]
+}
