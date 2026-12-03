@@ -74,11 +74,11 @@
         <div class="shirt front{% if front %} printful-template{% endif %}" id="shirt"{{ shirt_style(front) }}>
           <img class="garment" id="garment" src="{{ front.image_path if front else url_for('static', filename='garment-ivory.png') }}" alt="Gray shirt front"{{ garment_style(front) }}>
           <img class="front-art" id="frontArt" data-printful-art="front" src="{{ front.artwork_path if front else url_for('static', filename=artworks[initial_breed]) }}" alt="{{ initial_breed }} Choose Loving Kindness artwork"{{ artwork_style(front) }}>
-          <img class="back-art hide" id="backArt" data-printful-art="back" src="{{ back.artwork_path if back else url_for('static', filename='bhante-sujatha-logo.png') }}" alt="Back collar logo"{{ artwork_style(back) }}>
+          <img class="back-art hide" id="backArt" data-printful-art="back" src="{{ back.artwork_path if back else url_for('static', filename='bhante-sujatha-logo.png') }}" alt="Bhante Sujatha outside collar logo"{{ artwork_style(back) }}>
         </div>
         <button class="zoom-open" id="zoomOpen" aria-label="Magnify shirt preview">🔍</button>
       </div>
-      <div class="caption"><span>Front artwork · Back logo below collar</span><span>Pinch-to-zoom available</span></div>
+      <div class="caption"><span>Front artwork · Outside label below collar</span><span>Pinch-to-zoom available</span></div>
     </section>
     <section class="card buy"><p class="eyebrow">Bhante Sujatha, the Loving Kindness Monk exclusive</p><h2 id="productName">{{ initial_breed }} Loving Kindness Tee</h2><div class="price" id="price">$35.00 <small>USD</small></div><p class="description">A substantial, lived-in garment-dyed tee featuring original animal artwork and the invitation to Choose Loving Kindness.</p>
       <label class="label" for="breed">Choose your artwork</label><div class="select"><select id="breed">{% for breed in breeds %}<option{{ ' selected' if breed == initial_breed else '' }}>{{ breed }}</option>{% endfor %}</select></div>

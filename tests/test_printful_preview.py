@@ -25,7 +25,10 @@ def test_config_uses_selected_colors_and_original_placement_geometry():
         })
         assert virtue["front"]["box"]["left"] > 50
         assert virtue["back"]["box"]["width"] == pytest.approx(32.8166666667)
-        assert breed["back"]["artwork_path"] == "/static/blue-lotus-logo.png"
+        assert breed["back"]["placement"] == "label_outside"
+        assert breed["back"]["artwork_path"] == "/static/bhante-sujatha-logo.png"
+        assert breed["back"]["image_path"] == virtue["back"]["image_path"]
+        assert breed["back"]["box"] == pytest.approx({"left": 45, "top": 10, "width": 10})
         for view in (*breed.values(), *virtue.values()):
             assert view["image_path"].startswith("/static/printful-templates/")
             assert client.get(view["image_path"]).status_code == 200
