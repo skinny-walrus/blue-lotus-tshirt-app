@@ -80,9 +80,17 @@ same checkout to resume and skip photos whose artwork and settings still match.
 
 ### Virtues chest logo
 
-`CHEST_LOGO_METHOD=dtg` is the default. To opt in to embroidery, add the
-separate embroidery artwork at `static/bhante-sujatha-logo-embroidery.png` and
-set `CHEST_LOGO_METHOD=embroidery`. Flask refuses to start in embroidery mode
-if the file is missing. Review the starting size and thread colors in
-`printful/chest_logo_embroidery.json` against the approved artwork and a
-physical sample before enabling the setting for fulfillment.
+Virtues shirts start with Printed selected. Embroidered is available when the
+approved `static/bhante-sujatha-logo-embroidery.png` exists. Its starting
+surcharge and physical placement are marked CONFIRM in
+`printful/chest_logo_embroidery.json`. Virtues fulfillment is manual for both
+styles. `CHEST_LOGO_METHOD` still controls the layout used by mockup tooling.
+
+On December 3 the Printful catalog and authenticated embroidery printfile
+response for product 586 confirmed `embroidery_chest_left` on all 30 storefront
+variants (six colors, S through 2XL). The printfile is 1200 × 1200 px at 300 DPI
+(4 × 4 inches). The catalog's `thread_colors_chest_left` palette is 1801 White,
+1800 Black, 1718 Grey, 1672 Old Gold, 1951 Gold, 1987 Orange, 1910 Flamingo,
+1839 Red, 1784 Maroon, 1966 Navy, 1842 Royal, 1695 Aqua/Teal, 1832 Purple,
+1751 Kelly Green and 1848 Kiwi Green. The approved logo uses 1987 Orange
+(`#E25C27`) and 1966 Navy (`#333366`).

@@ -46,3 +46,8 @@ header{gap:24px;flex-wrap:wrap}
 .section-nav{gap:20px}
 @media(max-width:950px){.section-nav{width:100%;justify-content:flex-end}.collections{margin-left:auto;margin-right:0}header{row-gap:8px}}
 @media(max-width:580px){header{gap:8px 16px}.brand{margin:auto}.collections{width:100%;margin:0;justify-content:center;gap:18px}.collections a{font-size:15px}.section-nav{justify-content:center;padding-top:5px}.intro>p:last-child{font-size:14px}}
+
+/* Keep the printed logo's preview box and add a slight relief to the embroidery art. */
+#chestLogo.is-embroidered {
+  filter: contrast(1.08) drop-shadow(0 0.6px 0.35px rgb(0 0 0 / 35%));
+}

@@ -1,7 +1,4 @@
-from io import BytesIO
 import json
-from pathlib import Path
-from unittest.mock import Mock
 
 from PIL import Image
 import pytest
@@ -37,7 +34,8 @@ def make_app(tmp_path):
     })
 
 
-def test_default_does_not_require_an_embroidery_file(tmp_path, monkeypatch):
+def test_default_does_not_require_an_embroidery_file(embroidery_art, tmp_path, monkeypatch):
+    (embroidery_art / printing.CHEST_EMBROIDERY_ART).unlink()
     monkeypatch.delenv("CHEST_LOGO_METHOD", raising=False)
     app = make_app(tmp_path)
     assert app.config["CHEST_LOGO_METHOD"] == "dtg"
@@ -45,11 +43,13 @@ def test_default_does_not_require_an_embroidery_file(tmp_path, monkeypatch):
     assert (front["placement"], front["file"]) == ("front", "bhante-sujatha-logo.png")
     assert back["placement"] == "back"
     assert "thread_colors" not in front
+    with app.test_client() as client:
+        assert client.get("/api/config").json["logo_styles"] == [{"value": "printed", "label": "Printed"}]
 
 
-def test_missing_embroidery_art_stops_startup(tmp_path, monkeypatch):
+def test_missing_embroidery_art_stops_startup(embroidery_art, tmp_path, monkeypatch):
     monkeypatch.setenv("CHEST_LOGO_METHOD", "embroidery")
-    monkeypatch.setattr(printing, "STATIC_DIR", tmp_path)
+    (embroidery_art / printing.CHEST_EMBROIDERY_ART).unlink()
     with pytest.raises(
         printing.PlacementError,
         match=r"CHEST_LOGO_METHOD=embroidery requires static/bhante-sujatha-logo-embroidery\.png",
@@ -63,7 +63,7 @@ def test_rejects_unknown_method(tmp_path, monkeypatch):
         make_app(tmp_path)
 
 
-def test_embroidery_preview_selects_the_full_front_template_and_ignores_old_dtg_photo(
+def test_storefront_defaults_to_printed_even_when_tooling_uses_embroidery(
     embroidery_art, tmp_path, monkeypatch,
 ):
     monkeypatch.setenv("CHEST_LOGO_METHOD", "embroidery")
@@ -80,16 +80,24 @@ def test_embroidery_preview_selects_the_full_front_template_and_ignores_old_dtg_
     app = make_app(tmp_path)
 
     with app.test_client() as client:
-        data = client.get("/api/config").json["layout"]["designs"]
+        config = client.get("/api/config").json
+        data = config["layout"]["designs"]
         front = data[DESIGN]["front"]
-        assert front["placement"] == "embroidery_chest_left"
-        assert front["artwork_path"] == "/static/bhante-sujatha-logo-embroidery.png"
+        assert front["placement"] == "front"
+        assert front["artwork_path"] == "/static/bhante-sujatha-logo.png"
         assert front["image_path"] == data["Beagle"]["front"]["image_path"]
-        assert front["box"] == pytest.approx({"left": 58.0375, "top": 20.8125, "width": 7.458333333})
+        assert config["logo_styles"] == [
+            {"value": "printed", "label": "Printed"},
+            {"value": "embroidered", "label": "Embroidered",
+             "artwork_path": "/static/bhante-sujatha-logo-embroidery.png"},
+        ]
         page = client.get("/virtues/").data
         assert b'id="chestLogo"' in page
         assert b'/static/bhante-sujatha-logo-embroidery.png' in page
-        assert filename.encode() not in page
+        assert filename.encode() in page
+        assert b'<option value="printed" selected>Printed</option>' in page
+        assert b'<option value="embroidered">Embroidered</option>' in page
+        assert config["pricing"]["embroidery_surcharge_cents"] == 500
 
 
 def test_embroidery_order_and_mockup_use_same_artwork_position_and_thread_colors(
@@ -98,14 +106,11 @@ def test_embroidery_order_and_mockup_use_same_artwork_position_and_thread_colors
     monkeypatch.setenv("CHEST_LOGO_METHOD", "embroidery")
     monkeypatch.setenv("VIRTUES_AUTO_FULFILL", "true")
     app = make_app(tmp_path)
-    storefront._save_order(app.config["ORDER_DATABASE"], "test-embroidered-order", "paid", [
-        {"breed": DESIGN, "color": "Gray", "size": "M", "quantity": 1},
-    ], 3500)
-    send = Mock(return_value=BytesIO(b'{"result":{"id":789}}'))
-    monkeypatch.setattr("app.urllib.request.urlopen", send)
     with app.test_request_context(base_url="https://store.example.test"):
-        assert storefront._submit_printful_order(app, "test-embroidered-order", {}, {}) == 789
-    item, = json.loads(send.call_args.args[0].data)["items"]
+        item = storefront._printful_order_item(app, {
+            "breed": DESIGN, "color": "Gray", "size": "M", "quantity": 1,
+            "logo_style": "embroidered",
+        }, {})
     chest, back = item["files"]
     assert chest == {
         "type": "embroidery_chest_left",

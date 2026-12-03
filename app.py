@@ -13,10 +13,15 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from flask import Flask, abort, jsonify, render_template, request, send_file, session, url_for
+from flask import Flask, abort, current_app, jsonify, render_template, request, send_file, session, url_for
 from PIL import Image
+
+import printful_layout
 from order_requests import register_order_requests, mail_ready
-from printful_layout import CHEST_THREAD_OPTION, load_layout, placements_for, to_printful_position
+from printful_layout import (
+    CHEST_EMBROIDERY_ART, CHEST_EMBROIDERY_FILE, CHEST_THREAD_OPTION, PlacementError,
+    load_layout, placements_for, to_printful_position,
+)
 from printful_preview import build_preview_layout
 from printful_mockups import available_mockups
 
@@ -84,6 +89,7 @@ POLICIES = {
 
 def create_app(test_config: dict[str, Any] | None = None) -> Flask:
     app = Flask(__name__)
+    embroidery_config = json.loads(CHEST_EMBROIDERY_FILE.read_text())
     app.config.from_mapping(
         SECRET_KEY=os.environ.get("FLASK_SECRET_KEY") or secrets.token_hex(32),
         MAX_CONTENT_LENGTH=64 * 1024,
@@ -92,6 +98,7 @@ def create_app(test_config: dict[str, Any] | None = None) -> Flask:
         STRIPE_SECRET_KEY=os.environ.get("STRIPE_SECRET_KEY", ""),
         STRIPE_WEBHOOK_SECRET=os.environ.get("STRIPE_WEBHOOK_SECRET", ""),
         STRIPE_AUTOMATIC_TAX=os.environ.get("STRIPE_AUTOMATIC_TAX", "true").lower() == "true",
+        EMBROIDERY_SURCHARGE_CENTS=embroidery_config["surcharge_cents"],
         CHEST_LOGO_METHOD=os.environ.get("CHEST_LOGO_METHOD", "dtg"),
         VIRTUES_AUTO_FULFILL=os.environ.get("VIRTUES_AUTO_FULFILL", "false").strip().lower() == "true",
         PRINTFUL_TOKEN=os.environ.get("PRINTFUL_TOKEN", ""),
@@ -112,14 +119,41 @@ def create_app(test_config: dict[str, Any] | None = None) -> Flask:
     )
     if test_config:
         app.config.update(test_config)
+    surcharge = app.config["EMBROIDERY_SURCHARGE_CENTS"]
+    if type(surcharge) is not int or surcharge < 0:
+        raise ValueError("EMBROIDERY_SURCHARGE_CENTS must be a nonnegative integer.")
 
-    layout = load_layout(
-        designs=(*ARTWORKS, *VIRTUE_ARTWORKS), virtue_designs=VIRTUE_ARTWORKS,
-        chest_logo_method=app.config["CHEST_LOGO_METHOD"],
-    )
-    app.extensions["printful_layout"] = layout
+    method = app.config["CHEST_LOGO_METHOD"]
+    if method not in ("dtg", "embroidery"):
+        raise PlacementError("CHEST_LOGO_METHOD must be dtg or embroidery.")
+    layout_args = {"designs": (*ARTWORKS, *VIRTUE_ARTWORKS), "virtue_designs": VIRTUE_ARTWORKS}
+    layout = load_layout(**layout_args)
+    logo_layouts = {"printed": layout}
+    if method == "embroidery" or (printful_layout.STATIC_DIR / CHEST_EMBROIDERY_ART).is_file():
+        logo_layouts["embroidered"] = load_layout(**layout_args, chest_logo_method="embroidery")
+    app.extensions["printful_layout"] = logo_layouts["embroidered" if method == "embroidery" else "printed"]
+    app.extensions["logo_layouts"] = logo_layouts
     app.config["PRINTFUL_CATALOG_VARIANTS"] = _catalog_variant_ids(layout)
     preview_layout = build_preview_layout(layout, COLORS, SIZES, app.static_url_path, BASE_DIR / "static")
+
+    def product_config():
+        logo_styles = [{"value": "printed", "label": "Printed"}]
+        if "embroidered" in logo_layouts:
+            logo_styles.append({
+                "value": "embroidered", "label": "Embroidered",
+                "artwork_path": url_for("static", filename=embroidery_config["placement"]["file"]),
+            })
+        return {
+            "colors": color_options(),
+            "sizes": SIZES,
+            "logo_styles": logo_styles,
+            "pricing": {
+                "base_cents": BASE_PRICE_CENTS,
+                "2xl_surcharge_cents": TWO_XL_SURCHARGE_CENTS,
+                "embroidery_surcharge_cents": app.config["EMBROIDERY_SURCHARGE_CENTS"],
+                "currency": "usd",
+            },
+        }
 
     def collection_mockups(designs):
         return available_mockups(
@@ -177,7 +211,7 @@ def create_app(test_config: dict[str, Any] | None = None) -> Flask:
             "virtues.html",
             preview_layout=collection_preview(VIRTUE_ARTWORKS),
             mockup_photos=collection_mockups(VIRTUE_ARTWORKS),
-            color_config={"colors": color_options(), "sizes": SIZES},
+            product_config=product_config(),
             chest_logo_file=next(
                 placement["file"] for placement in placements_for("Mettā Loving-kindness", layout)
                 if placement["placement"] in ("front", "embroidery_chest_left")
@@ -209,10 +243,8 @@ def create_app(test_config: dict[str, Any] | None = None) -> Flask:
         return jsonify({
             "ok": True,
             "breeds": [{"name": name, "artwork": ARTWORKS[name]} for name in BREEDS],
-            "colors": color_options(),
-            "sizes": SIZES,
+            **product_config(),
             "layout": {"color": color, "designs": preview_layout.get(color, {})},
-            "pricing": {"base_cents": BASE_PRICE_CENTS, "2xl_surcharge_cents": TWO_XL_SURCHARGE_CENTS, "currency": "usd"},
             "checkout_configured": checkout_ready(), "csrf_token": csrf_token(),
         })
 
@@ -321,8 +353,17 @@ def _validate_selection(payload: dict[str, Any]) -> dict[str, Any]:
     if not 1 <= quantity <= 10:
         abort(400, description="Quantity must be between 1 and 10.")
     item = {"breed": breed, "color": color, "size": size, "quantity": quantity, "design": "Choose Loving Kindness", "garment": "Comfort Colors 1717"}
+    logo_style = payload.get("logo_style", "printed")
+    if not isinstance(logo_style, str) or logo_style not in current_app.extensions["logo_layouts"]:
+        abort(400, description="Choose an available logo style.")
     if breed in VIRTUE_ARTWORKS:
-        item.update(design=breed, collection="The Virtues Collection", front_placement="Bhante Sujatha logo, left chest", back_placement=breed + " artwork (11 × 14 inches)")
+        item.update(
+            design=breed, collection="The Virtues Collection", logo_style=logo_style,
+            front_placement=f"{logo_style.capitalize()} Bhante Sujatha logo, left chest",
+            back_placement=breed + " artwork (11 × 14 inches)",
+        )
+    elif logo_style != "printed":
+        abort(400, description="Embroidery is only available on Virtues shirts.")
     if breed in CAP_ARTWORKS:
         item.update(design=breed, collection="The Virtues Collection", garment="Cap", product_type="cap")
     return item
@@ -330,6 +371,8 @@ def _validate_selection(payload: dict[str, Any]) -> dict[str, Any]:
 
 def _price_item(selection: dict[str, Any]) -> dict[str, Any]:
     unit = BASE_PRICE_CENTS + (TWO_XL_SURCHARGE_CENTS if selection["size"] == "2XL" else 0)
+    if selection.get("logo_style") == "embroidered":
+        unit += current_app.config["EMBROIDERY_SURCHARGE_CENTS"]
     return {**selection, "unit_price_cents": unit, "line_total_cents": unit * selection["quantity"], "artwork": CATALOG[selection["breed"]]}
 
 
@@ -426,38 +469,42 @@ def _variant_id_for(app, color, size, overrides):
     )
 
 
-def _submit_printful_order(app: Flask, order_id: str, checkout: dict[str, Any], shipping: dict[str, Any]) -> int:
-    order = _get_order(app.config["ORDER_DATABASE"], order_id)
-    if not order:
-        raise ValueError("Order not found")
-    address = shipping.get("address") or {}
-    overrides = _variant_map(app)
-    layout = app.extensions["printful_layout"]
-    items = []
-    for item in order["items"]:
-        design = item["breed"]
-        if design in CAP_ARTWORKS:
-            raise ValueError("Caps require manual fulfillment until a Printful cap layout is available")
-        if design in VIRTUE_ARTWORKS and not app.config["VIRTUES_AUTO_FULFILL"]:
-            raise ValueError("Virtues shirts require manual fulfillment unless VIRTUES_AUTO_FULFILL is enabled")
-        variant_id = _variant_id_for(app, item["color"], item["size"], overrides)
-        placements = placements_for(design, layout)
-        files = [
+def _printful_order_item(app: Flask, item: dict[str, Any], overrides: dict) -> dict[str, Any]:
+    """Build the placement payload independently of permission to submit it."""
+    design = item["breed"]
+    style = item.get("logo_style") if design in VIRTUE_ARTWORKS else "printed"
+    layout = app.extensions["logo_layouts"][style] if style else app.extensions["printful_layout"]
+    placements = placements_for(design, layout)
+    result = {
+        "variant_id": _variant_id_for(app, item["color"], item["size"], overrides),
+        "quantity": item["quantity"],
+        "files": [
             {
                 "type": placement["placement"],
                 "url": url_for("static", filename=placement["file"], _external=True),
                 "position": to_printful_position(placement, layout),
             }
             for placement in placements
-        ]
-        printful_item = {"variant_id": variant_id, "quantity": item["quantity"], "files": files}
-        for placement in placements:
-            if placement["placement"] == "embroidery_chest_left":
-                printful_item["options"] = [{
-                    "id": CHEST_THREAD_OPTION,
-                    "value": placement["thread_colors"],
-                }]
-        items.append(printful_item)
+        ],
+    }
+    for placement in placements:
+        if placement["placement"] == "embroidery_chest_left":
+            result["options"] = [{"id": CHEST_THREAD_OPTION, "value": placement["thread_colors"]}]
+    return result
+
+
+def _submit_printful_order(app: Flask, order_id: str, checkout: dict[str, Any], shipping: dict[str, Any]) -> int:
+    order = _get_order(app.config["ORDER_DATABASE"], order_id)
+    if not order:
+        raise ValueError("Order not found")
+    for item in order["items"]:
+        if item["breed"] in CAP_ARTWORKS:
+            raise ValueError("Caps require manual fulfillment until a Printful cap layout is available")
+        if item["breed"] in VIRTUE_ARTWORKS and not app.config["VIRTUES_AUTO_FULFILL"]:
+            raise ValueError("Virtues shirts require manual fulfillment unless VIRTUES_AUTO_FULFILL is enabled")
+    address = shipping.get("address") or {}
+    overrides = _variant_map(app)
+    items = [_printful_order_item(app, item, overrides) for item in order["items"]]
     payload = {
         "external_id": order_id,
         "recipient": {
