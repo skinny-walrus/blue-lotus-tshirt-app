@@ -18,7 +18,7 @@ def placement_side(placement):
     return {"label_outside": "back", "embroidery_chest_left": "front"}.get(placement, placement)
 
 
-def available_mockups(directory, static_url, designs, colors):
+def available_mockups(directory, static_url, designs, colors, design_placements):
     """Expose manifest JPEGs that still exist under the local mockup directory."""
     try:
         manifest = json.loads((directory / "manifest.json").read_text(encoding="utf-8"))
@@ -27,6 +27,10 @@ def available_mockups(directory, static_url, designs, colors):
         return {}
     if not isinstance(records, list):
         return {}
+    expected = {
+        (design, placement_side(art["placement"])): art["placement"]
+        for design in designs for art in design_placements[design]
+    }
     photos = {}
     for record in records:
         if not isinstance(record, dict):
@@ -34,6 +38,11 @@ def available_mockups(directory, static_url, designs, colors):
         design, color, side = (record.get(key) for key in ("design", "color", "side"))
         if (not all(isinstance(value, str) for value in (design, color, side))
                 or design not in designs or color not in colors or side not in ("front", "back")):
+            continue
+        placement = expected.get((design, side))
+        # Existing photos predate the placement field and all use DTG.
+        if (not placement or (record.get("placement") or placement) != placement
+                or (placement == "embroidery_chest_left" and "placement" not in record)):
             continue
         name = mockup_filename(design, color, side)
         width, height = record.get("width"), record.get("height")

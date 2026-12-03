@@ -3,6 +3,7 @@
 from pathlib import Path
 
 from printful_layout import PlacementError, placements_for, to_preview_box
+from printful_mockups import placement_side
 
 
 def build_preview_layout(layout, colors, sizes, static_path, static_dir):
@@ -22,17 +23,17 @@ def build_preview_layout(layout, colors, sizes, static_path, static_dir):
             if row["color"] == details["printful_color"] and row["size"] in sizes
         }
         templates = {}
-        # Resolve the full back before choosing an outside-label view on that same canvas.
-        for face in sorted(faces | {"back"}):
+        # Resolve full-shirt views first so detail placements use the same canvas.
+        for face in ("front", "back", *sorted(faces - {"front", "back"})):
             matching = [
                 row for row in layout["templates"]
                 if row["placement"] == face and variant_ids.intersection(row["variant_ids"])
             ]
-            if face == "label_outside":
-                back = templates["back"]
+            if face in ("label_outside", "embroidery_chest_left"):
+                full_view = templates[placement_side(face)]
                 matching = [
                     row for row in matching
-                    if all(row.get(key) == back.get(key) for key in (
+                    if all(row.get(key) == full_view.get(key) for key in (
                         "local_path", "template_width", "template_height", "background_color",
                     ))
                 ]
@@ -45,7 +46,7 @@ def build_preview_layout(layout, colors, sizes, static_path, static_dir):
             views[color][design] = {}
             for placement in records:
                 face = placement["placement"]
-                side = {"embroidery_chest_left": "front", "label_outside": "back"}.get(face, face)
+                side = placement_side(face)
                 if side in views[color][design]:
                     raise PlacementError(f"{design!r} has more than one preview placement for {side}")
                 template = templates[face]
