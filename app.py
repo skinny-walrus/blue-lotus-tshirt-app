@@ -16,7 +16,7 @@ from typing import Any
 from flask import Flask, abort, jsonify, render_template, request, send_file, session, url_for
 from PIL import Image
 from order_requests import register_order_requests, mail_ready
-from printful_layout import load_layout
+from printful_layout import load_layout, placements_for, to_printful_position
 from printful_preview import build_preview_layout
 
 
@@ -84,6 +84,7 @@ POLICIES = {
 def create_app(test_config: dict[str, Any] | None = None) -> Flask:
     layout = load_layout(designs=(*ARTWORKS, *VIRTUE_ARTWORKS))
     app = Flask(__name__)
+    app.extensions["printful_layout"] = layout
     app.config["PRINTFUL_CATALOG_VARIANTS"] = _catalog_variant_ids(layout)
     preview_layout = build_preview_layout(layout, COLORS, SIZES, app.static_url_path, BASE_DIR / "static")
 
@@ -412,18 +413,22 @@ def _submit_printful_order(app: Flask, order_id: str, checkout: dict[str, Any], 
         raise ValueError("Order not found")
     address = shipping.get("address") or {}
     overrides = _variant_map(app)
+    layout = app.extensions["printful_layout"]
     items = []
     for item in order["items"]:
-        if item["breed"] in VIRTUE_ARTWORKS or item["breed"] in CAP_ARTWORKS:
-            raise ValueError("Virtue shirts require manual fulfillment with front left-chest logo and back artwork")
+        design = item["breed"]
+        if design in CAP_ARTWORKS:
+            raise ValueError("Caps require manual fulfillment until a Printful cap layout is available")
         variant_id = _variant_id_for(app, item["color"], item["size"], overrides)
-        items.append({
-            "variant_id": variant_id, "quantity": item["quantity"],
-            "files": [
-                {"type": "front", "url": url_for("static", filename=item["artwork"], _external=True)},
-                {"type": "back", "url": url_for("static", filename="blue-lotus-logo.png", _external=True)},
-            ],
-        })
+        files = [
+            {
+                "type": placement["placement"],
+                "url": url_for("static", filename=placement["file"], _external=True),
+                "position": to_printful_position(placement, layout),
+            }
+            for placement in placements_for(design, layout)
+        ]
+        items.append({"variant_id": variant_id, "quantity": item["quantity"], "files": files})
     payload = {
         "external_id": order_id,
         "recipient": {
