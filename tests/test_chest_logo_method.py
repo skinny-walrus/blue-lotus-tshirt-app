@@ -23,7 +23,7 @@ def embroidery_art(tmp_path, monkeypatch):
         with Image.open(printing.STATIC_DIR / filename) as original:
             size = (round(original.width / 10), round(original.height / 10))
         Image.new("RGBA", size).save(static / filename)
-    Image.new("RGBA", (1050, 1050), (226, 92, 39, 255)).save(static / printing.CHEST_EMBROIDERY_ART)
+    Image.new("RGBA", (768, 768), (226, 92, 39, 255)).save(static / printing.CHEST_EMBROIDERY_ART)
     monkeypatch.setattr(printing, "STATIC_DIR", static)
     return static
 
@@ -85,7 +85,7 @@ def test_embroidery_preview_selects_the_full_front_template_and_ignores_old_dtg_
         assert front["placement"] == "embroidery_chest_left"
         assert front["artwork_path"] == "/static/bhante-sujatha-logo-embroidery.png"
         assert front["image_path"] == data["Beagle"]["front"]["image_path"]
-        assert front["box"] == pytest.approx({"left": 56.545833333, "top": 20.8125, "width": 10.441666667})
+        assert front["box"] == pytest.approx({"left": 58.0375, "top": 20.8125, "width": 7.458333333})
         page = client.get("/virtues/").data
         assert b'id="chestLogo"' in page
         assert b'/static/bhante-sujatha-logo-embroidery.png' in page
@@ -110,13 +110,13 @@ def test_embroidery_order_and_mockup_use_same_artwork_position_and_thread_colors
         "type": "embroidery_chest_left",
         "url": "https://store.example.test/static/bhante-sujatha-logo-embroidery.png",
         "position": {
-            "area_width": 1200, "area_height": 1200, "width": 1050, "height": 1050,
-            "left": 75, "top": 75, "limit_to_print_area": True,
+            "area_width": 1200, "area_height": 1200, "width": 750, "height": 750,
+            "left": 225, "top": 75, "limit_to_print_area": True,
         },
     }
     assert back["type"] == "back"
     assert back["url"].endswith("/metta-loving-kindness.png")
-    assert item["options"] == [{"id": "thread_colors_chest_left", "value": ["#E25C27", "#000000"]}]
+    assert item["options"] == [{"id": "thread_colors_chest_left", "value": ["#E25C27", "#333366"]}]
 
     job, = make_jobs(
         app.extensions["printful_layout"], [DESIGN], {"Gray": storefront.COLORS["Gray"]},
@@ -126,4 +126,4 @@ def test_embroidery_order_and_mockup_use_same_artwork_position_and_thread_colors
     assert job["payload"]["files"] == [{
         "placement": chest["type"], "image_url": chest["url"], "position": chest["position"],
     }]
-    assert job["payload"]["product_options"] == {"thread_colors_chest_left": ["#E25C27", "#000000"]}
+    assert job["payload"]["product_options"] == {"thread_colors_chest_left": ["#E25C27", "#333366"]}
