@@ -1,0 +1,24 @@
+.shirt.printful-template {
+  filter: none;
+}
+
+.shirt.printful-template .garment {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  clip-path: none;
+  object-fit: contain;
+  mix-blend-mode: normal;
+}
+
+.shirt.printful-template [data-printful-art] {
+  position: absolute;
+  height: auto;
+  max-width: none;
+  transform: none;
+  filter: none;
+}
+
+.stage:has(.printful-template)::after {
+  display: none;
+}

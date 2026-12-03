@@ -17,6 +17,7 @@ from flask import Flask, abort, jsonify, render_template, request, send_file, se
 from PIL import Image
 from order_requests import register_order_requests, mail_ready
 from printful_layout import load_layout
+from printful_preview import build_preview_layout
 
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -75,8 +76,15 @@ POLICIES = {
 
 
 def create_app(test_config: dict[str, Any] | None = None) -> Flask:
-    load_layout(designs=(*ARTWORKS, *VIRTUE_ARTWORKS))
+    layout = load_layout(designs=(*ARTWORKS, *VIRTUE_ARTWORKS))
     app = Flask(__name__)
+    preview_layout = build_preview_layout(layout, COLORS, SIZES, app.static_url_path, BASE_DIR / "static")
+
+    def collection_preview(designs):
+        return {
+            color: {name: views[name] for name in designs}
+            for color, views in preview_layout.items()
+        }
     app.config.from_mapping(
         SECRET_KEY=os.environ.get("FLASK_SECRET_KEY") or secrets.token_hex(32),
         MAX_CONTENT_LENGTH=64 * 1024,
@@ -136,14 +144,14 @@ def create_app(test_config: dict[str, Any] | None = None) -> Flask:
     def home():
         return render_template(
             "app.html", breeds=BREEDS, artworks=CATALOG, colors=COLORS, sizes=SIZES,
-            initial_breed=INITIAL_BREED,
+            initial_breed=INITIAL_BREED, preview_layout=collection_preview(ARTWORKS),
             csrf_token=csrf_token(), base_price_cents=BASE_PRICE_CENTS,
             two_xl_surcharge_cents=TWO_XL_SURCHARGE_CENTS, checkout_configured=checkout_ready(),
         )
 
     @app.get("/virtues/")
     def virtues():
-        return render_template("virtues.html")
+        return render_template("virtues.html", preview_layout=collection_preview(VIRTUE_ARTWORKS))
 
     @app.get("/malas/")
     def malas():
@@ -161,11 +169,15 @@ def create_app(test_config: dict[str, Any] | None = None) -> Flask:
 
     @app.get("/api/config")
     def config():
+        color = request.args.get("color", "Gray")
+        if color not in COLORS:
+            return jsonify({"ok": False, "error": "Unknown shirt color"}), 400
         return jsonify({
             "ok": True,
             "breeds": [{"name": name, "artwork": ARTWORKS[name]} for name in BREEDS],
             "colors": [{"name": name, **details} for name, details in COLORS.items()],
             "sizes": SIZES,
+            "layout": {"color": color, "designs": preview_layout.get(color, {})},
             "pricing": {"base_cents": BASE_PRICE_CENTS, "2xl_surcharge_cents": TWO_XL_SURCHARGE_CENTS, "currency": "usd"},
             "checkout_configured": checkout_ready(), "csrf_token": csrf_token(),
         })

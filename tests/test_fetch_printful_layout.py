@@ -20,7 +20,7 @@ def sample():
     return json.loads(Path(__file__).with_name("fixtures").joinpath("printful_layout_sample.json").read_text())
 
 
-def mock_printful(monkeypatch, sample, *, templates=True):
+def mock_printful(monkeypatch, sample, *, templates=True, outside_label=False):
     calls = []
     png = BytesIO()
     Image.new("RGB", (2, 2)).save(png, format="PNG")
@@ -43,8 +43,10 @@ def mock_printful(monkeypatch, sample, *, templates=True):
             if not templates:
                 raise HTTPError(request.full_url, 403, "Forbidden", {}, None)
             offset = int(parse_qs(url.query)["offset"][0])
-            row = dict(sample["template"], placement=("front", "back")[offset])
-            payload = {"data": [row], "paging": {"total": 2, "offset": offset}}
+            faces = ("front", "back", "label_outside") if outside_label else ("front", "back")
+            assert "label_outside" in parse_qs(url.query)["placements"][0].split(",")
+            row = dict(sample["template"], placement=faces[offset])
+            payload = {"data": [row], "paging": {"total": len(faces), "offset": offset}}
         else:
             pytest.fail(f"Unexpected URL: {request.full_url}")
         return MockResponse(json.dumps(payload).encode())
@@ -147,3 +149,19 @@ def test_v2_whole_pixel_decimals_are_saved_as_integers(tmp_path, monkeypatch, sa
         for key, value in dimensions.items():
             assert type(row[key]) is int
             assert row[key] == value
+
+
+
+def test_fetch_saves_offered_outside_label(tmp_path, monkeypatch, sample):
+    result = sample["printfiles"]["result"]
+    result["available_placements"]["label_outside"] = "Outside label"
+    result["printfiles"].append({"printfile_id": 4, "width": 450, "height": 450, "dpi": 150})
+    for mapping in result["variant_printfiles"]:
+        mapping["placements"]["label_outside"] = 4
+
+    mock_printful(monkeypatch, sample, outside_label=True)
+    output = fetch.fetch_layout("test-token", tmp_path, ("Gray", "Moss"), ("S",))
+    layout = json.loads(output.read_text())
+    assert layout["placements"]["label_outside"][0]["width_inches"] == 3.0
+    template = next(row for row in layout["templates"] if row["placement"] == "label_outside")
+    assert (tmp_path / template["local_path"]).is_file()

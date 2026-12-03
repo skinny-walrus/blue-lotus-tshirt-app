@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parent
 LAYOUT_FILE = ROOT / "printful" / "layout_1717.json"
 PLACEMENTS_FILE = ROOT / "printful" / "placements.json"
 STATIC_DIR = ROOT / "static"
-PLACEMENTS = {"front", "back", "embroidery_chest_left"}
+PLACEMENTS = {"front", "back", "embroidery_chest_left", "label_outside"}
 
 
 class PlacementError(ValueError):

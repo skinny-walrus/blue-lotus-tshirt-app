@@ -58,7 +58,7 @@
 /* Use the same garment silhouette and layer treatment as Virtues. */
 .shirt{filter:none}
 </style>
-<link rel="stylesheet" href="/static/collection-layout.css?v=2"><style>header .brand img,header>a>img{width:99px;height:99px;object-fit:contain}footer img{width:90px;height:90px;object-fit:contain}</style></head>
+<link rel="stylesheet" href="/static/collection-layout.css?v=2"><style>header .brand img,header>a>img{width:99px;height:99px;object-fit:contain}footer img{width:90px;height:90px;object-fit:contain}</style><link rel="stylesheet" href="{{ url_for('static', filename='printful-preview.css') }}"></head>
 <body>
 <svg width="0" height="0" aria-hidden="true" style="position:absolute;pointer-events:none"><defs><filter id="garmentTint" color-interpolation-filters="sRGB"><feColorMatrix id="garmentTintMatrix" type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 1 0"/></filter></defs></svg>
   <header class="top"><a class="brand" href="/"><img src="{{ url_for('static',filename='bhante-sujatha-logo.png') }}" alt="Bhante Sujatha"></a><nav class="collections" aria-label="Collections"><a href="/virtues/">The Virtues Collection</a><a href="/" aria-current="page">The Kindness Collection</a><a href="/malas/">The Malas Collection</a></nav><nav class="section-nav" aria-label="On this page"><a href="#story">Love In Action</a></nav></header><button class="cart-button collection-cart" id="cartOpen">Cart <b id="cartCount">0</b></button>
@@ -66,8 +66,19 @@
   <section class="hero"><p class="eyebrow">The Choose Loving Kindness Collection</p><h1>Choose loving kindness. Wear the companion who taught you how.</h1><p>They never needed to be taught patience, forgiveness, or how to greet someone at the door. Original animal artwork on a soft, garment-dyed Comfort Colors® tee. Created through Bhante Sujatha, the Loving Kindness Monk in Woodstock, Illinois, with proceeds supporting Bhante Sujatha’s humanitarian mission.</p></section>
   <main class="product">
     <section class="card visual"><div class="visual-head"><strong id="previewTitle">{{ initial_breed }} · Gray</strong><div class="toggle"><button class="on" id="frontButton">Front</button><button id="backButton">Back</button></div></div>
-      <div class="stage"><div class="shirt front" id="shirt"><img class="garment" id="garment" src="{{ url_for('static',filename='garment-ivory.png') }}" alt="T-shirt"><img class="front-art" id="frontArt" src="{{ url_for('static',filename=artworks[initial_breed]) }}" alt="{{ initial_breed }} Choose Loving Kindness artwork"><img class="back-art hide" id="backArt" src="{{ url_for('static',filename='bhante-sujatha-logo.png') }}" alt="Bhante Sujatha back logo"></div><button class="zoom-open" id="zoomOpen" aria-label="Magnify shirt preview">🔍</button></div>
-      <div class="caption"><span>Front artwork · Back logo below collar</span><span>Pinch-to-zoom available</span></div>
+      {% from "printful-preview.html" import artwork_style, garment_style, shirt_style %}
+      {% set initial_views = preview_layout.get('Gray', {}).get(initial_breed, {}) %}
+      {% set front = initial_views.get('front') %}
+      {% set back = initial_views.get('back') %}
+      <div class="stage">
+        <div class="shirt front{% if front %} printful-template{% endif %}" id="shirt"{{ shirt_style(front) }}>
+          <img class="garment" id="garment" src="{{ front.image_path if front else url_for('static', filename='garment-ivory.png') }}" alt="Gray shirt front"{{ garment_style(front) }}>
+          <img class="front-art" id="frontArt" data-printful-art="front" src="{{ front.artwork_path if front else url_for('static', filename=artworks[initial_breed]) }}" alt="{{ initial_breed }} Choose Loving Kindness artwork"{{ artwork_style(front) }}>
+          <img class="back-art hide" id="backArt" data-printful-art="back" src="{{ back.artwork_path if back else url_for('static', filename='bhante-sujatha-logo.png') }}" alt="Bhante Sujatha outside collar logo"{{ artwork_style(back) }}>
+        </div>
+        <button class="zoom-open" id="zoomOpen" aria-label="Magnify shirt preview">🔍</button>
+      </div>
+      <div class="caption"><span>Front artwork · Outside label below collar</span><span>Pinch-to-zoom available</span></div>
     </section>
     <section class="card buy"><p class="eyebrow">Bhante Sujatha, the Loving Kindness Monk exclusive</p><h2 id="productName">{{ initial_breed }} Loving Kindness Tee</h2><div class="price" id="price">$35.00 <small>USD</small></div><p class="description">A substantial, lived-in garment-dyed tee featuring original animal artwork and the invitation to Choose Loving Kindness.</p>
       <label class="label" for="breed">Choose your artwork</label><div class="select"><select id="breed">{% for breed in breeds %}<option{{ ' selected' if breed == initial_breed else '' }}>{{ breed }}</option>{% endfor %}</select></div>
@@ -85,21 +96,26 @@
   <div class="drawer-shade" id="drawerShade"></div><aside class="drawer" id="drawer" aria-label="Shopping cart"><div class="drawer-head"><h2>Your cart</h2><button class="icon-button" id="cartClose" aria-label="Close cart">×</button></div><div class="cart-items" id="cartItems"></div><div class="drawer-foot"><div class="subtotal"><span>Subtotal</span><span id="subtotal">$0.00</span></div><p class="shipping-note">Shipping and tax will be confirmed by email. No payment is collected here.</p><button class="checkout" id="checkout">Review order request</button><div class="cart-error hide" id="cartError"></div></div></aside>
   <div class="zoom" id="zoom"><div class="zoom-head"><strong id="zoomTitle">{{ initial_breed }} · Front</strong><button class="icon-button" id="zoomClose" aria-label="Close magnified view">×</button></div><div class="zoom-viewport" id="zoomViewport"><div class="zoom-canvas" id="zoomCanvas"></div></div><div class="zoom-tools"><button id="zoomOut">−</button><button class="wide" id="zoomReset">Reset</button><button id="zoomIn">+</button><button class="wide" id="zoomFlip">Show back</button></div></div>
   <div class="toast" id="toast">Added to your cart</div>
+<script src="{{ url_for('static', filename='printful-preview.js') }}"></script>
 <script>
+const previewLayout = {{ preview_layout|tojson }};
 const artworks={{ artworks|tojson }},colors={{ colors|tojson }},staticBase={{ url_for('static',filename='')|tojson }},csrf=document.querySelector('meta[name="csrf-token"]').content;
 const basePrice={{ base_price_cents }},xlSurcharge={{ two_xl_surcharge_cents }},checkoutConfigured={{ checkout_configured|tojson }};
 const $=s=>document.querySelector(s),money=c=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(c/100);
 const breed=$('#breed'),quantity=$('#quantity'),shirt=$('#shirt'),garment=$('#garment'),frontArt=$('#frontArt'),backArt=$('#backArt');
 let color='Gray',size='M',side='front',cart=JSON.parse(localStorage.getItem('blueLotusCart')||'[]');
 function applyGarment(target,view){
+ const image=target.querySelector('.garment');
+ image.alt=color+' shirt '+view;
+ if(applyPrintfulPreview(target,previewLayout[color]?.[breed.value]?.[view],view))return;
  const channels=colors[color].hex.slice(1).match(/../g).map(h=>parseInt(h,16)/220);
  $('#garmentTintMatrix').setAttribute('values',channels.flatMap(v=>[.2126*v,.7152*v,.0722*v,0,0]).concat([0,0,0,1,0]).join(' '));
- const image=target.querySelector('.garment');image.src=staticBase+'garment-ivory.png';image.style.filter=color==='Ivory'?'none':'url(#garmentTint)';
+ image.src=staticBase+'garment-ivory.png';image.style.filter=color==='Ivory'?'none':'url(#garmentTint)';
 }
 
 function unitPrice(){return basePrice+(size==='2XL'?xlSurcharge:0)}
 function setSide(next){side=next;const isFront=side==='front';shirt.className='shirt '+side;garment.classList.remove('hide');frontArt.classList.toggle('hide',!isFront);backArt.classList.toggle('hide',isFront);backArt.style.filter='none';applyGarment(shirt,side);$('#frontButton').classList.toggle('on',isFront);$('#backButton').classList.toggle('on',!isFront)}
-function update(){const name=breed.value,details=colors[color];frontArt.src=staticBase+'previews/'+artworks[name].replace(/\.png$/,'.webp');frontArt.alt=name+' Choose Loving Kindness artwork';garment.src=staticBase+details.image;garment.style.filter='none';$('#previewTitle').textContent=name+' · '+color;$('#productName').textContent=name==='Living and Dying'?'Living and Dying Tee':name+' Loving Kindness Tee';$('#price').innerHTML=money(unitPrice())+' <small>USD</small>';$('#addButton').textContent='Add to cart · '+money(unitPrice()*Math.max(1,Number(quantity.value)||1));setSide(side)}
+function update(){const name=breed.value;if(!previewLayout[color])frontArt.src=staticBase+'previews/'+artworks[name].replace(/\.png$/,'.webp');frontArt.alt=name+' Choose Loving Kindness artwork';$('#previewTitle').textContent=name+' · '+color;$('#productName').textContent=name==='Living and Dying'?'Living and Dying Tee':name+' Loving Kindness Tee';$('#price').innerHTML=money(unitPrice())+' <small>USD</small>';$('#addButton').textContent='Add to cart · '+money(unitPrice()*Math.max(1,Number(quantity.value)||1));setSide(side)}
 breed.addEventListener('change',update);quantity.addEventListener('input',update);for(const [id,step] of [['#quantityDown',-1],['#quantityUp',1]])$(id).onclick=()=>{const current=Number(quantity.value);quantity.value=Math.max(1,Math.min(10,(Number.isFinite(current)?current:1)+step));update()};$('#frontButton').onclick=()=>setSide('front');$('#backButton').onclick=()=>setSide('back');
 document.querySelectorAll('.colors button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.colors button').forEach(x=>x.classList.remove('on'));b.classList.add('on');color=b.dataset.color;update()});
 document.querySelectorAll('.sizes button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.sizes button').forEach(x=>x.classList.remove('on'));b.classList.add('on');size=b.dataset.size;update()});
