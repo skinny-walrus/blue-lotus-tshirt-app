@@ -1,0 +1,14 @@
+{
+  "placement": {
+    "align": "center",
+    "file": "bhante-sujatha-logo-embroidery.png",
+    "placement": "embroidery_chest_left",
+    "status": "CONFIRM",
+    "top_in": 0.25,
+    "width_in": 3.5
+  },
+  "thread_colors": [
+    "#E25C27",
+    "#000000"
+  ]
+}

@@ -4,6 +4,7 @@ from copy import deepcopy
 import json
 from math import isfinite
 from pathlib import Path
+import re
 
 from PIL import Image
 
@@ -11,6 +12,10 @@ ROOT = Path(__file__).resolve().parent
 LAYOUT_FILE = ROOT / "printful" / "layout_1717.json"
 PLACEMENTS_FILE = ROOT / "printful" / "placements.json"
 STATIC_DIR = ROOT / "static"
+CHEST_EMBROIDERY_FILE = ROOT / "printful" / "chest_logo_embroidery.json"
+CHEST_EMBROIDERY_ART = "bhante-sujatha-logo-embroidery.png"
+# Printful v1 uses this placement-specific key for left-chest thread colors.
+CHEST_THREAD_OPTION = "thread_colors_chest_left"
 PLACEMENTS = {"front", "back", "embroidery_chest_left", "label_outside"}
 
 
@@ -120,12 +125,45 @@ def to_preview_box(placement, layout, template):
     }
 
 
-def load_layout(*, designs=None):
+def _apply_chest_embroidery(records, virtue_designs):
+    if not (STATIC_DIR / CHEST_EMBROIDERY_ART).is_file():
+        raise PlacementError(
+            f"CHEST_LOGO_METHOD=embroidery requires static/{CHEST_EMBROIDERY_ART}."
+        )
+    config = _read_json(CHEST_EMBROIDERY_FILE)
+    try:
+        embroidery = config["placement"]
+        colors = config["thread_colors"]
+        if (embroidery["placement"] != "embroidery_chest_left"
+                or embroidery["file"] != CHEST_EMBROIDERY_ART):
+            raise ValueError
+        if (not isinstance(colors, list) or not colors
+                or any(not isinstance(color, str) or not re.fullmatch(r"#[0-9A-Fa-f]{6}", color)
+                       for color in colors)):
+            raise ValueError
+    except (KeyError, TypeError, ValueError) as error:
+        raise PlacementError(f"Invalid chest embroidery placement or thread_colors in {CHEST_EMBROIDERY_FILE}.") from error
+    for design in virtue_designs:
+        placements = records[design]
+        if not isinstance(placements, list):
+            raise PlacementError(f"{design!r}: expected a list of placements")
+        front = [i for i, row in enumerate(placements) if isinstance(row, dict) and row.get("placement") == "front"]
+        if len(front) != 1:
+            raise PlacementError(f"{design!r}: expected one front placement to replace with chest embroidery")
+        placements[front[0]] = {**embroidery, "thread_colors": [color.upper() for color in colors]}
+
+
+def load_layout(*, designs=None, virtue_designs=None, chest_logo_method="dtg"):
     """Load the catalog snapshot and all named placement records, and validate their boxes."""
-    if designs is None:
+    if chest_logo_method not in ("dtg", "embroidery"):
+        raise PlacementError("CHEST_LOGO_METHOD must be dtg or embroidery.")
+    if designs is None or (chest_logo_method == "embroidery" and virtue_designs is None):
         from app import ARTWORKS, VIRTUE_ARTWORKS
 
-        designs = (*ARTWORKS, *VIRTUE_ARTWORKS)
+        if designs is None:
+            designs = (*ARTWORKS, *VIRTUE_ARTWORKS)
+        if virtue_designs is None:
+            virtue_designs = VIRTUE_ARTWORKS
     layout = _read_json(LAYOUT_FILE)
     records = _read_json(PLACEMENTS_FILE)
     if not isinstance(layout, dict) or not isinstance(records, dict):
@@ -134,6 +172,8 @@ def load_layout(*, designs=None):
     unknown = records.keys() - set(designs)
     if missing or unknown:
         raise PlacementError(f"Placement design keys do not match the catalog. Missing: {sorted(missing)}; unknown: {sorted(unknown)}")
+    if chest_logo_method == "embroidery":
+        _apply_chest_embroidery(records, virtue_designs)
     layout["design_placements"] = records
     layout["image_sizes"] = {}
     for design, placements in records.items():
