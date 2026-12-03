@@ -30,7 +30,7 @@
     .zoom{position:fixed;inset:0;z-index:70;display:flex;flex-direction:column;background:#09131ef5;color:#fff;opacity:0;pointer-events:none;transition:.2s}.zoom.open{opacity:1;pointer-events:auto}.zoom-head{padding:14px max(15px,env(safe-area-inset-left));display:flex;align-items:center;justify-content:space-between}.zoom-head strong{font-size:13px}.zoom-viewport{position:relative;flex:1;overflow:hidden;touch-action:none}.zoom-canvas{position:absolute;inset:0;display:grid;place-items:center;transform-origin:center;will-change:transform}.zoom-canvas .shirt{width:min(78vh,88vw);max-width:760px;filter:none}.zoom-tools{padding:12px 18px calc(15px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:8px}.zoom-tools button{min-width:48px;height:43px;border:1px solid #ffffff36;border-radius:9px;background:#ffffff16;color:#fff;font-weight:800}.zoom-tools .wide{padding:0 16px}.toast{position:fixed;left:50%;bottom:25px;z-index:80;transform:translate(-50%,30px);padding:12px 18px;border-radius:999px;background:#17365d;color:#fff;box-shadow:0 10px 25px #0003;font-size:12px;font-weight:800;opacity:0;pointer-events:none;transition:.25s}.toast.show{opacity:1;transform:translate(-50%,0)}
     @media(max-width:900px){.product{grid-template-columns:1fr}.buy{position:static}.stage{min-height:600px}.story-inner{grid-template-columns:1fr;gap:20px}.nav a{display:none}}
     @media(max-width:600px){.top{height:70px;padding:0 13px}.brand img{width:104px;height:50px}.brand span{display:none}.notice{font-size:9px}.hero{padding:28px 16px 13px}.product{padding:8px 11px 45px;gap:12px}.visual{padding:11px}.stage{min-height:440px}.shirt{width:100%}.buy{padding:23px}.cause{margin:20px -23px -23px}.caption{font-size:9px}.zoom-open{right:12px;bottom:12px}.story-inner{padding:45px 20px}}
-  .mission-link{display:inline-block;margin-top:12px;color:#fff;font-weight:800;text-decoration:none;border-bottom:1px solid #ffffff88;padding-bottom:3px}.impact{padding:46px clamp(24px,8vw,120px) 54px;background:#f4f5f3}.impact>h2{font:700 clamp(28px,3vw,42px) Georgia,serif;margin:7px 0 24px}.impact-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.impact-grid article{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow)}.impact-grid strong{display:block;font:700 18px Georgia,serif;margin-bottom:7px}.impact-grid span{font-size:13px;line-height:1.5;color:var(--muted)}@media(max-width:800px){.impact-grid{grid-template-columns:1fr 1fr}}.shirt.single-garment .garment{left:0;top:0;width:100%;height:100%;object-fit:contain;clip-path:none}.shirt.single-garment{background:#eee9df;filter:none}.shirt.single-garment .garment{mix-blend-mode:multiply}.shirt.ice-blue .garment{filter:sepia(1) saturate(.65) hue-rotate(145deg) brightness(1.1)!important}.colors{flex-wrap:wrap}
+  .mission-link{display:inline-block;margin-top:12px;color:#fff;font-weight:800;text-decoration:none;border-bottom:1px solid #ffffff88;padding-bottom:3px}.impact{padding:46px clamp(24px,8vw,120px) 54px;background:#f4f5f3}.impact>h2{font:700 clamp(28px,3vw,42px) Georgia,serif;margin:7px 0 24px}.impact-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.impact-grid article{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow)}.impact-grid strong{display:block;font:700 18px Georgia,serif;margin-bottom:7px}.impact-grid span{font-size:13px;line-height:1.5;color:var(--muted)}@media(max-width:800px){.impact-grid{grid-template-columns:1fr 1fr}}.shirt.single-garment .garment{left:0;top:0;width:100%;height:100%;object-fit:contain;clip-path:none}.shirt.single-garment{background:#eee9df;filter:none}.shirt.single-garment .garment{mix-blend-mode:multiply}.colors{flex-wrap:wrap}
 
 /* Match collection typography while retaining the shared product controls. */
 .buy h2,.story h2,.impact h2{font-family:Georgia,"Times New Roman",serif;font-weight:400}
@@ -108,7 +108,15 @@ function applyGarment(target,view){
  const image=target.querySelector('.garment');
  image.alt=color+' shirt '+view;
  if(applyPrintfulPreview(target,previewLayout[color]?.[breed.value]?.[view],view))return;
- const channels=colors[color].hex.slice(1).match(/../g).map(h=>parseInt(h,16)/220);
+ const details=colors[color];
+ if(details.colorized_templates){
+  target.classList.add('single-garment');
+  target.style.aspectRatio='1';
+  image.src=staticBase+(view==='front'?details.image:details.back_image);
+  image.style.filter='none';
+  return;
+ }
+ const channels=details.hex.slice(1).match(/../g).map(h=>parseInt(h,16)/220);
  $('#garmentTintMatrix').setAttribute('values',channels.flatMap(v=>[.2126*v,.7152*v,.0722*v,0,0]).concat([0,0,0,1,0]).join(' '));
  image.src=staticBase+'garment-ivory.png';image.style.filter=color==='Ivory'?'none':'url(#garmentTint)';
 }

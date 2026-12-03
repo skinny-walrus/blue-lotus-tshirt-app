@@ -4,8 +4,19 @@ karuna:{name:'Compassion',print:'Compassion',pali:'Karuṇā',meaning:'A caring 
 mudita:{name:'Appreciative joy',print:'Appreciative\njoy',pali:'Muditā',meaning:'Taking genuine delight in the happiness and good fortune of others, without making their success a comparison with our own.',practice:'Celebrate someone’s good news today. Give them your full attention and let their happiness be enough.',phrase:'Make room for another’s joy.'},
 upekkha:{name:'Equanimity',print:'Equanimity',pali:'Upekkhā',meaning:'An even, caring mind amid life’s changes. Equanimity supports compassion without becoming indifference.',practice:'When something unsettles you, take three breaths. Choose a thoughtful response to what you can influence.',phrase:'Meet change with a steady heart.'}
 };
-const colors={Gray:{hex:'#92928f',front:'garment-gray-front.jpg',back:'garment-gray-back.jpg'},'Mystic Blue':{hex:'#6486bd',front:'garment-mystic-blue-front.jpg',back:'garment-mystic-blue-back.jpg'},'Ice Blue':{hex:'#7c9da6',front:'garment-gray-front.jpg',back:'garment-gray-back.jpg'},Moss:{hex:'#73765f',image:'garment-moss.png'},Bay:{hex:'#b8bfab',image:'garment-bay.png'},Ivory:{hex:'#e6dcc7',image:'garment-ivory.png'}};
-const sizes=['S','M','L','XL','2XL'];
+async function loadColorConfig() {
+  try {
+    const response = await fetch('/api/config');
+    if (!response.ok) throw new Error('Color configuration unavailable');
+    const config = await response.json();
+    return {colors: config.colors, sizes: config.sizes};
+  } catch {
+    return JSON.parse(document.getElementById('virtueColorConfig').textContent);
+  }
+}
+
+const {colors: colorOptions, sizes} = await loadColorConfig();
+const colors = Object.fromEntries(colorOptions.map(({name, ...details}) => [name, details]));
 const products={metta:{name:'Mettā Loving-kindness',file:'metta-loving-kindness.png'},karuna:{name:'Karuṇā Compassion',file:'karuna-softer-heart.png'},karuna_crane:{name:'Karuṇā Compassion · Crane',file:'compassion-crane.png'},mudita:{name:'Muditā Joy',file:'mudita-joy.png'},upekkha:{name:'Upekkhā Equanimity',file:'upekkha-equanimity.png'},upekkha_koi:{name:'Upekkhā Equanimity – Koi',file:'upekkha-equanimity-koi.png'}};
 products.metta_cap={name:'Mettā Loving-kindness Cap',file:'loving-kindness-cap.png',cap:true};
 products.karuna_cap={name:'Karuṇā Compassion Cap',file:'compassion-cap.png',cap:true};
@@ -32,8 +43,14 @@ function update(){
   if(!applyPrintfulPreview($('shirt'),view,state.side)){
    const channels=c.hex.slice(1).match(/../g).map(h=>parseInt(h,16)/220);
    $('garmentTintMatrix').setAttribute('values',channels.flatMap(v=>[.2126*v,.7152*v,.0722*v,0,0]).concat([0,0,0,1,0]).join(' '));
-   $('garment').src='/static/garment-ivory.png';
-   $('garment').style.filter=state.color==='Ivory'?'none':'url(#garmentTint)';
+   $('garment').src=c.colorized_templates
+     ? '/static/'+(state.side==='front'?c.image:c.back_image)
+     : '/static/garment-ivory.png';
+   if(c.colorized_templates){
+    $('shirt').classList.add('single');
+    $('shirt').style.aspectRatio='1';
+   }
+   $('garment').style.filter=state.color==='Ivory'||c.colorized_templates?'none':'url(#garmentTint)';
    if(product)artwork.src='/static/previews/'+product.file.replace(/\.png$/,'.webp');
   }
   if(product)artwork.alt=product.name+' artwork and blessing';
@@ -54,7 +71,7 @@ function update(){
  document.querySelectorAll('[data-size]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.size===state.size)));
 }
 for(const [id,parent,text] of [['capColor','colors','Stone'],['capSize','sizes','One size fits all']]){const label=document.createElement('p');label.id=id;label.textContent=text;label.hidden=true;$(parent).after(label)}
-for(const name of ['Gray','Mystic Blue','Ice Blue','Moss','Ivory','Bay']){const c=colors[name],b=document.createElement('button');b.type='button';b.dataset.color=name;b.title=name;b.setAttribute('aria-label',name);const swatch=document.createElement('i');swatch.style.background=c.hex;swatch.setAttribute('aria-hidden','true');const label=document.createElement('small');label.textContent=name;b.append(swatch,label);b.onclick=()=>{state.color=name;update()};$('colors').append(b)}
+for(const {name,hex} of colorOptions){const b=document.createElement('button');b.type='button';b.dataset.color=name;b.title=name;b.setAttribute('aria-label',name);const swatch=document.createElement('i');swatch.style.background=hex;swatch.setAttribute('aria-hidden','true');const label=document.createElement('small');label.textContent=name;b.append(swatch,label);b.onclick=()=>{state.color=name;update()};$('colors').append(b)}
 for(const size of sizes){const b=document.createElement('button');b.type='button';b.dataset.size=size;b.textContent=size;b.onclick=()=>{state.size=size;update()};$('sizes').append(b)}
 Object.entries(virtues).forEach(([key,v],i)=>{const card=document.createElement('article');card.className='virtue-card';card.innerHTML=`<span class="virtue-number">0${i+1}</span><h3>${v.name}</h3><span class="pali">${v.pali}</span><p>${v.meaning}</p><button type="button">Explore ${v.name.toLowerCase()} ↗</button>`;card.querySelector('button').onclick=()=>{state.virtue=key;state.side='back';update();$('virtue').focus({preventScroll:true});document.querySelector('.product').scrollIntoView({block:'start'})};$('virtueCards').append(card)});
  $('virtue').onchange=e=>{state.virtue=e.target.value;update()};$('frontButton').onclick=()=>{state.side='front';update()};$('backButton').onclick=()=>{state.side='back';update()};$('quantity').oninput=update;
