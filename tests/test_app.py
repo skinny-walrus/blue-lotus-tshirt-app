@@ -33,6 +33,10 @@ def test_storefront_and_health(tmp_path):
     assert b'name="twitter:card" content="summary_large_image"' in page.data
     assert b"Love In Action" in page.data
     assert b"Wear the companion who taught you how" in page.data
+    assert (
+        "Created with the blessings of Bhante Sujatha, the Loving Kindness Monk, "
+        "with profits supporting Bhante Sujatha’s charitable missions around the world."
+    ) in page.get_data(as_text=True)
     assert b"All profits from this collection support" in page.data
     assert b"$35.00" in page.data
     assert b"moss-shirt-back.png" not in page.data

@@ -96,6 +96,7 @@ def test_embroidery_order_and_mockup_use_same_artwork_position_and_thread_colors
     embroidery_art, tmp_path, monkeypatch,
 ):
     monkeypatch.setenv("CHEST_LOGO_METHOD", "embroidery")
+    monkeypatch.setenv("VIRTUES_AUTO_FULFILL", "true")
     app = make_app(tmp_path)
     storefront._save_order(app.config["ORDER_DATABASE"], "test-embroidered-order", "paid", [
         {"breed": DESIGN, "color": "Gray", "size": "M", "quantity": 1},

@@ -93,6 +93,7 @@ def create_app(test_config: dict[str, Any] | None = None) -> Flask:
         STRIPE_WEBHOOK_SECRET=os.environ.get("STRIPE_WEBHOOK_SECRET", ""),
         STRIPE_AUTOMATIC_TAX=os.environ.get("STRIPE_AUTOMATIC_TAX", "true").lower() == "true",
         CHEST_LOGO_METHOD=os.environ.get("CHEST_LOGO_METHOD", "dtg"),
+        VIRTUES_AUTO_FULFILL=os.environ.get("VIRTUES_AUTO_FULFILL", "false").strip().lower() == "true",
         PRINTFUL_TOKEN=os.environ.get("PRINTFUL_TOKEN", ""),
         PRINTFUL_STORE_ID=os.environ.get("PRINTFUL_STORE_ID", ""),
         PRINTFUL_VARIANT_IDS=os.environ.get("PRINTFUL_VARIANT_IDS", "{}"),
@@ -437,6 +438,8 @@ def _submit_printful_order(app: Flask, order_id: str, checkout: dict[str, Any], 
         design = item["breed"]
         if design in CAP_ARTWORKS:
             raise ValueError("Caps require manual fulfillment until a Printful cap layout is available")
+        if design in VIRTUE_ARTWORKS and not app.config["VIRTUES_AUTO_FULFILL"]:
+            raise ValueError("Virtues shirts require manual fulfillment unless VIRTUES_AUTO_FULFILL is enabled")
         variant_id = _variant_id_for(app, item["color"], item["size"], overrides)
         placements = placements_for(design, layout)
         files = [

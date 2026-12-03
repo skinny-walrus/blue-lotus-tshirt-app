@@ -8,7 +8,8 @@ from app import _save_order, _submit_printful_order, create_app
 
 
 @pytest.fixture
-def app(tmp_path):
+def app(tmp_path, monkeypatch):
+    monkeypatch.delenv("VIRTUES_AUTO_FULFILL", raising=False)
     return create_app({
         "ORDER_DATABASE": tmp_path / "orders.db",
         "EXPORT_DIR": tmp_path / "exports",
@@ -19,6 +20,7 @@ def app(tmp_path):
 
 
 def test_printful_order_sends_the_configured_pngs_and_pixel_positions(app, monkeypatch):
+    app.config["VIRTUES_AUTO_FULFILL"] = True
     order_id = "test-order"
     _save_order(app.config["ORDER_DATABASE"], order_id, "paid", [
         {"breed": "Beagle", "color": "Gray", "size": "M", "quantity": 2},
@@ -104,7 +106,24 @@ def test_printful_order_sends_the_configured_pngs_and_pixel_positions(app, monke
     }
 
 
-def test_printful_keeps_caps_manual_before_sending_any_request(app, monkeypatch):
+def test_printful_keeps_mixed_orders_with_virtues_manual_by_default(app, monkeypatch):
+    assert app.config["VIRTUES_AUTO_FULFILL"] is False
+    _save_order(app.config["ORDER_DATABASE"], "manual-virtues-order", "paid", [
+        {"breed": "Beagle", "color": "Gray", "size": "M", "quantity": 1},
+        {"breed": "Mettā Loving-kindness", "color": "Moss", "size": "XL", "quantity": 1},
+    ], 7000)
+    send = Mock()
+    monkeypatch.setattr("app.urllib.request.urlopen", send)
+
+    with app.test_request_context(), pytest.raises(ValueError, match="Virtues shirts require manual fulfillment"):
+        _submit_printful_order(app, "manual-virtues-order", {}, {})
+
+    send.assert_not_called()
+
+
+@pytest.mark.parametrize("auto_fulfill", [False, True])
+def test_printful_keeps_caps_manual_before_sending_any_request(app, monkeypatch, auto_fulfill):
+    app.config["VIRTUES_AUTO_FULFILL"] = auto_fulfill
     _save_order(app.config["ORDER_DATABASE"], "cap-order", "paid", [
         {"breed": "Mettā Loving-kindness Cap", "color": "Stone", "size": "One size fits all", "quantity": 1},
     ], 3500)
