@@ -29,12 +29,18 @@ BASE_PRICE_CENTS = 3500
 TWO_XL_SURCHARGE_CENTS = 300
 
 COLORS = {
-    "Gray": {"hex": "#92928f", "image": "garment-gray-front.jpg", "back_image": "garment-gray-back.jpg"},
-    "Mystic Blue": {"hex": "#6486bd", "image": "garment-mystic-blue-front.jpg", "back_image": "garment-mystic-blue-back.jpg"},
-    "Ice Blue": {"hex": "#7c9da6", "image": "garment-gray-front.jpg", "back_image": "garment-gray-back.jpg"},
-    "Moss": {"hex": "#73765f", "image": "garment-moss.png"},
-    "Ivory": {"hex": "#e6dcc7", "image": "garment-ivory.png"},
-    "Bay": {"hex": "#b8bfab", "image": "garment-bay.png"},
+    "Gray": {"printful_color": "Grey", "hex": "#92928f", "image": "garment-gray-front.jpg", "back_image": "garment-gray-back.jpg"},
+    "Mystic Blue": {"printful_color": "Mystic Blue", "hex": "#5068AB", "image": "garment-mystic-blue-front.jpg", "back_image": "garment-mystic-blue-back.jpg"},
+    "Ice Blue": {
+        "printful_color": "Ice Blue",
+        "hex": "#7a9096",
+        "image": "garment-ice-blue-front.webp",
+        "back_image": "garment-ice-blue-back.webp",
+        "colorized_templates": True,
+    },
+    "Moss": {"printful_color": "Moss", "hex": "#6b7053", "image": "garment-moss.png"},
+    "Ivory": {"printful_color": "Ivory", "hex": "#fff4d9", "image": "garment-ivory.png"},
+    "Bay": {"printful_color": "Bay", "hex": "#b8bfab", "image": "garment-bay.png"},
 }
 SIZES = ("S", "M", "L", "XL", "2XL")
 ARTWORKS = {
@@ -78,6 +84,7 @@ POLICIES = {
 def create_app(test_config: dict[str, Any] | None = None) -> Flask:
     layout = load_layout(designs=(*ARTWORKS, *VIRTUE_ARTWORKS))
     app = Flask(__name__)
+    app.config["PRINTFUL_CATALOG_VARIANTS"] = _catalog_variant_ids(layout)
     preview_layout = build_preview_layout(layout, COLORS, SIZES, app.static_url_path, BASE_DIR / "static")
 
     def collection_preview(designs):
@@ -151,7 +158,11 @@ def create_app(test_config: dict[str, Any] | None = None) -> Flask:
 
     @app.get("/virtues/")
     def virtues():
-        return render_template("virtues.html", preview_layout=collection_preview(VIRTUE_ARTWORKS))
+        return render_template(
+            "virtues.html",
+            preview_layout=collection_preview(VIRTUE_ARTWORKS),
+            color_config={"colors": color_options(), "sizes": SIZES},
+        )
 
     @app.get("/malas/")
     def malas():
@@ -167,6 +178,9 @@ def create_app(test_config: dict[str, Any] | None = None) -> Flask:
             "printful_connected": bool(app.config["PRINTFUL_TOKEN"]),
         })
 
+    def color_options():
+        return [{"name": name, **details} for name, details in COLORS.items()]
+
     @app.get("/api/config")
     def config():
         color = request.args.get("color", "Gray")
@@ -175,7 +189,7 @@ def create_app(test_config: dict[str, Any] | None = None) -> Flask:
         return jsonify({
             "ok": True,
             "breeds": [{"name": name, "artwork": ARTWORKS[name]} for name in BREEDS],
-            "colors": [{"name": name, **details} for name, details in COLORS.items()],
+            "colors": color_options(),
             "sizes": SIZES,
             "layout": {"color": color, "designs": preview_layout.get(color, {})},
             "pricing": {"base_cents": BASE_PRICE_CENTS, "2xl_surcharge_cents": TWO_XL_SURCHARGE_CENTS, "currency": "usd"},
@@ -346,11 +360,50 @@ def _get_order(path: Path, order_id: str) -> dict[str, Any] | None:
     return result
 
 
+def _catalog_variant_ids(layout: dict) -> dict[tuple[str, str], int]:
+    """Index one verified catalog variant for every supported color and size."""
+    wanted = {color["printful_color"]: color["hex"] for color in COLORS.values()}
+    variants = {}
+    for variant in layout["variants"]:
+        color, size = variant["color"], variant["size"]
+        if color not in wanted or size not in SIZES:
+            continue
+        key = (color, size)
+        if key in variants:
+            raise ValueError(f"Multiple Printful variants for {color} {size}")
+        if variant["color_code"].casefold() != wanted[color].casefold():
+            raise ValueError(f"Printful swatch for {color} {size} does not match COLORS")
+        variants[key] = variant["id"]
+    for color in wanted:
+        for size in SIZES:
+            if (color, size) not in variants:
+                raise ValueError(f"Missing Printful variant for {color} {size}")
+    return variants
+
+
 def _variant_map(app: Flask) -> dict[str, int]:
     try:
-        return {str(key): int(value) for key, value in json.loads(app.config["PRINTFUL_VARIANT_IDS"]).items()}
-    except (TypeError, ValueError, json.JSONDecodeError):
+        overrides = json.loads(app.config["PRINTFUL_VARIANT_IDS"])
+    except (TypeError, ValueError):
         return {}
+    if not isinstance(overrides, dict):
+        return {}
+    valid = {}
+    for key, value in overrides.items():
+        if type(value) is int and value > 0:
+            valid[key] = value
+        elif isinstance(value, str) and value.isascii() and value.isdecimal() and int(value) > 0:
+            valid[key] = int(value)
+    return valid
+
+
+def _variant_id_for(app, color, size, overrides):
+    printful_color = COLORS[color]["printful_color"]
+    return (
+        overrides.get(f"{color}|{size}")
+        or overrides.get(f"{printful_color}|{size}")
+        or app.config["PRINTFUL_CATALOG_VARIANTS"][(printful_color, size)]
+    )
 
 
 def _submit_printful_order(app: Flask, order_id: str, checkout: dict[str, Any], shipping: dict[str, Any]) -> int:
@@ -358,16 +411,12 @@ def _submit_printful_order(app: Flask, order_id: str, checkout: dict[str, Any], 
     if not order:
         raise ValueError("Order not found")
     address = shipping.get("address") or {}
-    variants = _variant_map(app)
+    overrides = _variant_map(app)
     items = []
     for item in order["items"]:
         if item["breed"] in VIRTUE_ARTWORKS or item["breed"] in CAP_ARTWORKS:
             raise ValueError("Virtue shirts require manual fulfillment with front left-chest logo and back artwork")
-        variant_id = variants.get(f"{item['color']}|{item['size']}")
-        if not variant_id and item["color"] == "Gray":
-            variant_id = variants.get(f"Grey|{item['size']}")
-        if not variant_id:
-            raise ValueError(f"Missing Printful variant for {item['color']} {item['size']}")
+        variant_id = _variant_id_for(app, item["color"], item["size"], overrides)
         items.append({
             "variant_id": variant_id, "quantity": item["quantity"],
             "files": [

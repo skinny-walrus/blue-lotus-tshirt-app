@@ -59,4 +59,4 @@ def test_partial_template_snapshot_does_not_silently_fall_back():
     layout = load_layout()
     layout["templates"] = [row for row in layout["templates"] if row["placement"] != "front"]
     with pytest.raises(PlacementError, match="Expected one front preview template"):
-        build_preview_layout(layout, ["Gray"], storefront.SIZES, "/static", Path("static"))
+        build_preview_layout(layout, {"Gray": storefront.COLORS["Gray"]}, storefront.SIZES, "/static", Path("static"))
