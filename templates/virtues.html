@@ -31,7 +31,7 @@
   <div id="capFrame" hidden><img id="capPreview" alt="" hidden></div>
   <div class="shirt back{% if back or back_photo %} printful-template{% endif %}{% if back_photo %} has-mockup{% endif %}" id="shirt"{{ shirt_style(back_photo or back) }}>
     <img id="garment" class="garment" src="{{ (back_photo or back).image_path if back_photo or back else '/static/garment-ivory.png' }}" alt="Gray shirt back"{{ garment_style(back if not back_photo else none) }}>
-    <img id="chestLogo" class="chest-logo" data-printful-art="front" src="{{ front.artwork_path if front else '/static/bhante-sujatha-logo.png' }}" alt="Bhante Sujatha logo on wearer’s left chest"{{ artwork_style(front) }} hidden>
+    <img id="chestLogo" class="chest-logo" data-printful-art="front" src="{{ front.artwork_path if front else url_for('static', filename=chest_logo_file) }}" alt="Bhante Sujatha logo on wearer’s left chest"{{ artwork_style(front) }} hidden>
     <img id="mettaArt" class="metta-art" data-printful-art="back" src="{{ back.artwork_path if back else '/static/previews/metta-loving-kindness.webp' }}" alt="Mettā Loving-kindness artwork"{{ artwork_style(back) }}>
     <div class="print-area" id="printArea" hidden><span class="print-kicker">A daily practice</span><strong id="printName">Loving<br>kindness</strong><span id="printPali">Mettā</span><span class="print-rule"></span><p id="printPhrase">May all beings be well.</p><small>ARTWORK TO COME</small></div>
   </div>

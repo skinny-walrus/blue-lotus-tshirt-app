@@ -77,3 +77,12 @@ Omit the filters to generate all shirt designs and colors. Each photo represents
 size M. The generator writes the JPEGs and manifest to `static/mockups/` and
 keeps unfinished task keys in the ignored `instance/` directory. Rerun in the
 same checkout to resume and skip photos whose artwork and settings still match.
+
+### Virtues chest logo
+
+`CHEST_LOGO_METHOD=dtg` is the default. To opt in to embroidery, add the
+separate embroidery artwork at `static/bhante-sujatha-logo-embroidery.png` and
+set `CHEST_LOGO_METHOD=embroidery`. Flask refuses to start in embroidery mode
+if the file is missing. Review the starting size and thread colors in
+`printful/chest_logo_embroidery.json` against the approved artwork and a
+physical sample before enabling the setting for fulfillment.

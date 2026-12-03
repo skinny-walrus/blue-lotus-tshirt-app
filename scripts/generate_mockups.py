@@ -19,7 +19,7 @@ from urllib.request import Request, urlopen
 
 from PIL import Image
 
-from printful_layout import PlacementError, placements_for, to_printful_position
+from printful_layout import CHEST_THREAD_OPTION, PlacementError, placements_for, to_printful_position
 from printful_mockups import mockup_filename, placement_side
 from scripts.fetch_printful_layout import API, ROOT, write_atomic
 
@@ -188,12 +188,15 @@ def make_jobs(layout, designs, colors, variant_ids, base_url, static_dir, side=N
                         "position": to_printful_position(art, layout),
                     }],
                 }
+                if placement == "embroidery_chest_left":
+                    payload["product_options"] = {CHEST_THREAD_OPTION: art["thread_colors"]}
                 art_hash = artwork_hashes[artwork]
                 fingerprint = sha256(json.dumps({
                     "artwork_sha256": art_hash, "product_id": layout["product_id"], "request": payload,
                 }, sort_keys=True).encode()).hexdigest()
                 jobs.append({
                     "design": design, "color": color, "side": face, "image": filename,
+                    "placement": placement,
                     "artwork_sha256": art_hash, "fingerprint": fingerprint, "payload": payload,
                 })
     return jobs
