@@ -4,32 +4,39 @@ karuna:{name:'Compassion',print:'Compassion',pali:'Karuṇā',meaning:'A caring 
 mudita:{name:'Appreciative joy',print:'Appreciative\njoy',pali:'Muditā',meaning:'Taking genuine delight in the happiness and good fortune of others, without making their success a comparison with our own.',practice:'Celebrate someone’s good news today. Give them your full attention and let their happiness be enough.',phrase:'Make room for another’s joy.'},
 upekkha:{name:'Equanimity',print:'Equanimity',pali:'Upekkhā',meaning:'An even, caring mind amid life’s changes. Equanimity supports compassion without becoming indifference.',practice:'When something unsettles you, take three breaths. Choose a thoughtful response to what you can influence.',phrase:'Meet change with a steady heart.'}
 };
-async function loadColorConfig() {
+async function loadProductConfig() {
   try {
     const response = await fetch('/api/config');
-    if (!response.ok) throw new Error('Color configuration unavailable');
+    if (!response.ok) throw new Error('Product configuration unavailable');
     const config = await response.json();
-    return {colors: config.colors, sizes: config.sizes};
+    return config;
   } catch {
-    return JSON.parse(document.getElementById('virtueColorConfig').textContent);
+    return JSON.parse(document.getElementById('virtueProductConfig').textContent);
   }
 }
 
-const {colors: colorOptions, sizes} = await loadColorConfig();
+const {colors: colorOptions, sizes, logo_styles: logoStyles, pricing} = await loadProductConfig();
 const colors = Object.fromEntries(colorOptions.map(({name, ...details}) => [name, details]));
 const products={metta:{name:'Mettā Loving-kindness',file:'metta-loving-kindness.png'},karuna:{name:'Karuṇā Compassion',file:'karuna-softer-heart.png'},karuna_crane:{name:'Karuṇā Compassion · Crane',file:'compassion-crane.png'},mudita:{name:'Muditā Joy',file:'mudita-joy.png'},upekkha:{name:'Upekkhā Equanimity',file:'upekkha-equanimity.png'},upekkha_koi:{name:'Upekkhā Equanimity – Koi',file:'upekkha-equanimity-koi.png'}};
 products.metta_cap={name:'Mettā Loving-kindness Cap',file:'loving-kindness-cap.png',cap:true};
 products.karuna_cap={name:'Karuṇā Compassion Cap',file:'compassion-cap.png',cap:true};
 const selections={...virtues,metta_cap:{...virtues.metta},karuna_cap:{...virtues.karuna},upekkha_koi:{...virtues.upekkha,name:'Equanimity – Koi'},karuna_crane:{...virtues.karuna,name:'Compassion · Crane'}};
-let state={virtue:'metta',color:'Gray',size:'M',side:'back'};
+let state={virtue:'metta',color:'Gray',size:'M',side:'back',logoStyle:'printed'};
 const $=id=>document.getElementById(id);
 const artwork=$('mettaArt');
+const chestLogo=$('chestLogo');
+const printedLogo=chestLogo.getAttribute('src');
+const embroideryLogo=logoStyles.find(style=>style.value==='embroidered')?.artwork_path;
 const previewLayout=JSON.parse($('virtuePreviewLayout').textContent);
 const mockupPhotos=JSON.parse($('virtueMockupPhotos').textContent);
 const money=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(n/100);
 let cart=[];try{const saved=JSON.parse(localStorage.getItem('blueLotusCart')||'[]');if(Array.isArray(saved))cart=saved.filter(x=>x&&typeof x.breed==='string'&&(Object.values(products).some(p=>p.cap&&p.name===x.breed)?x.color==='Stone'&&x.size==='One size fits all':Object.hasOwn(colors,x.color)&&sizes.includes(x.size))&&Number.isInteger(x.quantity)&&x.quantity>=1&&x.quantity<=10)}catch{}
 function quantity(){return Number($('quantity').value)}
-function priceFor(size){return size==='2XL'?3800:3500}
+function priceFor(size, logoStyle){
+ return pricing.base_cents
+   +(size==='2XL'?pricing['2xl_surcharge_cents']:0)
+   +(logoStyle==='embroidered'?pricing.embroidery_surcharge_cents:0);
+}
 function update(){
  const cap=Boolean(products[state.virtue]?.cap);
  const v=selections[state.virtue],c=colors[state.color],front=state.side==='front';
@@ -38,10 +45,16 @@ function update(){
  $('printName').textContent=v.print;$('printName').style.whiteSpace='pre-line';$('printPali').textContent=v.pali;$('printPhrase').textContent=v.phrase;
  $('shirt').className='shirt '+state.side;
  const product=products[state.virtue];
+ const logoStyle=cap?'printed':state.logoStyle;
+ const embroideredFront=front&&logoStyle==='embroidered';
+ $('logoStyleOption').hidden=cap||!embroideryLogo;
+ $('logoStyle').value=state.logoStyle;
+ chestLogo.classList.toggle('is-embroidered',embroideredFront);
  if(!cap){
-  const view=previewLayout[state.color]?.[product?.name]?.[state.side];
+  const printedView=previewLayout[state.color]?.[product?.name]?.[state.side];
+  const view=printedView&&embroideredFront?{...printedView,artwork_path:embroideryLogo}:printedView;
   $('garment').alt=state.color+' shirt '+state.side;
-  const photo=mockupPhotos[state.color]?.[product?.name]?.[state.side];
+  const photo=embroideredFront?null:mockupPhotos[state.color]?.[product?.name]?.[state.side];
   if(!applyPrintfulPreview($('shirt'),view,state.side,photo)){
    const channels=c.hex.slice(1).match(/../g).map(h=>parseInt(h,16)/220);
    $('garmentTintMatrix').setAttribute('values',channels.flatMap(v=>[.2126*v,.7152*v,.0722*v,0,0]).concat([0,0,0,1,0]).join(' '));
@@ -53,14 +66,16 @@ function update(){
     $('shirt').style.aspectRatio='1';
    }
    $('garment').style.filter=state.color==='Ivory'||c.colorized_templates?'none':'url(#garmentTint)';
+   chestLogo.src=embroideredFront?embroideryLogo:printedLogo;
    if(product)artwork.src='/static/previews/'+product.file.replace(/\.png$/,'.webp');
   }
   if(product)artwork.alt=product.name+' artwork and blessing';
  }
  $('chestLogo').hidden=!front;$('printArea').hidden=front||Boolean(product);artwork.hidden=front||!product;$('placement').textContent=front?'Front · Bhante Sujatha logo on wearer’s left chest':product?'Back · '+v.pali+' artwork':'Back · Planned virtue artwork placement';
  $('frontButton').setAttribute('aria-pressed',String(front));$('backButton').setAttribute('aria-pressed',String(!front));
- $('price').textContent=state.size==='2XL'?'$38.00':'$35.00';
- const available=Boolean(product),valid=$('quantity').checkValidity();$('addButton').disabled=!available||!valid;$('addButton').textContent=available?'Add to cart · '+money(priceFor(state.size)*(valid?quantity():1)):'Artwork coming soon';$('availability').textContent=available?'Shipping and tax will be confirmed by email. No payment is collected here.':'This virtue’s artwork is still in development.';
+ const unitPrice=priceFor(cap?'One size fits all':state.size,logoStyle);
+ $('price').textContent=money(unitPrice);
+ const available=Boolean(product),valid=$('quantity').checkValidity();$('addButton').disabled=!available||!valid;$('addButton').textContent=available?'Add to cart · '+money(unitPrice*(valid?quantity():1)):'Artwork coming soon';$('availability').textContent=available?'Shipping and tax will be confirmed by email. No payment is collected here.':'This virtue’s artwork is still in development.';
  $('capFrame').hidden=!cap;$('capFrame').dataset.design=state.virtue;$('capPreview').hidden=!cap;$('shirt').hidden=cap;
  $('capPreview').src=cap?'/static/'+product.file+'?v=correct-scale':'';$('capPreview').alt=cap?v.name+' cap in Stone':'';
  document.querySelector('.toggle').hidden=cap;
@@ -68,7 +83,7 @@ function update(){
  document.querySelector('.product-info').textContent=cap?'Stone cap · One size fits all':'Comfort Colors® garment-dyed cotton. Virtue artwork on the back. Bhante Sujatha logo on the heart side.';
  $('colors').hidden=cap;$('sizes').hidden=cap;
  $('capColor').hidden=!cap;$('capSize').hidden=!cap;
- if(cap){$('placement').textContent='Front · '+v.name+' cap';$('price').textContent='$35.00';$('addButton').textContent='Add to cart · '+money(3500*(valid?quantity():1))}
+ if(cap)$('placement').textContent='Front · '+v.name+' cap';
  document.querySelectorAll('[data-color]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.color===state.color)));
  document.querySelectorAll('[data-size]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.size===state.size)));
 }
@@ -76,19 +91,32 @@ for(const [id,parent,text] of [['capColor','colors','Stone'],['capSize','sizes',
 for(const {name,hex} of colorOptions){const b=document.createElement('button');b.type='button';b.dataset.color=name;b.title=name;b.setAttribute('aria-label',name);const swatch=document.createElement('i');swatch.style.background=hex;swatch.setAttribute('aria-hidden','true');const label=document.createElement('small');label.textContent=name;b.append(swatch,label);b.onclick=()=>{state.color=name;update()};$('colors').append(b)}
 for(const size of sizes){const b=document.createElement('button');b.type='button';b.dataset.size=size;b.textContent=size;b.onclick=()=>{state.size=size;update()};$('sizes').append(b)}
 Object.entries(virtues).forEach(([key,v],i)=>{const card=document.createElement('article');card.className='virtue-card';card.innerHTML=`<span class="virtue-number">0${i+1}</span><h3>${v.name}</h3><span class="pali">${v.pali}</span><p>${v.meaning}</p><button type="button">Explore ${v.name.toLowerCase()} ↗</button>`;card.querySelector('button').onclick=()=>{state.virtue=key;state.side='back';update();$('virtue').focus({preventScroll:true});document.querySelector('.product').scrollIntoView({block:'start'})};$('virtueCards').append(card)});
+$('logoStyle').onchange=event=>{
+ state.logoStyle=event.target.value;
+ state.side='front';
+ update();
+};
  $('virtue').onchange=e=>{state.virtue=e.target.value;update()};$('frontButton').onclick=()=>{state.side='front';update()};$('backButton').onclick=()=>{state.side='back';update()};$('quantity').oninput=update;
 for(const [id,step] of [['quantityDown',-1],['quantityUp',1]])$(id).onclick=()=>{const current=quantity();$('quantity').value=Math.max(1,Math.min(10,(Number.isFinite(current)?current:1)+step));update()};update();
 function saveCart(){try{localStorage.setItem('blueLotusCart',JSON.stringify(cart));return true}catch{$('cartMessage').textContent='Your browser could not save the cart. Please allow local storage and try again.';return false}}
 function renderCart(){
  $('cartCount').textContent=cart.reduce((n,x)=>n+x.quantity,0);$('cartItems').replaceChildren();
  if(!cart.length)$('cartItems').textContent='Your cart is empty. Choose a shirt to begin.';
- cart.forEach((item,index)=>{const row=document.createElement('article');row.className='cart-item';const detail=document.createElement('div'),name=document.createElement('strong'),info=document.createElement('p');name.textContent=item.breed+(item.breed.endsWith(' Cap')?'':' Tee');info.textContent=item.color+' · '+item.size+' · Qty '+item.quantity+' · '+money(priceFor(item.size)*item.quantity);detail.append(name,info);const remove=document.createElement('button');remove.type='button';remove.textContent='Remove';remove.setAttribute('aria-label','Remove '+item.breed+' '+item.color+' '+item.size);remove.onclick=()=>{cart.splice(index,1);saveCart();renderCart()};row.append(detail,remove);$('cartItems').append(row)});
- $('subtotal').textContent=money(cart.reduce((n,x)=>n+priceFor(x.size)*x.quantity,0));$('checkoutButton').disabled=!cart.length;
+ cart.forEach((item,index)=>{const row=document.createElement('article');row.className='cart-item';const detail=document.createElement('div'),name=document.createElement('strong'),info=document.createElement('p');name.textContent=item.breed+(item.breed.endsWith(' Cap')?'':' Tee');info.textContent=item.color+' · '+item.size+(Object.hasOwn(item,'logo_style')?' · '+(item.logo_style==='embroidered'?'Embroidered':'Printed'):'')+' · Qty '+item.quantity+' · '+money(priceFor(item.size,item.logo_style)*item.quantity);detail.append(name,info);const remove=document.createElement('button');remove.type='button';remove.textContent='Remove';remove.setAttribute('aria-label','Remove '+item.breed+' '+item.color+' '+item.size);remove.onclick=()=>{cart.splice(index,1);saveCart();renderCart()};row.append(detail,remove);$('cartItems').append(row)});
+ $('subtotal').textContent=money(cart.reduce((n,x)=>n+priceFor(x.size,x.logo_style)*x.quantity,0));$('checkoutButton').disabled=!cart.length;
 }
 $('addButton').onclick=()=>{
  if(!products[state.virtue]||!$('quantity').reportValidity())return;
- const item={breed:products[state.virtue].name,color:products[state.virtue].cap?'Stone':state.color,size:products[state.virtue].cap?'One size fits all':state.size,quantity:quantity(),unit_price_cents:products[state.virtue].cap?3500:priceFor(state.size)};
- const same=cart.find(x=>x.breed===item.breed&&x.color===item.color&&x.size===item.size);
+ const product=products[state.virtue];
+ const item={
+  breed:product.name,
+  color:product.cap?'Stone':state.color,
+  size:product.cap?'One size fits all':state.size,
+  quantity:quantity(),
+ };
+ if(!product.cap)item.logo_style=state.logoStyle;
+ item.unit_price_cents=priceFor(item.size,item.logo_style);
+ const same=cart.find(x=>x.breed===item.breed&&x.color===item.color&&x.size===item.size&&(x.logo_style??'printed')===(item.logo_style??'printed'));
  if(same&&same.quantity+item.quantity>10){$('cartMessage').textContent='You can add up to 10 of the same shirt. Adjust the quantity in your cart first.';return}
  if(!same&&cart.length>=20){$('cartMessage').textContent='Your cart can contain up to 20 selections.';return}
  const previous=JSON.stringify(cart);if(same)same.quantity+=item.quantity;else cart.push(item);

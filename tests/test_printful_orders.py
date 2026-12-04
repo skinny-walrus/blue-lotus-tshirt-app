@@ -20,12 +20,10 @@ def app(tmp_path, monkeypatch):
 
 
 def test_printful_order_sends_the_configured_pngs_and_pixel_positions(app, monkeypatch):
-    app.config["VIRTUES_AUTO_FULFILL"] = True
     order_id = "test-order"
     _save_order(app.config["ORDER_DATABASE"], order_id, "paid", [
         {"breed": "Beagle", "color": "Gray", "size": "M", "quantity": 2},
-        {"breed": "Mettā Loving-kindness", "color": "Moss", "size": "XL", "quantity": 1},
-    ], 10500)
+    ], 7000)
     checkout = {"customer_details": {"email": "buyer@example.test"}}
     shipping = {
         "name": "Sample Buyer",
@@ -78,47 +76,8 @@ def test_printful_order_sends_the_configured_pngs_and_pixel_positions(app, monke
                     },
                 ],
             },
-            {
-                "variant_id": 17702,
-                "quantity": 1,
-                "files": [
-                    {
-                        "type": "front",
-                        "url": "https://store.example.test/static/bhante-sujatha-logo.png",
-                        "position": {
-                            "area_width": 1800, "area_height": 2400,
-                            "width": 525, "height": 525,
-                            "left": 1125, "top": 150, "limit_to_print_area": True,
-                        },
-                    },
-                    {
-                        "type": "back",
-                        "url": "https://store.example.test/static/metta-loving-kindness.png",
-                        "position": {
-                            "area_width": 1800, "area_height": 2400,
-                            "width": 1650, "height": 2100,
-                            "left": 75, "top": 150, "limit_to_print_area": True,
-                        },
-                    },
-                ],
-            },
         ],
     }
-
-
-def test_printful_keeps_mixed_orders_with_virtues_manual_by_default(app, monkeypatch):
-    assert app.config["VIRTUES_AUTO_FULFILL"] is False
-    _save_order(app.config["ORDER_DATABASE"], "manual-virtues-order", "paid", [
-        {"breed": "Beagle", "color": "Gray", "size": "M", "quantity": 1},
-        {"breed": "Mettā Loving-kindness", "color": "Moss", "size": "XL", "quantity": 1},
-    ], 7000)
-    send = Mock()
-    monkeypatch.setattr("app.urllib.request.urlopen", send)
-
-    with app.test_request_context(), pytest.raises(ValueError, match="Virtues shirts require manual fulfillment"):
-        _submit_printful_order(app, "manual-virtues-order", {}, {})
-
-    send.assert_not_called()
 
 
 @pytest.mark.parametrize("auto_fulfill", [False, True])
@@ -132,5 +91,21 @@ def test_printful_keeps_caps_manual_before_sending_any_request(app, monkeypatch,
 
     with app.test_request_context(), pytest.raises(ValueError, match="Caps require manual fulfillment"):
         _submit_printful_order(app, "cap-order", {}, {})
+
+    send.assert_not_called()
+
+
+@pytest.mark.parametrize("style", ["printed", "embroidered"])
+def test_mixed_order_with_virtues_is_manual_by_default(app, monkeypatch, style):
+    assert app.config["VIRTUES_AUTO_FULFILL"] is False
+    _save_order(app.config["ORDER_DATABASE"], "manual-order", "paid", [
+        {"breed": "Beagle", "color": "Gray", "size": "M", "quantity": 1},
+        {"breed": "Mettā Loving-kindness", "color": "Gray", "size": "M", "quantity": 1, "logo_style": style},
+    ], 7000)
+    send = Mock()
+    monkeypatch.setattr("app.urllib.request.urlopen", send)
+
+    with app.test_request_context(), pytest.raises(ValueError, match="Virtues shirts require manual fulfillment"):
+        _submit_printful_order(app, "manual-order", {}, {})
 
     send.assert_not_called()

@@ -129,3 +129,25 @@ def test_caps_share_checkout_and_enforce_options(tmp_path):
             assert 'back_placement' not in item
     for filename in CAP_ARTWORKS.values():
         assert client.get('/static/' + filename).status_code == 200
+
+
+def test_virtue_logo_style_is_priced_and_stored_with_the_order(tmp_path):
+    from app import _get_order
+
+    app, client, payload, headers = setup(tmp_path, EMBROIDERY_SURCHARGE_CENTS=625)
+    item = {"breed": "Mettā Loving-kindness", "color": "Gray", "size": "2XL", "quantity": 2}
+    payload["items"] = [item, item | {"logo_style": "embroidered", "unit_price_cents": 1}]
+    assert client.get("/api/config").json["pricing"]["embroidery_surcharge_cents"] == 625
+    for invalid in (item | {"logo_style": "other"}, item | {"logo_style": []},
+                    payload["items"][1] | {"breed": "Rescue Dog"}):
+        assert client.post("/api/checkout", json=payload | {"items": [invalid]}, headers=headers).status_code == 400
+
+    with patch("order_requests.send_order_email") as send:
+        assert client.post("/api/checkout", json=payload, headers=headers).status_code == 200
+        items, total = send.call_args.args[-2:]
+        assert [row["unit_price_cents"] for row in items] == [3800, 4425]
+        assert "Embroidered Bhante Sujatha logo" in items[1]["front_placement"]
+        assert total == 16450
+
+    saved = _get_order(app.config["ORDER_DATABASE"], payload["submission_id"])
+    assert [row["logo_style"] for row in saved["items"]] == ["printed", "embroidered"]

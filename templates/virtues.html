@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Virtues Collection | Bhante Sujatha, the Loving Kindness Monk</title><meta name="description" content="Explore loving-kindness, compassion, appreciative joy, and equanimity in a new Bhante Sujatha, the Loving Kindness Monk shirt collection."><link rel="stylesheet" href="/static/virtues/style.css"><link rel="stylesheet" href="/static/virtues/product-options.css"><script src="{{ url_for('static', filename='printful-preview.js', v='mockups1') }}" defer></script><script type="module" src="/static/virtues/app.js?v=printful-mockups1"></script><link rel="stylesheet" href="/static/collection-layout.css?v=2"><style>#shirt[hidden],#capPreview[hidden],.toggle[hidden],#colors[hidden],#sizes[hidden],#logoCaption[hidden]{display:none!important}#capFrame{position:relative;width:100%;max-width:640px;aspect-ratio:1;margin:auto;overflow:hidden;background:#fff}#capFrame[hidden]{display:none}#capPreview{position:absolute;left:50%;transform:translateX(-50%);width:98.4%;max-width:none;height:auto;top:.8%}#capFrame[data-design="metta_cap"] #capPreview{width:120.7%;top:-6.6%}</style><style>header .brand img,header>a>img{width:99px;height:99px;object-fit:contain}footer img{width:90px;height:90px;object-fit:contain}</style><meta property="og:type" content="website">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Virtues Collection | Bhante Sujatha, the Loving Kindness Monk</title><meta name="description" content="Explore loving-kindness, compassion, appreciative joy, and equanimity in a new Bhante Sujatha, the Loving Kindness Monk shirt collection."><link rel="stylesheet" href="/static/virtues/style.css"><link rel="stylesheet" href="/static/virtues/product-options.css?v=logo-style1"><script src="{{ url_for('static', filename='printful-preview.js', v='mockups1') }}" defer></script><script type="module" src="/static/virtues/app.js?v=logo-style1"></script><link rel="stylesheet" href="/static/collection-layout.css?v=2"><style>#shirt[hidden],#capPreview[hidden],.toggle[hidden],#colors[hidden],#sizes[hidden],#logoCaption[hidden]{display:none!important}#capFrame{position:relative;width:100%;max-width:640px;aspect-ratio:1;margin:auto;overflow:hidden;background:#fff}#capFrame[hidden]{display:none}#capPreview{position:absolute;left:50%;transform:translateX(-50%);width:98.4%;max-width:none;height:auto;top:.8%}#capFrame[data-design="metta_cap"] #capPreview{width:120.7%;top:-6.6%}</style><style>header .brand img,header>a>img{width:99px;height:99px;object-fit:contain}footer img{width:90px;height:90px;object-fit:contain}</style><meta property="og:type" content="website">
 <meta property="og:site_name" content="Bhante Sujatha, the Loving Kindness Monk">
 <meta property="og:title" content="The Virtues Collection | Bhante Sujatha">
 <meta property="og:description" content="Explore the collections supporting Bhante Sujatha’s humanitarian work.">
@@ -24,7 +24,7 @@
 {% set front = initial_views.get('front') %}
 {% set back = initial_views.get('back') %}
 {% set back_photo = mockup_photos.get('Gray', {}).get('Mettā Loving-kindness', {}).get('back') %}
-<script type="application/json" id="virtueColorConfig">{{ color_config|tojson }}</script>
+<script type="application/json" id="virtueProductConfig">{{ product_config|tojson }}</script>
 <script type="application/json" id="virtueMockupPhotos">{{ mockup_photos|tojson }}</script>
 <script type="application/json" id="virtuePreviewLayout">{{ preview_layout|tojson }}</script>
 <div class="stage">
@@ -42,6 +42,14 @@
 <div class="reflection" aria-live="polite"><span id="pali">Mettā / Loving-kindness</span><p id="meaning"></p><strong>A practice for today</strong><p id="practice"></p></div>
 <fieldset><legend>Color</legend><div class="colors" id="colors"></div></fieldset>
 <fieldset><legend>Size</legend><div class="sizes" id="sizes"></div></fieldset>
+<div id="logoStyleOption" hidden>
+  <label class="label" for="logoStyle">Logo style</label>
+  <div class="select"><select id="logoStyle">
+    {% for style in product_config.logo_styles %}
+    <option value="{{ style.value }}"{% if style.value == "printed" %} selected{% endif %}>{{ style.label }}</option>
+    {% endfor %}
+  </select></div>
+</div>
 <div class="purchase-row"><div><label class="label" for="quantity">Quantity</label><div class="quantity-stepper"><button id="quantityDown" type="button" aria-label="Decrease quantity">−</button><input class="quantity" id="quantity" value="1" type="number" inputmode="numeric" min="1" max="10" step="1" required><button id="quantityUp" type="button" aria-label="Increase quantity">+</button></div></div><button class="add" id="addButton" type="button">Add to cart · $35.00</button></div>
 <p id="cartMessage" role="status" aria-live="polite"></p><p class="availability" id="availability">Shipping and tax will be confirmed by email. No payment is collected here.</p>
 <div class="cause"><strong>A reminder that reaches beyond the shirt.</strong><p>Profits from the collection will support Bhante Sujatha’s Love In Action humanitarian work.</p></div>
