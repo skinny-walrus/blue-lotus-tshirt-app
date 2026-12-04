@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='virtues/style.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='virtues/product-options.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='collection-layout.css', v='logo3') }}">
-  <link rel="stylesheet" href="{{ url_for('static', filename='home.css', v='polish1') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='home.css', v='classic1') }}">
 </head>
 <body class="storefront-home">
   <a class="home-skip" href="#main">Skip to content</a>
@@ -102,17 +102,19 @@
     <section class="home-collections home-container" id="collections" aria-labelledby="home-collections-title">
       <h2 id="home-collections-title">Shop the collections</h2>
       <div class="home-card-grid">
-        {% for collection in storefront_collections %}
-        <article class="home-card" data-collection="{{ collection.endpoint }}">
-          <a href="{{ url_for(collection.endpoint) }}">
+        {% for collection in home_collections %}
+        <article class="home-card" data-collection="{{ collection.id or collection.endpoint }}">
+          <a href="{{ collection.url or url_for(collection.endpoint) }}"{% if collection.url %} target="_blank" rel="noopener"{% endif %}>
             <div class="home-card-image">
               <img src="{{ url_for('static', filename=collection.image) }}" alt="{{ collection.alt }}"
-                   width="1000" height="1000" loading="lazy" decoding="async">
+                   width="{{ collection.image_width|default(1000) }}" height="{{ collection.image_height|default(1000) }}"
+                   loading="lazy" decoding="async">
             </div>
             <div class="home-card-copy">
               <h3>{{ collection.name }}</h3>
               <p>{{ collection.description }}</p>
-              <span class="home-card-arrow" aria-hidden="true">→</span>
+              {% if collection.url %}<p class="home-card-external">Opens the original store in a new tab</p>{% endif %}
+              <span class="home-card-arrow" aria-hidden="true">{{ '↗' if collection.url else '→' }}</span>
             </div>
           </a>
         </article>

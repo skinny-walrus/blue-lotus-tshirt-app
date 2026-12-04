@@ -28,7 +28,7 @@ class HomeMarkup(HTMLParser):
             self.card_id = None
 
 
-def test_home_collection_cards_point_to_the_three_shops(tmp_path):
+def test_home_collection_cards_point_to_the_four_shops(tmp_path):
     client = make_client(tmp_path)
     page = client.get("/")
     assert page.status_code == 200
@@ -54,12 +54,20 @@ def test_home_collection_cards_point_to_the_three_shops(tmp_path):
 
     markup = HomeMarkup()
     markup.feed(html)
+    classic_url = "https://www.wellhappypeaceful.me/collections/choose-loving-kindness-t-shirts-hoodies"
     assert {name: card["href"] for name, card in markup.cards.items()} == {
-        "kindness": "/kindness/", "virtues": "/virtues/", "goods": "/goods",
+        "kindness": "/kindness/", "virtues": "/virtues/", "goods": "/goods", "classic": classic_url,
     }
+    assert "Loving Kindness Classic" in html
+    assert "Opens the original store in a new tab" in html
+    assert markup.links[classic_url]["target"] == "_blank"
+    assert markup.links[classic_url]["rel"] == "noopener"
+    assert markup.cards["classic"]["image"]["src"] == "/static/loving-kindness-classic.png"
+    assert client.get("/static/loving-kindness-classic.png").mimetype == "image/png"
     assert markup.cards["virtues"]["image"]["src"].endswith("metta-loving-kindness-gray-front.jpg")
     for card in markup.cards.values():
-        assert client.get(card["href"]).status_code == 200
+        if card["href"].startswith("/"):
+            assert client.get(card["href"]).status_code == 200
         image = card["image"]
         assert image["alt"] and image["loading"] == "lazy"
         assert client.get(image["src"]).status_code == 200

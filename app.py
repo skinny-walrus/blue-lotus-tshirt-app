@@ -111,6 +111,18 @@ STOREFRONT_COLLECTIONS = (
 )
 
 
+HOME_COLLECTIONS = (*STOREFRONT_COLLECTIONS, {
+    "id": "classic",
+    "url": "https://www.wellhappypeaceful.me/collections/choose-loving-kindness-t-shirts-hoodies",
+    "name": "Loving Kindness Classic",
+    "description": "The original Choose Loving Kindness designs.",
+    "image": "loving-kindness-classic.png",
+    "image_width": 136,
+    "image_height": 170,
+    "alt": "Model wearing a gray and charcoal raglan with the boxed Choose Loving Kindness logo",
+})
+
+
 def create_app(test_config: dict[str, Any] | None = None) -> Flask:
     app = Flask(__name__)
     embroidery_config = json.loads(CHEST_EMBROIDERY_FILE.read_text())
@@ -240,7 +252,7 @@ def create_app(test_config: dict[str, Any] | None = None) -> Flask:
 
     @app.get("/")
     def home():
-        return render_template("home.html", cart_config=cart_config)
+        return render_template("home.html", cart_config=cart_config, home_collections=HOME_COLLECTIONS)
 
     @app.get("/kindness/")
     def kindness():
