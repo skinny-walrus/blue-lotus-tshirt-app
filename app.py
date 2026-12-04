@@ -86,6 +86,31 @@ POLICIES = {
 }
 
 
+STOREFRONT_COLLECTIONS = (
+    {
+        "endpoint": "kindness",
+        "name": "The Kindness Collection",
+        "description": "Original breed artwork on soft, garment-dyed tees.",
+        "image": "mockups/rescue-dog-gray-front.jpg",
+        "alt": "Gray shirt with a meditating rescue dog printed on the front",
+    },
+    {
+        "endpoint": "virtues",
+        "name": "The Virtues Collection",
+        "description": "Shirts inspired by loving-kindness, compassion, joy, and equanimity.",
+        "image": "mockups/metta-loving-kindness-gray-back.jpg",
+        "alt": "Gray shirt with the Mettā Loving Kindness landscape printed on the back",
+    },
+    {
+        "endpoint": "goods",
+        "name": "Mindful Goods",
+        "description": "Caps and mala bracelets. Totes coming soon.",
+        "image": "loving-kindness-cap.png",
+        "alt": "Stone cap with an embroidered crane and Choose Loving Kindness lettering",
+    },
+)
+
+
 def create_app(test_config: dict[str, Any] | None = None) -> Flask:
     app = Flask(__name__)
     embroidery_config = json.loads(CHEST_EMBROIDERY_FILE.read_text())
@@ -209,8 +234,16 @@ def create_app(test_config: dict[str, Any] | None = None) -> Flask:
             return jsonify({"ok": False, "error": getattr(error, "description", "Request failed")}), error.code
         return render_template("policies.html", title="Page not found", body="That page could not be found."), error.code
 
+    @app.context_processor
+    def storefront_collections():
+        return {"storefront_collections": STOREFRONT_COLLECTIONS}
+
     @app.get("/")
     def home():
+        return render_template("home.html", cart_config=cart_config)
+
+    @app.get("/kindness/")
+    def kindness():
         return render_template(
             "app.html", breeds=BREEDS, colors=COLORS, sizes=SIZES,
             artworks=SHIRT_ARTWORKS | {name: row["image"] for name, row in goods_products.items()},

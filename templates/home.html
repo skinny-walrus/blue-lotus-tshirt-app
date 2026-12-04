@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17365d">
+  <title>Choose Loving Kindness | Bhante Sujatha, the Loving Kindness Monk</title>
+  <meta name="description" content="Explore the Kindness Collection, the Virtues Collection, and Mindful Goods. Profits support Bhante Sujatha’s charitable missions around the world.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Choose Loving Kindness | Bhante Sujatha">
+  <meta property="og:description" content="Explore three collections supporting Bhante Sujatha’s humanitarian work.">
+  <meta property="og:url" content="{{ url_for('home', _external=True) }}">
+  <meta property="og:image" content="{{ url_for('static', filename='bhante-sujatha-logo.png', _external=True) }}">
+  <meta property="og:image:alt" content="Bhante Sujatha, the Loving Kindness Monk logo">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="{{ url_for('static', filename='virtues/style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='virtues/product-options.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='collection-layout.css', v='logo3') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='home.css') }}">
+</head>
+<body class="storefront-home">
+  <a class="home-skip" href="#main">Skip to content</a>
+  <header class="home-header">
+    {% include "collection-logo.html" %}
+    {% include "collection-nav.html" %}
+    <a class="home-mission-link" href="#story">Love In Action</a>
+    <button class="cart-open" id="cartOpen" type="button">Cart <b id="cartCount">0</b></button>
+  </header>
+
+  <main id="main">
+    <section class="home-hero home-container" aria-labelledby="home-title">
+      <div class="home-hero-copy">
+        <h1 id="home-title">Choose Loving Kindness</h1>
+        <p>Created with the blessings of Bhante Sujatha, the Loving Kindness Monk, with profits supporting Bhante Sujatha's charitable missions around the world.</p>
+        <a class="home-shop" href="#collections">Shop the collections <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="home-hero-art">
+        <img src="{{ url_for('static', filename='previews/golden-retriever-loving-kindness.webp') }}" width="900" height="1150"
+             alt="Golden retriever in a saffron robe beneath a red sun, surrounded by trees and mountains"
+             decoding="async" fetchpriority="high">
+      </div>
+    </section>
+
+    <section class="home-message" aria-labelledby="home-message-title">
+      <div class="home-container home-message-inner">
+        <h2 id="home-message-title">A message from Bhante Sujatha</h2>
+        <div class="home-message-copy">
+          {% block bhante_message %}
+          <p>Thank you for being here and for helping us care for others. Profits help provide school supplies for children, nutritious food for expecting mothers, and better care for premature babies in rural hospitals.</p>
+          <p>Before sharing these items with you, we bless them by chanting three discourses for protection and healing. May they remind you to carry that kindness into the lives of others.</p>
+          {% endblock %}
+        </div>
+      </div>
+    </section>
+
+    <section class="home-collections home-container" id="collections" aria-labelledby="home-collections-title">
+      <h2 id="home-collections-title">Shop the collections</h2>
+      <div class="home-card-grid">
+        {% for collection in storefront_collections %}
+        <article class="home-card" data-collection="{{ collection.endpoint }}">
+          <a href="{{ url_for(collection.endpoint) }}">
+            <div class="home-card-image">
+              <img src="{{ url_for('static', filename=collection.image) }}" alt="{{ collection.alt }}"
+                   width="1000" height="1000" loading="lazy" decoding="async">
+            </div>
+            <div class="home-card-copy">
+              <h3>{{ collection.name }}</h3>
+              <p>{{ collection.description }}</p>
+              <span class="home-card-arrow" aria-hidden="true">→</span>
+            </div>
+          </a>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="home-mission" id="story" aria-labelledby="home-mission-title">
+      <div class="home-container home-mission-inner">
+        <div>
+          <p class="home-kicker">Love In Action</p>
+          <h2 id="home-mission-title">The more we get together, the happier we'll be</h2>
+        </div>
+        <div>
+          <p>This shop connects creative people Bhante Sujatha has met along the way with people who want to support humanitarian projects around the world. Each collection gives us a way to help together.</p>
+          <nav class="home-partners" aria-label="Project partners">
+            <a href="http://www.bhantesujatha.org/" target="_blank" rel="noopener noreferrer">All About Bhante <span aria-hidden="true">↗</span></a>
+            <a href="http://www.bluelotustemple.org/" target="_blank" rel="noopener noreferrer">Blue Lotus Temple <span aria-hidden="true">↗</span></a>
+            <a href="http://www.sanathasuwaya.org/" target="_blank" rel="noopener noreferrer">Sanatha Suwaya <span aria-hidden="true">↗</span></a>
+          </nav>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer home-footer">
+    <div class="home-container home-footer-inner">
+      <a href="{{ url_for('home') }}"><img src="{{ url_for('static', filename='bhante-sujatha-logo.png') }}" width="72" height="72" alt="Bhante Sujatha" loading="lazy" decoding="async"></a>
+      <nav aria-label="Shop information">
+        <a href="{{ url_for('policy', name='shipping') }}">Shipping</a>
+        <a href="{{ url_for('policy', name='returns') }}">Returns</a>
+        <a href="{{ url_for('policy', name='privacy') }}">Privacy</a>
+        <a href="{{ url_for('policy', name='terms') }}">Terms</a>
+        <a href="https://www.wellhappypeaceful.me/pages/contact-us" target="_blank" rel="noopener noreferrer">Contact</a>
+      </nav>
+      <nav aria-label="Social media">
+        <a href="https://www.facebook.com/bhante.sujatha" target="_blank" rel="noopener noreferrer">Facebook</a>
+        <a href="https://www.instagram.com/bhantesujatha70/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://twitter.com/bhanteujatha" target="_blank" rel="noopener noreferrer">X / Twitter</a>
+      </nav>
+      <p>© Choose Loving Kindness</p>
+    </div>
+  </footer>
+  <p class="home-sr-only" id="cartMessage" role="status" aria-live="polite"></p>
+  {% include "collection-cart.html" %}
+  <script type="module">
+    import { mountCollectionCart } from "{{ url_for('static', filename='collection-cart.js', v='mindful-goods1') }}";
+    mountCollectionCart();
+  </script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+from html.parser import HTMLParser
+
+from test_app import make_client
+
+
+class HomeMarkup(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.card_id = None
+        self.cards = {}
+        self.links = {}
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == "article":
+            self.card_id = attrs.get("data-collection")
+            if self.card_id:
+                self.cards[self.card_id] = {}
+        if tag == "a" and "href" in attrs:
+            self.links[attrs["href"]] = attrs
+            if self.card_id:
+                self.cards[self.card_id]["href"] = attrs["href"]
+        if tag == "img" and self.card_id:
+            self.cards[self.card_id]["image"] = attrs
+
+    def handle_endtag(self, tag):
+        if tag == "article":
+            self.card_id = None
+
+
+def test_home_collection_cards_point_to_the_three_shops(tmp_path):
+    client = make_client(tmp_path)
+    page = client.get("/")
+    assert page.status_code == 200
+    html = page.get_data(as_text=True)
+    assert '<h1 id="home-title">Choose Loving Kindness</h1>' in html
+    assert "with profits supporting Bhante Sujatha's charitable missions around the world." in html
+    assert "A message from Bhante Sujatha" in html
+    assert "chanting three discourses for protection and healing" in html
+    assert "The more we get together, the happier we'll be" in html
+
+    markup = HomeMarkup()
+    markup.feed(html)
+    assert {name: card["href"] for name, card in markup.cards.items()} == {
+        "kindness": "/kindness/", "virtues": "/virtues/", "goods": "/goods",
+    }
+    for card in markup.cards.values():
+        assert client.get(card["href"]).status_code == 200
+        image = card["image"]
+        assert image["alt"] and image["loading"] == "lazy"
+        assert client.get(image["src"]).status_code == 200
+
+
+def test_home_links_match_the_current_store(tmp_path):
+    markup = HomeMarkup()
+    markup.feed(make_client(tmp_path).get("/").get_data(as_text=True))
+    for href in (
+        "http://www.bhantesujatha.org/",
+        "http://www.bluelotustemple.org/",
+        "http://www.sanathasuwaya.org/",
+        "https://www.wellhappypeaceful.me/pages/contact-us",
+        "https://www.facebook.com/bhante.sujatha",
+        "https://www.instagram.com/bhantesujatha70/",
+        "https://twitter.com/bhanteujatha",
+    ):
+        attrs = markup.links[href]
+        assert attrs["target"] == "_blank"
+        assert "noopener" in attrs["rel"].split()

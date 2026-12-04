@@ -7,7 +7,8 @@ def test_collection_pages_render_the_shared_header_logo(tmp_path):
     client = make_client(tmp_path)
     env = client.application.jinja_env
     expected = [
-        ("/", "app.html"),
+        ("/", "home.html"),
+        ("/kindness/", "app.html"),
         ("/virtues/", "virtues.html"),
         ("/malas/", "goods.html" if "goods.html" in env.list_templates() else "malas.html"),
     ]
