@@ -81,15 +81,19 @@ def test_printful_order_sends_the_configured_pngs_and_pixel_positions(app, monke
 
 
 @pytest.mark.parametrize("auto_fulfill", [False, True])
-def test_printful_keeps_caps_manual_before_sending_any_request(app, monkeypatch, auto_fulfill):
+@pytest.mark.parametrize("name,color,size", [
+    ("Mettā Loving-kindness Cap", "Stone", "One size fits all"),
+    ("The Journey Mala Bracelet", "As shown", "One size"),
+])
+def test_printful_keeps_goods_manual_before_sending_any_request(app, monkeypatch, auto_fulfill, name, color, size):
     app.config["VIRTUES_AUTO_FULFILL"] = auto_fulfill
     _save_order(app.config["ORDER_DATABASE"], "cap-order", "paid", [
-        {"breed": "Mettā Loving-kindness Cap", "color": "Stone", "size": "One size fits all", "quantity": 1},
+        {"breed": name, "color": color, "size": size, "quantity": 1},
     ], 3500)
     send = Mock()
     monkeypatch.setattr("app.urllib.request.urlopen", send)
 
-    with app.test_request_context(), pytest.raises(ValueError, match="Caps require manual fulfillment"):
+    with app.test_request_context(), pytest.raises(ValueError, match="Mindful Goods require manual fulfillment"):
         _submit_printful_order(app, "cap-order", {}, {})
 
     send.assert_not_called()

@@ -70,7 +70,7 @@ def validate_customer(raw):
     return customer
 
 
-def register_order_requests(app, csrf_token, validate_selection, price_item, save_order, update_order, get_order, base_price, surcharge):
+def register_order_requests(app, csrf_token, validate_selection, price_item, save_order, update_order, get_order, base_price, surcharge, goods_prices):
     with sqlite3.connect(app.config['ORDER_DATABASE']) as db:
         db.execute('CREATE TABLE IF NOT EXISTS request_throttle (identity TEXT PRIMARY KEY, last_attempt REAL NOT NULL)')
 
@@ -89,7 +89,7 @@ def register_order_requests(app, csrf_token, validate_selection, price_item, sav
         if previous and previous['status'] == 'request_sent':
             session.pop('order_request_id', None)
         session.setdefault('order_request_id', secrets.token_hex(16))
-        return render_template('checkout.html', csrf_token=csrf_token(), submission_id=session['order_request_id'], email_ready=mail_ready(app), base_price=base_price, surcharge=surcharge, states=US_STATES)
+        return render_template('checkout.html', csrf_token=csrf_token(), submission_id=session['order_request_id'], email_ready=mail_ready(app), base_price=base_price, surcharge=surcharge, goods_prices=goods_prices, states=US_STATES)
 
     @app.post('/api/checkout')
     def request_order():

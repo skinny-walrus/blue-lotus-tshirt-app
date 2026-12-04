@@ -1,3 +1,5 @@
+import json
+from pathlib import Path
 import re
 import smtplib
 import sqlite3
@@ -114,9 +116,10 @@ def test_both_collections_share_checkout(tmp_path):
 
 
 def test_caps_share_checkout_and_enforce_options(tmp_path):
-    from app import CAP_ARTWORKS
     app, client, payload, headers = setup(tmp_path)
-    caps = [dict(breed=name, color='Stone', size='One size fits all', quantity=1, unit_price_cents=1) for name in CAP_ARTWORKS]
+    cap_products = [row for row in app.extensions["goods_products"].values() if row["category"] == "caps"]
+    caps = [dict(breed=row["name"], color="Stone", size="One size fits all", quantity=1, unit_price_cents=1)
+            for row in cap_products]
     for bad in (caps[0] | {'color': 'Gray'}, caps[0] | {'size': '2XL'}):
         assert client.post('/api/checkout', json=payload | {'items': [bad]}, headers=headers).status_code == 400
     payload['items'] += caps
@@ -127,8 +130,42 @@ def test_caps_share_checkout_and_enforce_options(tmp_path):
             assert item['garment'] == 'Cap'
             assert item['unit_price_cents'] == 3500
             assert 'back_placement' not in item
-    for filename in CAP_ARTWORKS.values():
-        assert client.get('/static/' + filename).status_code == 200
+    for row in cap_products:
+        assert client.get('/static/' + row["image"]).status_code == 200
+
+
+def test_mala_cart_and_order_use_configured_price_when_published(tmp_path):
+    from app import _get_order
+
+    _, client, payload, headers = setup(tmp_path)
+    item = {"breed": "The Journey Mala Bracelet", "color": "As shown", "size": "One size",
+            "quantity": 2, "unit_price_cents": 1}
+    payload["items"] = [item]
+    with patch("order_requests.send_order_email") as send:
+        assert client.post("/api/checkout", json=payload, headers=headers).status_code == 400
+        send.assert_not_called()
+
+    catalog = json.loads((Path(__file__).resolve().parents[1] / "goods.json").read_text())
+    mala = next(row for row in catalog["products"] if row["name"] == item["breed"])
+    mala.update(price_cents=2450, published=True)
+    path = tmp_path / "goods.json"
+    path.write_text(json.dumps(catalog))
+    paid_dir = tmp_path / "published"
+    app, client, payload, headers = setup(paid_dir, GOODS_CATALOG_PATH=path)
+    payload["items"] = [item]
+    assert b'data-goods-name="The Journey Mala Bracelet"' in client.get("/goods").data
+    assert b"$24.50" in client.get("/goods").data
+    assert b'"The Journey Mala Bracelet": 2450' in client.get("/checkout").data
+    with patch("order_requests.send_order_email") as send:
+        response = client.post("/api/checkout", json=payload, headers=headers)
+        assert response.status_code == 200
+        assert send.call_args.args[-1] == 4900
+    saved = _get_order(app.config["ORDER_DATABASE"], payload["submission_id"])
+    assert saved["items"][0]["product_type"] == "bracelet"
+    assert saved["items"][0]["collection"] == "Mindful Goods"
+    receipt = client.get(response.json["checkout_url"]).data
+    assert b"The Journey Mala Bracelet</strong>" in receipt
+    assert b"The Journey Mala Bracelet Tee" not in receipt
 
 
 def test_virtue_logo_style_is_priced_and_stored_with_the_order(tmp_path):
