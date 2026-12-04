@@ -62,9 +62,9 @@ def test_home_collection_cards_point_to_the_four_shops(tmp_path):
     assert "Opens the original store in a new tab" in html
     assert markup.links[classic_url]["target"] == "_blank"
     assert markup.links[classic_url]["rel"] == "noopener"
-    assert markup.cards["classic"]["image"]["src"] == "/static/loving-kindness-classic.png"
+    assert markup.cards["classic"]["image"]["src"] == "/static/loving-kindness-classic-enhanced.jpg"
     assert client.get("/static/loving-kindness-classic.png").mimetype == "image/png"
-    assert markup.cards["virtues"]["image"]["src"].endswith("metta-loving-kindness-gray-front.jpg")
+    assert markup.cards["virtues"]["image"]["src"].endswith("metta-loving-kindness-gray-back.jpg")
     for card in markup.cards.values():
         if card["href"].startswith("/"):
             assert client.get(card["href"]).status_code == 200

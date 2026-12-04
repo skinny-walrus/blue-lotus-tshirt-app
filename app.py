@@ -98,8 +98,8 @@ STOREFRONT_COLLECTIONS = (
         "endpoint": "virtues",
         "name": "The Virtues Collection",
         "description": "Shirts inspired by loving-kindness, compassion, joy, and equanimity.",
-        "image": "mockups/metta-loving-kindness-gray-front.jpg",
-        "alt": "Front of a gray Virtues shirt with the orange Bhante Sujatha logo at the left chest",
+        "image": "mockups/metta-loving-kindness-gray-back.jpg",
+        "alt": "Back of a gray Virtues shirt with the Mettā Loving Kindness landscape artwork",
     },
     {
         "endpoint": "goods",
@@ -116,9 +116,9 @@ HOME_COLLECTIONS = (*STOREFRONT_COLLECTIONS, {
     "url": "https://www.wellhappypeaceful.me/collections/choose-loving-kindness-t-shirts-hoodies",
     "name": "Loving Kindness Classic",
     "description": "The original Choose Loving Kindness designs.",
-    "image": "loving-kindness-classic.png",
-    "image_width": 136,
-    "image_height": 170,
+    "image": "loving-kindness-classic-enhanced.jpg",
+    "image_width": 544,
+    "image_height": 680,
     "alt": "Model wearing a gray and charcoal raglan with the boxed Choose Loving Kindness logo",
 })
 

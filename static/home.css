@@ -303,7 +303,15 @@
   transform-origin: center 12%;
 }
 
-.home-card[data-collection="goods"] img { transform: scale(1.34); transform-origin: center; }
+.home-card[data-collection="goods"] .home-card-image { position: relative; }
+
+.home-card[data-collection="goods"] img {
+  position: absolute;
+  inset: 7% 0;
+  height: 86%;
+  max-height: none;
+  transform: none;
+}
 
 .home-card[data-collection="classic"] img {
   object-fit: contain;
