@@ -98,8 +98,8 @@ STOREFRONT_COLLECTIONS = (
         "endpoint": "virtues",
         "name": "The Virtues Collection",
         "description": "Shirts inspired by loving-kindness, compassion, joy, and equanimity.",
-        "image": "mockups/metta-loving-kindness-gray-back.jpg",
-        "alt": "Gray shirt with the Mettā Loving Kindness landscape printed on the back",
+        "image": "mockups/metta-loving-kindness-gray-front.jpg",
+        "alt": "Front of a gray Virtues shirt with the orange Bhante Sujatha logo at the left chest",
     },
     {
         "endpoint": "goods",

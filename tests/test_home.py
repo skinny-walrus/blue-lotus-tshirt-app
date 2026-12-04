@@ -36,6 +36,16 @@ def test_home_collection_cards_point_to_the_three_shops(tmp_path):
     assert '<h1 id="home-title">Choose Loving Kindness</h1>' in html
     assert "with profits supporting Bhante Sujatha's charitable missions around the world." in html
     assert "A message from Bhante Sujatha" in html
+    assert "href=\"#bhante-message\">Read Bhante's message</a>" in html
+    assert 'id="bhante-message"' in html
+    assert '<em>— Bhante Sujatha</em>' in html
+    assert 'href="#story">Love In Action</a>' in html
+    assert 'id="story"' in html
+    for label in (
+        "School supplies for children", "Nutritious food for expecting mothers",
+        "Care for premature babies", "Clean water in Sri Lanka",
+    ):
+        assert f"<span>{label}</span>" in html
     assert "chanting three discourses for protection and healing" in html
     assert "Pothanegama School" in html
     assert "Bhante Sujatha smiling with his palms together" in html
@@ -47,6 +57,7 @@ def test_home_collection_cards_point_to_the_three_shops(tmp_path):
     assert {name: card["href"] for name, card in markup.cards.items()} == {
         "kindness": "/kindness/", "virtues": "/virtues/", "goods": "/goods",
     }
+    assert markup.cards["virtues"]["image"]["src"].endswith("metta-loving-kindness-gray-front.jpg")
     for card in markup.cards.values():
         assert client.get(card["href"]).status_code == 200
         image = card["image"]
