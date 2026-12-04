@@ -13,7 +13,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from flask import Flask, abort, current_app, jsonify, render_template, request, send_file, session, url_for
+from flask import Flask, abort, current_app, jsonify, redirect, render_template, request, send_file, session, url_for
 from PIL import Image
 
 import printful_layout
@@ -76,8 +76,7 @@ VIRTUE_ARTWORKS = {
     "Upekkhā Equanimity": "upekkha-equanimity.png",
     "Upekkhā Equanimity – Koi": "upekkha-equanimity-koi.png",
 }
-CAP_ARTWORKS = {"Mettā Loving-kindness Cap": "loving-kindness-cap.png", "Karuṇā Compassion Cap": "compassion-cap.png"}
-CATALOG = {**ARTWORKS, **VIRTUE_ARTWORKS, **CAP_ARTWORKS}
+SHIRT_ARTWORKS = {**ARTWORKS, **VIRTUE_ARTWORKS}
 INITIAL_BREED = "Rescue Dog"
 POLICIES = {
     "shipping": ("Shipping", "Each shirt is made to order. Shipping cost and delivery timing will be confirmed with you before your order is accepted."),
@@ -106,6 +105,7 @@ def create_app(test_config: dict[str, Any] | None = None) -> Flask:
         PRINTFUL_VARIANT_IDS=os.environ.get("PRINTFUL_VARIANT_IDS", "{}"),
         PRINTFUL_WEBHOOK_TOKEN=os.environ.get("PRINTFUL_WEBHOOK_TOKEN", ""),
         CHECKOUT_TEST_MODE=False,
+        GOODS_CATALOG_PATH=BASE_DIR / "goods.json",
         SESSION_COOKIE_HTTPONLY=True,
         SESSION_COOKIE_SAMESITE="Lax",
         SESSION_COOKIE_SECURE=os.environ.get("SESSION_COOKIE_SECURE", "false").lower() == "true",
@@ -122,6 +122,20 @@ def create_app(test_config: dict[str, Any] | None = None) -> Flask:
     surcharge = app.config["EMBROIDERY_SURCHARGE_CENTS"]
     if type(surcharge) is not int or surcharge < 0:
         raise ValueError("EMBROIDERY_SURCHARGE_CENTS must be a nonnegative integer.")
+
+    goods_catalog = json.loads(Path(app.config["GOODS_CATALOG_PATH"]).read_text(encoding="utf-8"))
+    goods_products = {product["name"]: product for product in goods_catalog["products"]}
+    app.extensions["goods_products"] = goods_products
+    cart_goods = {
+        name: {"color": row["color"], "size": row["size"], "price_cents": row["price_cents"]}
+        for name, row in goods_products.items() if _goods_orderable(row)
+    }
+    goods_prices = {name: row["price_cents"] for name, row in cart_goods.items()}
+    cart_config = {
+        "goods": cart_goods, "colors": list(COLORS), "sizes": SIZES,
+        "base_cents": BASE_PRICE_CENTS, "2xl_surcharge_cents": TWO_XL_SURCHARGE_CENTS,
+        "embroidery_surcharge_cents": app.config["EMBROIDERY_SURCHARGE_CENTS"],
+    }
 
     method = app.config["CHEST_LOGO_METHOD"]
     if method not in ("dtg", "embroidery"):
@@ -198,7 +212,9 @@ def create_app(test_config: dict[str, Any] | None = None) -> Flask:
     @app.get("/")
     def home():
         return render_template(
-            "app.html", breeds=BREEDS, artworks=CATALOG, colors=COLORS, sizes=SIZES,
+            "app.html", breeds=BREEDS, colors=COLORS, sizes=SIZES,
+            artworks=SHIRT_ARTWORKS | {name: row["image"] for name, row in goods_products.items()},
+            goods_prices=goods_prices,
             initial_breed=INITIAL_BREED, preview_layout=collection_preview(ARTWORKS),
             mockup_photos=collection_mockups(ARTWORKS),
             csrf_token=csrf_token(), base_price_cents=BASE_PRICE_CENTS,
@@ -209,6 +225,7 @@ def create_app(test_config: dict[str, Any] | None = None) -> Flask:
     def virtues():
         return render_template(
             "virtues.html",
+            cart_config=cart_config,
             preview_layout=collection_preview(VIRTUE_ARTWORKS),
             mockup_photos=collection_mockups(VIRTUE_ARTWORKS),
             product_config=product_config(),
@@ -218,11 +235,20 @@ def create_app(test_config: dict[str, Any] | None = None) -> Flask:
             ),
         )
 
-    @app.get("/malas/")
+    @app.get("/goods")
+    def goods():
+        groups = [
+            {**category, "products": [
+                {**product, "orderable": _goods_orderable(product)}
+                for product in goods_products.values() if product["category"] == category["id"]
+            ]}
+            for category in goods_catalog["categories"]
+        ]
+        return render_template("goods.html", groups=groups, cart_config=cart_config)
+
+    @app.get("/malas", strict_slashes=False)
     def malas():
-        import json
-        products = json.loads((BASE_DIR / "malas.json").read_text())
-        return render_template("malas.html", products=products)
+        return redirect(url_for("goods"), code=301)
 
     @app.get("/api/health")
     def health():
@@ -248,7 +274,7 @@ def create_app(test_config: dict[str, Any] | None = None) -> Flask:
             "checkout_configured": checkout_ready(), "csrf_token": csrf_token(),
         })
 
-    register_order_requests(app, csrf_token, _validate_selection, _price_item, _save_order, _update_order, _get_order, BASE_PRICE_CENTS, TWO_XL_SURCHARGE_CENTS)
+    register_order_requests(app, csrf_token, _validate_selection, _price_item, _save_order, _update_order, _get_order, BASE_PRICE_CENTS, TWO_XL_SURCHARGE_CENTS, goods_prices)
 
     @app.post("/webhooks/stripe")
     def stripe_webhook():
@@ -312,6 +338,8 @@ def create_app(test_config: dict[str, Any] | None = None) -> Flask:
     def prepare_print_file():
         payload = _json_payload()
         selection = _validate_selection(payload)
+        if selection["breed"] not in SHIRT_ARTWORKS:
+            abort(400, description="Print-file export is available for shirts only.")
         if payload.get("approved") is not True:
             abort(400, description="Approve the design before preparing the print file.")
         draft_id = uuid.uuid4().hex
@@ -338,18 +366,24 @@ def _json_payload() -> dict[str, Any]:
     return payload
 
 
+def _goods_orderable(product: dict[str, Any]) -> bool:
+    price = product.get("price_cents")
+    return bool(product.get("published")) and type(price) is int and price >= 0
+
+
 def _validate_selection(payload: dict[str, Any]) -> dict[str, Any]:
     breed, color, size = (str(payload.get(key, "")).strip() for key in ("breed", "color", "size"))
     try:
         quantity = int(payload.get("quantity", 1))
     except (TypeError, ValueError):
         abort(400, description="Quantity must be a whole number.")
-    if breed not in CATALOG:
-        abort(400, description="Choose an available artwork.")
-    if color not in (("Stone",) if breed in CAP_ARTWORKS else COLORS):
-        abort(400, description="Choose an available garment color.")
-    if size not in (("One size fits all",) if breed in CAP_ARTWORKS else SIZES):
-        abort(400, description="Choose an available garment size.")
+    goods = current_app.extensions["goods_products"].get(breed)
+    if breed not in SHIRT_ARTWORKS and (goods is None or not _goods_orderable(goods)):
+        abort(400, description="Choose an available product.")
+    if color not in ((goods["color"],) if goods else COLORS):
+        abort(400, description="Choose an available color.")
+    if size not in ((goods["size"],) if goods else SIZES):
+        abort(400, description="Choose an available size.")
     if not 1 <= quantity <= 10:
         abort(400, description="Quantity must be between 1 and 10.")
     item = {"breed": breed, "color": color, "size": size, "quantity": quantity, "design": "Choose Loving Kindness", "garment": "Comfort Colors 1717"}
@@ -364,20 +398,27 @@ def _validate_selection(payload: dict[str, Any]) -> dict[str, Any]:
         )
     elif logo_style != "printed":
         abort(400, description="Embroidery is only available on Virtues shirts.")
-    if breed in CAP_ARTWORKS:
-        item.update(design=breed, collection="The Virtues Collection", garment="Cap", product_type="cap")
+    if goods:
+        item.update(design=breed, collection="Mindful Goods", garment=goods["type"],
+                    product_type=goods["type"].lower())
     return item
 
 
 def _price_item(selection: dict[str, Any]) -> dict[str, Any]:
-    unit = BASE_PRICE_CENTS + (TWO_XL_SURCHARGE_CENTS if selection["size"] == "2XL" else 0)
-    if selection.get("logo_style") == "embroidered":
-        unit += current_app.config["EMBROIDERY_SURCHARGE_CENTS"]
-    return {**selection, "unit_price_cents": unit, "line_total_cents": unit * selection["quantity"], "artwork": CATALOG[selection["breed"]]}
+    breed = selection["breed"]
+    goods = current_app.extensions["goods_products"].get(breed)
+    if goods:
+        unit, artwork = goods["price_cents"], goods["image"]
+    else:
+        unit = BASE_PRICE_CENTS + (TWO_XL_SURCHARGE_CENTS if selection["size"] == "2XL" else 0)
+        if selection.get("logo_style") == "embroidered":
+            unit += current_app.config["EMBROIDERY_SURCHARGE_CENTS"]
+        artwork = SHIRT_ARTWORKS[breed]
+    return {**selection, "unit_price_cents": unit, "line_total_cents": unit * selection["quantity"], "artwork": artwork}
 
 
 def _artwork_path(breed: str) -> Path:
-    return BASE_DIR / "static" / CATALOG[breed]
+    return BASE_DIR / "static" / SHIRT_ARTWORKS[breed]
 
 
 def _init_database(path: Path) -> None:
@@ -498,8 +539,8 @@ def _submit_printful_order(app: Flask, order_id: str, checkout: dict[str, Any], 
     if not order:
         raise ValueError("Order not found")
     for item in order["items"]:
-        if item["breed"] in CAP_ARTWORKS:
-            raise ValueError("Caps require manual fulfillment until a Printful cap layout is available")
+        if item["breed"] not in SHIRT_ARTWORKS:
+            raise ValueError("Mindful Goods require manual fulfillment")
         if item["breed"] in VIRTUE_ARTWORKS and not app.config["VIRTUES_AUTO_FULFILL"]:
             raise ValueError("Virtues shirts require manual fulfillment unless VIRTUES_AUTO_FULFILL is enabled")
     address = shipping.get("address") or {}

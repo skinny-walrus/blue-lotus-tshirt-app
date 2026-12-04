@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Mindful Goods | Bhante Sujatha, the Loving Kindness Monk</title>
+  <meta name="description" content="Everyday reminders to practice loving kindness. Explore caps and mala bracelets.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Bhante Sujatha, the Loving Kindness Monk">
+  <meta property="og:title" content="Mindful Goods | Bhante Sujatha">
+  <meta property="og:description" content="Explore the collections supporting Bhante Sujatha’s humanitarian work.">
+  <meta property="og:image" content="{{ url_for('static', filename='bhante-sujatha-logo.png', _external=True) }}">
+  <meta property="og:image:alt" content="Bhante Sujatha, the Loving Kindness Monk logo">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Mindful Goods | Bhante Sujatha">
+  <meta name="twitter:image" content="{{ url_for('static', filename='bhante-sujatha-logo.png', _external=True) }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='virtues/style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='virtues/product-options.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='collection-layout.css', v='logo3') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='goods.css') }}">
+  <script type="module" src="{{ url_for('static', filename='goods.js') }}"></script>
+</head>
+<body>
+  <header>
+    {% include "collection-logo.html" %}
+    <nav class="collections" aria-label="Collections">
+      <a href="/virtues/">The Virtues Collection</a>
+      <a href="/">The Kindness Collection</a>
+      <a href="{{ url_for('goods') }}" aria-current="page">Mindful Goods</a>
+    </nav>
+    <a href="/#story">Love In Action</a>
+  </header>
+  <button class="cart-open" id="cartOpen" type="button">Cart <b id="cartCount">0</b></button>
+  <div class="notice">Bhante Sujatha, the Loving Kindness Monk · Love In Action</div>
+  <main>
+    <section class="hero">
+      <h1>Mindful Goods</h1>
+      <p>Everyday reminders to practice loving kindness.</p>
+    </section>
+    <div class="goods-status" id="cartMessage" role="status" aria-live="polite"></div>
+    {% for group in groups %}
+    {% if group.products or group.show_empty %}
+    <section class="goods-group" aria-labelledby="goods-{{ group.id }}">
+      <h2 id="goods-{{ group.id }}">{{ group.title }}{% if not group.products %} – coming soon{% endif %}</h2>
+      {% if group.products %}
+      <div class="goods-grid">
+        {% for product in group.products %}
+        <article class="goods-card">
+          {% set image = url_for('static', filename=product.image) %}
+          <a class="goods-photo" href="{{ image }}" target="_blank" rel="noopener"
+             aria-label="View larger image of {{ product.name }}" data-product="{{ product.id }}">
+            <img src="{{ image }}" alt="{{ product.imageAlt }}" loading="lazy">
+          </a>
+          <div class="goods-details">
+            <h3>{{ product.name }}</h3>
+            {% if product.description %}<p>{{ product.description }}</p>{% endif %}
+            {% if product.orderable %}
+            <p>{{ product.color }} · {{ product.size }}</p>
+            <p class="price">${{ "%.2f"|format(product.price_cents / 100) }}</p>
+            <form class="goods-purchase" data-goods-name="{{ product.name }}">
+              <label for="quantity-{{ product.id }}">Quantity</label>
+              <input id="quantity-{{ product.id }}" name="quantity" type="number" value="1" min="1" max="10" required>
+              <button class="add" type="submit">Add to cart</button>
+            </form>
+            {% else %}
+            <p class="availability">Pricing and ordering coming soon</p>
+            {% endif %}
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+      {% if group.note %}<p class="goods-note">{{ group.note }}</p>{% endif %}
+      {% endif %}
+    </section>
+    {% endif %}
+    {% endfor %}
+    <section class="virtues">
+      <h2>Love In Action</h2>
+      <p>Discover Bhante Sujatha’s humanitarian work and the spirit of loving-kindness behind our collections.</p>
+      <a href="https://bhantesujatha.org/" target="_blank" rel="noopener">Learn about Bhante’s work ↗</a>
+    </section>
+  </main>
+  <footer>
+    <img src="{{ url_for('static', filename='bhante-sujatha-logo.png') }}" alt="Bhante Sujatha">
+    <p><a href="{{ url_for('goods') }}">Mindful Goods</a><br><span>Woodstock, Illinois</span></p>
+    <a href="/">Shop the Kindness Collection →</a>
+  </footer>
+  {% include "collection-cart.html" %}
+</body>
+</html>
