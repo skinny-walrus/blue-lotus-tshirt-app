@@ -7,3 +7,22 @@ header,.top,.hero,.intro,.product,.virtues,.story-inner,footer:not(.footer){max-
 
 /* Allow all three collection links to wrap on smaller screens. */
 header .collections{flex-wrap:wrap;gap:10px 22px}header:has(.collections){height:auto;min-height:88px;flex-wrap:wrap;gap:14px;padding-top:14px;padding-bottom:14px}@media(max-width:600px){header .collections{width:100%;gap:8px 16px}}
+
+/* Match the Kindness header on every collection page. */
+.collection-brand {
+  display: flex;
+  align-items: center;
+  flex: none;
+  text-decoration: none;
+}
+
+.collection-brand img {
+  display: block;
+  width: 108px;
+  height: 58px;
+  object-fit: contain;
+}
+
+@media (max-width: 580px) {
+  .collection-brand { margin: auto; }
+}
