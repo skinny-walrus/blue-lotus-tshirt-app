@@ -37,6 +37,9 @@ def test_home_collection_cards_point_to_the_three_shops(tmp_path):
     assert "with profits supporting Bhante Sujatha's charitable missions around the world." in html
     assert "A message from Bhante Sujatha" in html
     assert "chanting three discourses for protection and healing" in html
+    assert "Pothanegama School" in html
+    assert "Bhante Sujatha smiling with his palms together" in html
+    assert client.get("/static/bhante-sujatha-portrait.jpg").mimetype == "image/jpeg"
     assert "The more we get together, the happier we'll be" in html
 
     markup = HomeMarkup()

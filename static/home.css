@@ -125,20 +125,24 @@
 .home-shop:hover { background: #0d4d91; }
 
 .home-hero-art {
-  background: radial-gradient(ellipse at 53% 42%, #fbfaf4, #d8e3e8 82%);
-  border: 1px solid #d6dfe1;
-  border-radius: 16px;
   display: grid;
-  align-items: center;
-  justify-items: center;
-  min-height: 285px;
-  padding: 23px;
+  place-items: center;
+  justify-self: center;
+  width: min(100%, 470px);
+  background: radial-gradient(ellipse at 50% 49%, #e9e4d8, transparent 70%);
 }
 
 .home-hero-art img {
   display: block;
-  width: min(100%, 265px);
+  width: 100%;
   height: auto;
+  aspect-ratio: 1.02;
+  object-fit: cover;
+  object-position: center 43%;
+  mask-image:
+    linear-gradient(to right, transparent, #000 18%, #000 85%, transparent),
+    linear-gradient(to bottom, transparent, #000 10%, #000 84%, transparent);
+  mask-composite: intersect;
 }
 
 .home-message {
@@ -252,16 +256,12 @@
   .home-header .collections a { font-size: 16px; }
   .home-hero { grid-template-columns: 1fr minmax(0, .8fr); gap: clamp(30px, 6vw, 90px); align-items: center; padding-block: 50px; }
   .home-hero h1 { font-size: clamp(53px, 7vw, 92px); }
-  .home-hero-art { min-height: 355px; }
-  .home-hero-art img { width: min(100%, 300px); }
   .home-card-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 @media (min-width: 900px) {
   .storefront-home .home-header, .home-header .collections { gap: 24px; }
   .home-hero { padding-block: 55px; }
-  .home-hero-art { min-height: 438px; padding: 25px; }
-  .home-hero-art img { width: min(100%, 304px); }
   .home-message-inner, .home-mission-inner { grid-template-columns: .75fr 1.25fr; gap: 36px; padding-block: 40px; }
   .home-collections { padding-block: 54px 60px; }
   .home-footer-inner { grid-template-columns: auto 1fr auto; column-gap: 32px; align-items: center; }

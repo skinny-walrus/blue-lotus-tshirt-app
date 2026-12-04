@@ -35,8 +35,9 @@
         <a class="home-shop" href="#collections">Shop the collections <span aria-hidden="true">↓</span></a>
       </div>
       <div class="home-hero-art">
-        <img src="{{ url_for('static', filename='previews/golden-retriever-loving-kindness.webp') }}" width="900" height="1150"
-             alt="Golden retriever in a saffron robe beneath a red sun, surrounded by trees and mountains"
+        {# Portrait source: https://www.wellhappypeaceful.me/ #}
+        <img src="{{ url_for('static', filename='bhante-sujatha-portrait.jpg') }}" width="765" height="960"
+             alt="Bhante Sujatha smiling with his palms together, wearing a burgundy robe outdoors"
              decoding="async" fetchpriority="high">
       </div>
     </section>
@@ -46,8 +47,10 @@
         <h2 id="home-message-title">A message from Bhante Sujatha</h2>
         <div class="home-message-copy">
           {% block bhante_message %}
-          <p>Thank you for being here and for helping us care for others. Profits help provide school supplies for children, nutritious food for expecting mothers, and better care for premature babies in rural hospitals.</p>
-          <p>Before sharing these items with you, we bless them by chanting three discourses for protection and healing. May they remind you to carry that kindness into the lives of others.</p>
+          <p>Thank you for visiting and for helping us care for others. I call this work Love In Action. It begins when we take the kindness we cultivate in meditation and use it to meet a need in someone’s life.</p>
+          <p>Profits from this shop help children get the supplies they need for school, help expecting mothers put nutritious food on the table, and support care for premature babies in rural hospitals. In Sri Lanka, our work with local partners has also helped bring safe drinking water to students at Pothanegama School and to families in nearby villages.</p>
+          <p>Before sharing these items with you, we bless them by chanting three discourses for protection and healing. When you wear or use one, I hope it reminds you that there are many ways to give. A little time, a listening ear, or a meal shared with someone can be a way to begin.</p>
+          <p>May you be well, happy, and peaceful.</p>
           {% endblock %}
         </div>
       </div>
