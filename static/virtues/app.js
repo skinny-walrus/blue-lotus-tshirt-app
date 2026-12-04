@@ -54,7 +54,7 @@ function update(){
   const printedView=previewLayout[state.color]?.[product?.name]?.[state.side];
   const view=printedView&&embroideredFront?{...printedView,artwork_path:embroideryLogo}:printedView;
   $('garment').alt=state.color+' shirt '+state.side;
-  const photo=embroideredFront?null:mockupPhotos[state.color]?.[product?.name]?.[state.side];
+  const photo=front&&embroideryLogo?null:mockupPhotos[state.color]?.[product?.name]?.[state.side];
   if(!applyPrintfulPreview($('shirt'),view,state.side,photo)){
    const channels=c.hex.slice(1).match(/../g).map(h=>parseInt(h,16)/220);
    $('garmentTintMatrix').setAttribute('values',channels.flatMap(v=>[.2126*v,.7152*v,.0722*v,0,0]).concat([0,0,0,1,0]).join(' '));
