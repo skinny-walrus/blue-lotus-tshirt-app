@@ -155,7 +155,6 @@ def test_mala_cart_and_order_use_configured_price_when_published(tmp_path):
     payload["items"] = [item]
     assert b'data-goods-name="The Journey Mala Bracelet"' in client.get("/goods").data
     assert b"$24.50" in client.get("/goods").data
-    assert b'"The Journey Mala Bracelet": 2450' in client.get("/checkout").data
     with patch("order_requests.send_order_email") as send:
         response = client.post("/api/checkout", json=payload, headers=headers)
         assert response.status_code == 200

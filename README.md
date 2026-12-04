@@ -94,3 +94,29 @@ variants (six colors, S through 2XL). The printfile is 1200 × 1200 px at 300 DP
 1839 Red, 1784 Maroon, 1966 Navy, 1842 Royal, 1695 Aqua/Teal, 1832 Purple,
 1751 Kelly Green and 1848 Kiwi Green. The approved logo uses 1987 Orange
 (`#E25C27`) and 1966 Navy (`#333366`).
+
+## Checkout preview
+
+Checkout starts at the storefront cart, collects a US shipping address, and
+presents a server-priced review before payment. The default `STRIPE_MODE=stub`
+records a simulated payment and shows **Paid (stub)**. It makes no Stripe call.
+The flat shipping estimate defaults to $5.00. Set
+`CHECKOUT_SHIPPING_ESTIMATE_CENTS` to change the estimate for the preview.
+
+For Stripe-hosted **test** checkout, set the following in the ignored project
+`.env` or the environment:
+
+- `STRIPE_MODE=test`
+- `STRIPE_SECRET_KEY` with a Stripe test secret
+- `STRIPE_WEBHOOK_SECRET` with the signing secret for the test endpoint
+- `CHECKOUT_PUBLIC_ORIGIN` with the app’s HTTPS origin when testing beyond localhost
+
+Send test events for `checkout.session.completed` and `checkout.session.expired`
+to `/webhooks/stripe`. Returning from Stripe shows the receipt. Only a matched,
+signed test payment event marks a Stripe order as paid. Automatic tax defaults
+to off and can be enabled for Stripe tests with `STRIPE_AUTOMATIC_TAX=true`.
+Live keys are rejected in both modes.
+
+Payment saves a Printful draft for eligible Kindness shirts and a separate list
+of manual items. Virtues shirts, caps, and malas are manual. Printful receives no
+order. The older email-request API remains available to existing clients.

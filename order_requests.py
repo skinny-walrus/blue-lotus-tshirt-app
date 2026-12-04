@@ -48,7 +48,7 @@ def send_order_email(app, order_id, customer, items, total):
             raise smtplib.SMTPException('Recipient refused')
 
 
-def validate_customer(raw):
+def validate_customer(raw, *, require_phone=True):
     if not isinstance(raw, dict):
         abort(400, description='Enter your contact and shipping details.')
     limits = {'name':120, 'email':254, 'phone':40, 'address1':180, 'address2':180, 'city':100, 'state':100, 'postal_code':20, 'country':2, 'notes':1000}
@@ -58,7 +58,10 @@ def validate_customer(raw):
         if not isinstance(value, str) or len(value) > limit or any(ord(c)<32 and c!='\n' for c in value) or ('\n' in value and field != 'notes'):
             abort(400, description=f'Check the {field.replace("_", " ")} field.')
         customer[field] = value.strip()
-    for field in ('name','email','phone','address1','city','state','postal_code','country'):
+    required_fields = ('name', 'email', 'address1', 'city', 'state', 'postal_code', 'country')
+    if require_phone:
+        required_fields += ('phone',)
+    for field in required_fields:
         if not customer[field]:
             abort(400, description='Complete all required contact and shipping fields.')
     if not re.fullmatch(r'[^\s@]+@[^\s@]+\.[^\s@]+', customer['email']):
@@ -70,7 +73,7 @@ def validate_customer(raw):
     return customer
 
 
-def register_order_requests(app, csrf_token, validate_selection, price_item, save_order, update_order, get_order, base_price, surcharge, goods_prices):
+def register_order_requests(app, csrf_token, validate_selection, price_item, save_order, update_order, get_order):
     with sqlite3.connect(app.config['ORDER_DATABASE']) as db:
         db.execute('CREATE TABLE IF NOT EXISTS request_throttle (identity TEXT PRIMARY KEY, last_attempt REAL NOT NULL)')
 
@@ -84,12 +87,12 @@ def register_order_requests(app, csrf_token, validate_selection, price_item, sav
         return response
 
     @app.get('/checkout')
-    def email_checkout():
+    def checkout_shipping():
         previous = get_order(app.config['ORDER_DATABASE'], session.get('order_request_id', ''))
         if previous and previous['status'] == 'request_sent':
             session.pop('order_request_id', None)
         session.setdefault('order_request_id', secrets.token_hex(16))
-        return render_template('checkout.html', csrf_token=csrf_token(), submission_id=session['order_request_id'], email_ready=mail_ready(app), base_price=base_price, surcharge=surcharge, goods_prices=goods_prices, states=US_STATES)
+        return render_template('checkout.html', csrf_token=csrf_token(), states=US_STATES)
 
     @app.post('/api/checkout')
     def request_order():

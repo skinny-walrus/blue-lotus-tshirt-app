@@ -72,7 +72,7 @@ function update(){
  $('frontButton').setAttribute('aria-pressed',String(front));$('backButton').setAttribute('aria-pressed',String(!front));
  const unitPrice=priceFor(state.size,logoStyle);
  $('price').textContent=money(unitPrice);
- const available=Boolean(product),valid=$('quantity').checkValidity();$('addButton').disabled=!available||!valid;$('addButton').textContent=available?'Add to cart · '+money(unitPrice*(valid?quantity():1)):'Artwork coming soon';$('availability').textContent=available?'Shipping and tax will be confirmed by email. No payment is collected here.':'This virtue’s artwork is still in development.';
+ const available=Boolean(product),valid=$('quantity').checkValidity();$('addButton').disabled=!available||!valid;$('addButton').textContent=available?'Add to cart · '+money(unitPrice*(valid?quantity():1)):'Artwork coming soon';$('availability').textContent=available?'See the shipping estimate at checkout. Checkout payments are in test mode.':'This virtue’s artwork is still in development.';
  document.querySelectorAll('[data-color]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.color===state.color)));
  document.querySelectorAll('[data-size]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.size===state.size)));
 }
