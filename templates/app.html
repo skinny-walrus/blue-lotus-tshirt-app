@@ -10,7 +10,7 @@
   <meta property="og:site_name" content="Bhante Sujatha, the Loving Kindness Monk">
   <meta property="og:description" content="Choose loving kindness. Put Love Into Action. All profits support Bhante Sujatha’s humanitarian work.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="{{ url_for('home', _external=True) }}">
+  <meta property="og:url" content="{{ url_for('kindness', _external=True) }}">
   <meta property="og:image" content="{{ url_for('static', filename='bhante-sujatha-logo.png', _external=True) }}">
   <meta property="og:image:width" content="1254">
   <meta property="og:image:height" content="1254">
@@ -60,7 +60,7 @@
 <link rel="stylesheet" href="/static/collection-layout.css?v=logo3"><style>footer img{width:90px;height:90px;object-fit:contain}</style><link rel="stylesheet" href="{{ url_for('static', filename='printful-preview.css', v='mockups1') }}"></head>
 <body>
 <svg width="0" height="0" aria-hidden="true" style="position:absolute;pointer-events:none"><defs><filter id="garmentTint" color-interpolation-filters="sRGB"><feColorMatrix id="garmentTintMatrix" type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 1 0"/></filter></defs></svg>
-  <header class="top">{% include "collection-logo.html" %}<nav class="collections" aria-label="Collections"><a href="/virtues/">The Virtues Collection</a><a href="/" aria-current="page">The Kindness Collection</a><a href="{{ url_for('goods') }}">Mindful Goods</a></nav><nav class="section-nav" aria-label="On this page"><a href="#story">Love In Action</a></nav></header><button class="cart-button collection-cart" id="cartOpen">Cart <b id="cartCount">0</b></button>
+  <header class="top">{% include "collection-logo.html" %}{% include "collection-nav.html" %}<nav class="section-nav" aria-label="On this page"><a href="#story">Love In Action</a></nav></header><button class="cart-button collection-cart" id="cartOpen">Cart <b id="cartCount">0</b></button>
   <div class="notice">Made to order in the USA · Proceeds support Bhante Sujatha’s Love In Action humanitarian work</div>
   <section class="hero"><p class="eyebrow">The Choose Loving Kindness Collection</p><h1>Choose loving kindness. Wear the companion who taught you how.</h1><p>They never needed to be taught patience, forgiveness, or how to greet someone at the door. Original animal artwork on a soft, garment-dyed Comfort Colors® tee. Created with the blessings of Bhante Sujatha, the Loving Kindness Monk, with profits supporting Bhante Sujatha’s charitable missions around the world.</p></section>
   <main class="product">

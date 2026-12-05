@@ -23,11 +23,7 @@
 <body>
   <header>
     {% include "collection-logo.html" %}
-    <nav class="collections" aria-label="Collections">
-      <a href="/virtues/">The Virtues Collection</a>
-      <a href="/">The Kindness Collection</a>
-      <a href="{{ url_for('goods') }}" aria-current="page">Mindful Goods</a>
-    </nav>
+    {% include "collection-nav.html" %}
     <a href="/#story">Love In Action</a>
   </header>
   <button class="cart-open" id="cartOpen" type="button">Cart <b id="cartCount">0</b></button>
@@ -83,7 +79,7 @@
   <footer>
     <img src="{{ url_for('static', filename='bhante-sujatha-logo.png') }}" alt="Bhante Sujatha">
     <p><a href="{{ url_for('goods') }}">Mindful Goods</a><br><span>Woodstock, Illinois</span></p>
-    <a href="/">Shop the Kindness Collection →</a>
+    <a href="{{ url_for('kindness') }}">Shop the Kindness Collection →</a>
   </footer>
   {% include "collection-cart.html" %}
 </body>

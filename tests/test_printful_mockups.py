@@ -146,13 +146,13 @@ def test_pages_use_manifest_photos_for_selected_design_color_and_side(tmp_path, 
     monkeypatch.setattr(storefront, "available_mockups", lambda _, *args:
                         available_mockups(directory, *args))
     with storefront.app.test_client() as client:
-        for route, (_, file, _) in zip(("/", "/virtues/"), records):
+        for route, (_, file, _) in zip(("/kindness/", "/virtues/"), records):
             html = client.get(route).data
             assert b'has-mockup" id="shirt"' in html
             assert f'src="/static/mockups/{file}"'.encode() in html
             assert b"beagle-gray-front.jpg" not in html
         (directory / records[0][1]).unlink()
-        assert b'has-mockup" id="shirt"' not in client.get("/").data
+        assert b'has-mockup" id="shirt"' not in client.get("/kindness/").data
 
 
 

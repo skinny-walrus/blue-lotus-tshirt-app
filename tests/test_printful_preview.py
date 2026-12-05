@@ -37,7 +37,7 @@ def test_config_uses_selected_colors_and_original_placement_geometry():
 def test_both_pages_render_first_template_and_inline_box(monkeypatch):
     monkeypatch.setattr(storefront, "available_mockups", lambda *args: {})
     with storefront.app.test_client() as client:
-        for path, artwork in (("/", b"rescue-dog-loving-kindness.webp"), ("/virtues/", b"metta-loving-kindness.webp")):
+        for path, artwork in (("/kindness/", b"rescue-dog-loving-kindness.webp"), ("/virtues/", b"metta-loving-kindness.webp")):
             page = client.get(path).data
             assert b'printful-template" id="shirt"' in page
             assert b'style="background-color:#92928f"' in page
@@ -53,7 +53,7 @@ def test_photo_fallback_requires_snapshot_without_templates(monkeypatch, tmp_pat
     app = storefront.create_app({"ORDER_DATABASE": tmp_path / "orders.db"})
     with app.test_client() as client:
         assert client.get("/api/config").json["layout"]["designs"] == {}
-        assert b'/static/garment-ivory.png' in client.get("/").data
+        assert b'/static/garment-ivory.png' in client.get("/kindness/").data
         assert b'/static/garment-ivory.png' in client.get("/virtues/").data
 
 

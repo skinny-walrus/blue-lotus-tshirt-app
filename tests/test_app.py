@@ -20,7 +20,7 @@ def item(breed="Jagdterrier", **values):
 
 def test_storefront_and_health(tmp_path):
     client = make_client(tmp_path)
-    page = client.get("/")
+    page = client.get("/kindness/")
     assert page.status_code == 200
     for text in (b"Add to cart", b"Review order request", b"Pinch-to-zoom", b"Pit Bull", b"German Shepherd", b"Labradoodle", b"Norwich Terrier", b"Rescue Dog", b"Bay", b"Ice Blue"):
         assert text in page.data

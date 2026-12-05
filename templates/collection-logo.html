@@ -1,3 +1,9 @@
 <a class="collection-brand" href="{{ url_for('home') }}">
+  {% if request.endpoint == 'home' %}
+  {% set header_logo = url_for('static', filename='bhante-sujatha-logo-header.png') %}
+  <img src="{{ header_logo }}" srcset="{{ header_logo }} 1x, {{ url_for('static', filename='bhante-sujatha-logo-header@2x.png') }} 2x"
+       alt="Bhante Sujatha" width="118" height="66">
+  {% else %}
   <img src="{{ url_for('static', filename='bhante-sujatha-logo.png') }}" alt="Bhante Sujatha" width="108" height="58">
+  {% endif %}
 </a>

@@ -1,0 +1,5 @@
+<nav class="collections" aria-label="Collections">
+  {% for collection in storefront_collections %}
+  <a href="{{ url_for(collection.endpoint) }}"{% if request.endpoint == collection.endpoint %} aria-current="page"{% endif %}>{{ collection.name }}</a>
+  {% endfor %}
+</nav>
