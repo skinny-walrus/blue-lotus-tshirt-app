@@ -1,8 +1,9 @@
 import hashlib
 import hmac
 import json
+import smtplib
 import time
-from unittest.mock import Mock
+from unittest.mock import MagicMock, Mock
 
 import pytest
 
@@ -27,7 +28,7 @@ def make_checkout(tmp_path, **config):
         "TESTING": True, "SECRET_KEY": "checkout-test-session", "ORDER_DATABASE": tmp_path / "orders.db",
         "EXPORT_DIR": tmp_path / "exports", "STRIPE_MODE": "stub", "STRIPE_AUTOMATIC_TAX": False,
         "STRIPE_SECRET_KEY": "", "STRIPE_PUBLISHABLE_KEY": "", "STRIPE_WEBHOOK_SECRET": "",
-        "CHECKOUT_PUBLIC_ORIGIN": "https://shop.example.test", **config,
+        "CHECKOUT_PUBLIC_ORIGIN": "https://shop.example.test", "ORDER_REVIEW_EMAIL": "", **config,
     })
     client = app.test_client()
     headers = {"X-CSRF-Token": client.get("/api/config").json["csrf_token"]}
@@ -62,7 +63,17 @@ def test_totals_and_stub_checkout_with_a_mixed_cart(tmp_path, monkeypatch):
     )
     goods = tmp_path / "goods.json"
     goods.write_text(json.dumps(catalog), encoding="utf-8")
-    app, client, headers = make_checkout(tmp_path, GOODS_CATALOG_PATH=goods)
+    app, client, headers = make_checkout(
+        tmp_path, GOODS_CATALOG_PATH=goods, ORDER_REVIEW_EMAIL="review@example.test",
+        ORDER_EMAIL_FROM="sender@example.test", ORDER_EMAIL_TO="requests@example.test",
+        SMTP_HOST="smtp.example.test", SMTP_PORT=587, SMTP_USE_SSL=False,
+        SMTP_USERNAME="sender@example.test", SMTP_PASSWORD="smtp-test-password",
+        PRINTFUL_TOKEN="printful-test-token",
+    )
+    smtp_factory = MagicMock()
+    smtp_client = smtp_factory.return_value.__enter__.return_value
+    smtp_client.send_message.return_value = {}
+    monkeypatch.setattr("order_requests.smtplib.SMTP", smtp_factory)
     send = Mock(side_effect=AssertionError("Checkout must stay offline"))
     monkeypatch.setattr("urllib.request.urlopen", send)
     monkeypatch.setattr("requests.sessions.Session.request", send)
@@ -100,8 +111,58 @@ def test_totals_and_stub_checkout_with_a_mixed_cart(tmp_path, monkeypatch):
     assert app.config["VIRTUES_AUTO_FULFILL"] is False
     assert pay(client, headers, order_id, 18050).json["checkout_url"] == receipt
     assert get_order(app, order_id)["checkout"]["fulfillment"] == draft
+    smtp_client.send_message.assert_called_once()
+    smtp_client.login.assert_called_once_with("sender@example.test", "smtp-test-password")
+    smtp_client.starttls.assert_called_once()
+    message = smtp_client.send_message.call_args.args[0]
+    assert message["To"] == "review@example.test"
+    assert message["From"] == "sender@example.test"
+    assert message["Subject"] == f"[STUB] Order #{order_id} – review Printful payload"
+    summary = message.get_body().get_content()
+    assert "Sample Customer <customer@example.test>" in summary
+    assert "1 Sample Avenue\nWoodstock, IL 60098, US" in summary
+    printful, manual = summary.split("Manual fulfillment")
+    assert "Would go to Printful\n2 × Beagle | Gray | 2XL" in printful
+    assert "Placement: front, outside collar label" in printful
+    assert "Embroidered Bhante Sujatha logo, left chest" in manual
+    assert "Karuṇā Compassion Cap | Stone | One size fits all" in manual
+    assert "The Journey Mala Bracelet | As shown | One size" in manual
+    assert "2XL surcharge: $6.00" in summary
+    assert "Includes embroidery surcharge: $5.00" in summary
+    assert "Shipping estimate: $5.00" in summary and "Order total: $180.50" in summary
+    attachment, = message.iter_attachments()
+    assert attachment.get_content_type() == "application/json"
+    assert attachment.get_filename() == f"order-{order_id}-printful.json"
+    assert json.loads(attachment.get_payload(decode=True)) == draft["printful_order"]
+    assert "printful-test-token" not in message.as_string()
+    assert "smtp-test-password" not in message.as_string()
     assert client.post("/webhooks/stripe", data=b"{}").status_code == 404
     send.assert_not_called()
+
+
+@pytest.mark.parametrize("recipient", ["", "review@example.test"])
+def test_stub_review_email_does_not_block_manual_only_orders(tmp_path, monkeypatch, caplog, recipient):
+    app, client, headers = make_checkout(tmp_path, ORDER_REVIEW_EMAIL=recipient)
+    mail = Mock(side_effect=smtplib.SMTPException("simulated sensitive SMTP response"))
+    monkeypatch.setattr("checkout_flow.send_order_message", mail)
+    order_id = review(client, headers, [CAP])
+    total = get_order(app, order_id)["total_cents"]
+
+    response = pay(client, headers, order_id, total)
+    assert response.status_code == 200
+    assert b"Paid (stub)" in client.get(response.json["checkout_url"]).data
+    assert get_order(app, order_id)["checkout"]["fulfillment"]["printful_order"] is None
+
+    if recipient:
+        mail.assert_called_once()
+        message = mail.call_args.args[1]
+        attachment, = message.iter_attachments()
+        assert json.loads(attachment.get_payload(decode=True)) is None
+        assert "Could not send stub order review email" in caplog.text
+        assert "simulated sensitive SMTP response" not in caplog.text
+    else:
+        mail.assert_not_called()
+        assert "ORDER_REVIEW_EMAIL is not set" in caplog.text
 
 
 def test_tampered_prices_and_invalid_shipping_are_rejected(tmp_path):
@@ -140,11 +201,12 @@ def test_test_mode_requires_a_webhook_secret(tmp_path):
 
 
 def test_dotenv_defaults_and_environment_override(tmp_path, monkeypatch):
-    for name in ("STRIPE_SECRET_KEY", "STRIPE_WEBHOOK_SECRET", "STRIPE_MODE", "STRIPE_AUTOMATIC_TAX"):
+    for name in ("STRIPE_SECRET_KEY", "STRIPE_WEBHOOK_SECRET", "STRIPE_MODE", "STRIPE_AUTOMATIC_TAX", "ORDER_REVIEW_EMAIL"):
         monkeypatch.delenv(name, raising=False)
     path = tmp_path / ".env"
-    path.write_text("STRIPE_SECRET_KEY=sk_test_mock\nSTRIPE_MODE=test\n", encoding="utf-8")
+    path.write_text("STRIPE_SECRET_KEY=sk_test_mock\nSTRIPE_MODE=test\nORDER_REVIEW_EMAIL=review@example.test\n", encoding="utf-8")
     settings = payment_settings(path)
+    assert settings["ORDER_REVIEW_EMAIL"] == "review@example.test"
     assert settings["STRIPE_MODE"] == "test"
     assert settings["STRIPE_AUTOMATIC_TAX"] is False
     assert settings["STRIPE_SECRET_KEY"].startswith("sk_test_")

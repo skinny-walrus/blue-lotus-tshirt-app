@@ -4,11 +4,12 @@ import re
 import secrets
 import sqlite3
 from datetime import datetime, timezone
+from email.message import EmailMessage
 from urllib.parse import urlsplit
 
 from flask import abort, jsonify, render_template, request, session, url_for
 
-from order_requests import validate_customer
+from order_requests import send_order_message, validate_customer
 from payments import create_checkout_session, handle_webhook
 
 
@@ -96,9 +97,11 @@ def register_checkout(app, csrf_token, validate_item, price_item, save_order, ge
         if order["status"] != "pending" or review["mode"] != app.config["STRIPE_MODE"]:
             abort(400, description="Start a new checkout for this cart.")
         if review["mode"] == "stub":
-            if not transition(database, order, "paid", draft_fulfillment(order, asset_origin(app))):
-                if get_order(database, order_id)["status"] != "paid":
-                    abort(409, description="This order is no longer pending.")
+            draft = draft_fulfillment(order, asset_origin(app))
+            if transition(database, order, "paid", draft):
+                send_stub_order_review(app, order, draft)
+            elif get_order(database, order_id)["status"] != "paid":
+                abort(409, description="This order is no longer pending.")
             return jsonify(checkout_url=receipt)
         if review["session_url"]:
             return jsonify(checkout_url=review["session_url"])
@@ -165,6 +168,87 @@ def register_checkout(app, csrf_token, validate_item, price_item, save_order, ge
         if order["status"] == "pending":
             transition(database, order, "paid", draft_fulfillment(order, asset_origin(app)), tax=tax)
         return "", 204
+
+
+def send_stub_order_review(app, order, draft):
+    order_id = order["id"]
+    recipient = app.config["ORDER_REVIEW_EMAIL"].strip()
+    if not recipient:
+        app.logger.warning("Skipping stub order review for %s because ORDER_REVIEW_EMAIL is not set.", order_id)
+        return
+
+    try:
+        message = EmailMessage()
+        message["Subject"] = f"[STUB] Order #{order_id} – review Printful payload"
+        message["From"] = app.config["ORDER_EMAIL_FROM"]
+        message["To"] = recipient
+        message.set_content(stub_order_summary(order, draft))
+        message.add_attachment(
+            json.dumps(draft["printful_order"], indent=2, ensure_ascii=False).encode("utf-8"),
+            maintype="application", subtype="json", filename=f"order-{order_id}-printful.json",
+        )
+        send_order_message(app, message)
+    except Exception:
+        # Mail errors can include message content or SMTP authentication details.
+        app.logger.warning("Could not send stub order review email for %s.", order_id)
+
+
+def stub_order_summary(order, draft):
+    customer = order["customer"]
+    totals = order["checkout"]["totals"]
+    manual_items = draft["manual_items"]
+    printful_order = draft["printful_order"]
+    lines = [
+        "Stub payment recorded. No money was collected and nothing was sent to Printful.",
+        "",
+        "Customer and shipping address",
+        f'{customer["name"]} <{customer["email"]}>',
+        customer["address1"],
+    ]
+    if customer["address2"]:
+        lines.append(customer["address2"])
+    lines.extend([
+        f'{customer["city"]}, {customer["state"]} {customer["postal_code"]}, {customer["country"]}',
+        "",
+        "Would go to Printful",
+    ])
+    if printful_order:
+        printful_items = (item for item in order["items"] if item not in manual_items)
+        for item, payload in zip(printful_items, printful_order["items"], strict=True):
+            placements = ", ".join(
+                "outside collar label" if file["type"] == "label_outside" else file["type"].replace("_", " ")
+                for file in payload["files"]
+            )
+            lines.append(f"{review_item_line(item)} | Placement: {placements}")
+    else:
+        lines.append("None. The JSON attachment is null because this order has no Printful items.")
+
+    lines.extend(["", "Manual fulfillment"])
+    for item in manual_items:
+        detail = "No Printful placement"
+        if item.get("front_placement"):
+            detail = f'Front: {item["front_placement"]} | Back: {item["back_placement"]}'
+        lines.append(f"{review_item_line(item)} | {detail}")
+    if not manual_items:
+        lines.append("None.")
+
+    lines.extend([
+        "",
+        f'Merchandise subtotal: ${totals["merchandise_cents"] / 100:.2f}',
+        f'  Includes 2XL surcharge: ${totals["2xl_surcharge_cents"] / 100:.2f}',
+        f'  Includes embroidery surcharge: ${totals["embroidery_surcharge_cents"] / 100:.2f}',
+        f'Shipping estimate: ${totals["shipping_cents"] / 100:.2f}',
+        f'Tax: ${totals["tax_cents"] / 100:.2f}',
+        f'Order total: ${totals["total_cents"] / 100:.2f}',
+    ])
+    return "\n".join(lines)
+
+
+def review_item_line(item):
+    return (
+        f'{item["quantity"]} × {item["breed"]} | {item["color"]} | {item["size"]}'
+        f' | ${item["line_total_cents"] / 100:.2f}'
+    )
 
 
 def check_prices(supplied, expected, fields):

@@ -1,4 +1,4 @@
-"""Email-only order requests. No payment or fulfillment is triggered here."""
+"""Order request and review emails. No payment or fulfillment is triggered here."""
 import hashlib
 import hmac
 import json
@@ -34,6 +34,10 @@ def send_order_email(app, order_id, customer, items, total):
             rows += [f'{item["breed"]}: Front — {item["front_placement"]}; Back — {item["back_placement"]}']
     rows += ['', f'Merchandise subtotal: ${total/100:.2f}', 'Shipping and tax are not included. Contact the customer to confirm availability, final total, and payment arrangements.']
     message.set_content('\n'.join(rows))
+    send_order_message(app, message)
+
+
+def send_order_message(app, message):
     context = ssl.create_default_context()
     if app.config['SMTP_USE_SSL']:
         connection = smtplib.SMTP_SSL(app.config['SMTP_HOST'], app.config['SMTP_PORT'], timeout=20, context=context)

@@ -14,6 +14,7 @@ def payment_settings(env_path):
         "STRIPE_PUBLISHABLE_KEY": "",
         "STRIPE_AUTOMATIC_TAX": "false",
         "CHECKOUT_PUBLIC_ORIGIN": "",
+        "ORDER_REVIEW_EMAIL": "",
         "CHECKOUT_SHIPPING_ESTIMATE_CENTS": "500",
     }
     settings = {key: os.environ.get(key, local.get(key) or default) for key, default in defaults.items()}

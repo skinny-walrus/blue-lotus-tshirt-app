@@ -109,6 +109,7 @@ For Stripe-hosted **test** checkout, set the following in the ignored project
 - `STRIPE_MODE=test`
 - `STRIPE_SECRET_KEY` with a Stripe test secret
 - `STRIPE_WEBHOOK_SECRET` with the signing secret for the test endpoint
+- `ORDER_REVIEW_EMAIL` optionally receives a review copy after a stub payment via the existing order-request SMTP settings. The JSON attachment is the saved Printful payload, or `null` for manual-only orders.
 - `CHECKOUT_PUBLIC_ORIGIN` with the app’s HTTPS origin when testing beyond localhost
 
 Send test events for `checkout.session.completed` and `checkout.session.expired`
