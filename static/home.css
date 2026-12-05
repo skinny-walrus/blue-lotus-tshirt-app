@@ -313,7 +313,13 @@
   transform: none;
 }
 
+.home-card[data-collection="classic"] .home-card-image { position: relative; }
+
 .home-card[data-collection="classic"] img {
+  position: absolute;
+  inset: 3% 0;
+  height: 94%;
+  max-height: none;
   object-fit: contain;
   transform: none;
 }
@@ -406,6 +412,12 @@
   .home-collections { padding-block: 46px 60px; }
   .home-footer-inner { grid-template-columns: auto 1fr auto; column-gap: 32px; align-items: center; }
   .home-footer-inner p { grid-column: 2 / -1; }
+}
+
+@media (min-width: 1024px) {
+  .storefront-home .home-header { flex-wrap: nowrap; }
+  .home-header .collections { flex-wrap: nowrap; }
+  .home-header .collections a { white-space: nowrap; }
 }
 
 @media (min-width: 1080px) {
