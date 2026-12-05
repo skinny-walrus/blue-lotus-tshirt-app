@@ -1,0 +1,11 @@
+<ul class="checkout-items">
+  {% for item in order["items"] %}
+  <li>
+    <div class="checkout-price-row">
+      <strong>{{ item.breed }}</strong>
+      <strong>{{ item.line_total_cents|checkout_money }}</strong>
+    </div>
+    <span class="note">{{ item.color }} · {{ item.size }}{% if item.logo_style %} · {{ item.logo_style|capitalize }}{% endif %} · Qty {{ item.quantity }}</span>
+  </li>
+  {% endfor %}
+</ul>

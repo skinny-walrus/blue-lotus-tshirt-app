@@ -6,8 +6,6 @@ import json
 import os
 import secrets
 import sqlite3
-import urllib.error
-import urllib.request
 import uuid
 from datetime import datetime, timezone
 from pathlib import Path
@@ -17,7 +15,9 @@ from flask import Flask, abort, current_app, jsonify, redirect, render_template,
 from PIL import Image
 
 import printful_layout
-from order_requests import register_order_requests, mail_ready
+from checkout_flow import register_checkout
+from order_requests import register_order_requests
+from payments import payment_settings, validate_payment_settings
 from printful_layout import (
     CHEST_EMBROIDERY_ART, CHEST_EMBROIDERY_FILE, CHEST_THREAD_OPTION, PlacementError,
     load_layout, placements_for, to_printful_position,
@@ -131,12 +131,11 @@ def create_app(test_config: dict[str, Any] | None = None) -> Flask:
         MAX_CONTENT_LENGTH=64 * 1024,
         EXPORT_DIR=Path(os.environ.get("EXPORT_DIR", "/tmp/blue-lotus-exports")),
         ORDER_DATABASE=Path(os.environ.get("ORDER_DATABASE", BASE_DIR / "instance" / "orders.sqlite3")),
-        STRIPE_SECRET_KEY=os.environ.get("STRIPE_SECRET_KEY", ""),
-        STRIPE_WEBHOOK_SECRET=os.environ.get("STRIPE_WEBHOOK_SECRET", ""),
-        STRIPE_AUTOMATIC_TAX=os.environ.get("STRIPE_AUTOMATIC_TAX", "true").lower() == "true",
+        **payment_settings(BASE_DIR / ".env"),
+        TWO_XL_SURCHARGE_CENTS=TWO_XL_SURCHARGE_CENTS,
         EMBROIDERY_SURCHARGE_CENTS=embroidery_config["surcharge_cents"],
         CHEST_LOGO_METHOD=os.environ.get("CHEST_LOGO_METHOD", "dtg"),
-        VIRTUES_AUTO_FULFILL=os.environ.get("VIRTUES_AUTO_FULFILL", "false").strip().lower() == "true",
+        VIRTUES_AUTO_FULFILL=False,
         PRINTFUL_TOKEN=os.environ.get("PRINTFUL_TOKEN", ""),
         PRINTFUL_STORE_ID=os.environ.get("PRINTFUL_STORE_ID", ""),
         PRINTFUL_VARIANT_IDS=os.environ.get("PRINTFUL_VARIANT_IDS", "{}"),
@@ -156,6 +155,7 @@ def create_app(test_config: dict[str, Any] | None = None) -> Flask:
     )
     if test_config:
         app.config.update(test_config)
+    validate_payment_settings(app.config)
     surcharge = app.config["EMBROIDERY_SURCHARGE_CENTS"]
     if type(surcharge) is not int or surcharge < 0:
         raise ValueError("EMBROIDERY_SURCHARGE_CENTS must be a nonnegative integer.")
@@ -227,9 +227,6 @@ def create_app(test_config: dict[str, Any] | None = None) -> Flask:
             session["csrf_token"] = secrets.token_urlsafe(24)
         return session["csrf_token"]
 
-    def checkout_ready() -> bool:
-        return mail_ready(app)
-
     @app.before_request
     def protect_api() -> None:
         if request.method == "POST" and request.path.startswith("/api/"):
@@ -240,7 +237,9 @@ def create_app(test_config: dict[str, Any] | None = None) -> Flask:
     @app.errorhandler(400)
     @app.errorhandler(403)
     @app.errorhandler(404)
+    @app.errorhandler(409)
     @app.errorhandler(413)
+    @app.errorhandler(503)
     def api_error(error):
         if request.path.startswith("/api/"):
             return jsonify({"ok": False, "error": getattr(error, "description", "Request failed")}), error.code
@@ -263,7 +262,7 @@ def create_app(test_config: dict[str, Any] | None = None) -> Flask:
             initial_breed=INITIAL_BREED, preview_layout=collection_preview(ARTWORKS),
             mockup_photos=collection_mockups(ARTWORKS),
             csrf_token=csrf_token(), base_price_cents=BASE_PRICE_CENTS,
-            two_xl_surcharge_cents=TWO_XL_SURCHARGE_CENTS, checkout_configured=checkout_ready(),
+            two_xl_surcharge_cents=TWO_XL_SURCHARGE_CENTS,
         )
 
     @app.get("/virtues/")
@@ -299,7 +298,7 @@ def create_app(test_config: dict[str, Any] | None = None) -> Flask:
     def health():
         return jsonify({
             "ok": True, "service": "blue-lotus-tshirt-store",
-            "checkout_configured": checkout_ready(),
+            "checkout_configured": True,
             "printful_connected": bool(app.config["PRINTFUL_TOKEN"]),
         })
 
@@ -316,37 +315,15 @@ def create_app(test_config: dict[str, Any] | None = None) -> Flask:
             "breeds": [{"name": name, "artwork": ARTWORKS[name]} for name in BREEDS],
             **product_config(),
             "layout": {"color": color, "designs": preview_layout.get(color, {})},
-            "checkout_configured": checkout_ready(), "csrf_token": csrf_token(),
+            "checkout_configured": True, "csrf_token": csrf_token(),
         })
 
-    register_order_requests(app, csrf_token, _validate_selection, _price_item, _save_order, _update_order, _get_order, BASE_PRICE_CENTS, TWO_XL_SURCHARGE_CENTS, goods_prices)
+    register_order_requests(app, csrf_token, _validate_selection, _price_item, _save_order, _update_order, _get_order)
 
-    @app.post("/webhooks/stripe")
-    def stripe_webhook():
-        if not (app.config["STRIPE_SECRET_KEY"] and app.config["STRIPE_WEBHOOK_SECRET"]):
-            abort(404)
-        try:
-            import stripe
-
-            event = stripe.Webhook.construct_event(
-                request.get_data(), request.headers.get("Stripe-Signature", ""), app.config["STRIPE_WEBHOOK_SECRET"]
-            )
-        except Exception:
-            return "Invalid webhook", 400
-        if event["type"] == "checkout.session.completed":
-            checkout = event["data"]["object"]
-            order_id = checkout.get("metadata", {}).get("order_id")
-            if order_id:
-                shipping = checkout.get("shipping_details") or checkout.get("customer_details") or {}
-                _update_order(app.config["ORDER_DATABASE"], order_id, "paid", customer=shipping)
-                if app.config["PRINTFUL_TOKEN"]:
-                    try:
-                        printful_id = _submit_printful_order(app, order_id, checkout, shipping)
-                        _update_order(app.config["ORDER_DATABASE"], order_id, "submitted_to_printful", printful_id=str(printful_id))
-                    except Exception:
-                        app.logger.exception("Printful submission failed for %s", order_id)
-                        _update_order(app.config["ORDER_DATABASE"], order_id, "fulfillment_attention")
-        return "", 204
+    register_checkout(
+        app, csrf_token, _validate_selection, _price_item, _save_order, _get_order,
+        lambda order, origin: _draft_printful_order(app, order, origin),
+    )
 
     @app.post("/webhooks/printful/<token>")
     def printful_webhook(token: str):
@@ -357,7 +334,8 @@ def create_app(test_config: dict[str, Any] | None = None) -> Flask:
         data = event.get("data") or {}
         order = data.get("order") or {}
         external_id = order.get("external_id")
-        if external_id:
+        saved = _get_order(app.config["ORDER_DATABASE"], external_id) if external_id else None
+        if saved and not saved["checkout"]:
             status = str(event.get("type", "printful_update"))
             tracking = (data.get("shipment") or {}).get("tracking_url")
             _update_order(app.config["ORDER_DATABASE"], external_id, status, tracking_url=tracking)
@@ -368,7 +346,8 @@ def create_app(test_config: dict[str, Any] | None = None) -> Flask:
         order = _get_order(app.config["ORDER_DATABASE"], order_id)
         if not order:
             abort(404)
-        if order["status"] in ("request_sent", "sending_request", "email_attention") and order_id not in session.get("request_receipts", []):
+        receipt_key = "checkout_receipts" if order["checkout"] else "request_receipts"
+        if (order["checkout"] or order["status"] in ("request_sent", "sending_request", "email_attention")) and order_id not in session.get(receipt_key, []):
             abort(404)
         return render_template("order.html", order=order)
 
@@ -473,13 +452,25 @@ def _init_database(path: Path) -> None:
             status TEXT NOT NULL, total_cents INTEGER NOT NULL, items_json TEXT NOT NULL,
             stripe_session_id TEXT, printful_id TEXT, customer_json TEXT, tracking_url TEXT
         )""")
+        db.execute("""CREATE TABLE IF NOT EXISTS checkout_details (
+            order_id TEXT PRIMARY KEY REFERENCES orders(id), mode TEXT NOT NULL,
+            automatic_tax INTEGER NOT NULL, totals_json TEXT NOT NULL,
+            session_url TEXT, fulfillment_json TEXT
+        )""")
 
 
-def _save_order(path: Path, order_id: str, status: str, items: list[dict[str, Any]], total_cents: int) -> None:
+def _save_order(path: Path, order_id: str, status: str, items: list[dict[str, Any]], total_cents: int,
+                *, customer=None, checkout=None) -> None:
     now = datetime.now(timezone.utc).isoformat()
     with sqlite3.connect(path) as db:
-        db.execute("INSERT INTO orders (id, created_at, updated_at, status, total_cents, items_json) VALUES (?, ?, ?, ?, ?, ?)",
-                   (order_id, now, now, status, total_cents, json.dumps(items)))
+        db.execute("""INSERT INTO orders
+                   (id, created_at, updated_at, status, total_cents, items_json, customer_json)
+                   VALUES (?, ?, ?, ?, ?, ?, ?)""",
+                   (order_id, now, now, status, total_cents, json.dumps(items),
+                    json.dumps(customer) if customer else None))
+        if checkout:
+            db.execute("INSERT INTO checkout_details (order_id, mode, automatic_tax, totals_json) VALUES (?, ?, ?, ?)",
+                       (order_id, checkout["mode"], checkout["automatic_tax"], json.dumps(checkout["totals"])))
 
 
 def _update_order(path: Path, order_id: str, status: str, **values: Any) -> None:
@@ -499,13 +490,22 @@ def _update_order(path: Path, order_id: str, status: str, **values: Any) -> None
 def _get_order(path: Path, order_id: str) -> dict[str, Any] | None:
     with sqlite3.connect(path) as db:
         db.row_factory = sqlite3.Row
+        db.execute("BEGIN")
         row = db.execute("SELECT * FROM orders WHERE id = ?", (order_id,)).fetchone()
+        checkout = db.execute("SELECT * FROM checkout_details WHERE order_id = ?", (order_id,)).fetchone()
     if not row:
         return None
     result = dict(row)
     result["items"] = json.loads(result.pop("items_json"))
     result["customer"] = json.loads(result.pop("customer_json")) if result.get("customer_json") else None
     result.pop("customer_json", None)
+    result["checkout"] = None
+    if checkout:
+        details = dict(checkout)
+        details["totals"] = json.loads(details.pop("totals_json"))
+        draft = details.pop("fulfillment_json")
+        details["fulfillment"] = json.loads(draft) if draft else None
+        result["checkout"] = details
     return result
 
 
@@ -555,7 +555,7 @@ def _variant_id_for(app, color, size, overrides):
     )
 
 
-def _printful_order_item(app: Flask, item: dict[str, Any], overrides: dict) -> dict[str, Any]:
+def _printful_order_item(app: Flask, item: dict[str, Any], overrides: dict, origin: str = "") -> dict[str, Any]:
     """Build the placement payload independently of permission to submit it."""
     design = item["breed"]
     style = item.get("logo_style") if design in VIRTUE_ARTWORKS else "printed"
@@ -567,7 +567,7 @@ def _printful_order_item(app: Flask, item: dict[str, Any], overrides: dict) -> d
         "files": [
             {
                 "type": placement["placement"],
-                "url": url_for("static", filename=placement["file"], _external=True),
+                "url": origin + url_for("static", filename=placement["file"], _external=not origin),
                 "position": to_printful_position(placement, layout),
             }
             for placement in placements
@@ -579,39 +579,33 @@ def _printful_order_item(app: Flask, item: dict[str, Any], overrides: dict) -> d
     return result
 
 
-def _submit_printful_order(app: Flask, order_id: str, checkout: dict[str, Any], shipping: dict[str, Any]) -> int:
-    order = _get_order(app.config["ORDER_DATABASE"], order_id)
-    if not order:
-        raise ValueError("Order not found")
-    for item in order["items"]:
-        if item["breed"] not in SHIRT_ARTWORKS:
-            raise ValueError("Mindful Goods require manual fulfillment")
-        if item["breed"] in VIRTUE_ARTWORKS and not app.config["VIRTUES_AUTO_FULFILL"]:
-            raise ValueError("Virtues shirts require manual fulfillment unless VIRTUES_AUTO_FULFILL is enabled")
-    address = shipping.get("address") or {}
+def _draft_printful_order(app: Flask, order: dict[str, Any], origin: str) -> dict[str, Any]:
+    customer = order["customer"]
     overrides = _variant_map(app)
-    items = [_printful_order_item(app, item, overrides) for item in order["items"]]
-    payload = {
-        "external_id": order_id,
-        "recipient": {
-            "name": shipping.get("name") or (checkout.get("customer_details") or {}).get("name"),
-            "email": (checkout.get("customer_details") or {}).get("email"),
-            "address1": address.get("line1"), "address2": address.get("line2"),
-            "city": address.get("city"), "state_code": address.get("state"),
-            "country_code": address.get("country"), "zip": address.get("postal_code"),
-        },
-        "items": items,
+    items = []
+    manual_items = []
+    for item in order["items"]:
+        if item["breed"] in ARTWORKS:
+            items.append(_printful_order_item(app, item, overrides, origin))
+        else:
+            manual_items.append(item)
+    return {
+        "printful_order": {
+            "external_id": order["id"],
+            "recipient": {
+                "name": customer["name"], "email": customer["email"],
+                "address1": customer["address1"], "address2": customer["address2"],
+                "city": customer["city"], "state_code": customer["state"],
+                "country_code": customer["country"], "zip": customer["postal_code"],
+            },
+            "items": items,
+        } if items else None,
+        "manual_items": manual_items,
     }
-    headers = {"Authorization": f"Bearer {app.config['PRINTFUL_TOKEN']}", "Content-Type": "application/json"}
-    if app.config["PRINTFUL_STORE_ID"]:
-        headers["X-PF-Store-Id"] = str(app.config["PRINTFUL_STORE_ID"])
-    req = urllib.request.Request("https://api.printful.com/orders?confirm=true", data=json.dumps(payload).encode(), headers=headers, method="POST")
-    try:
-        with urllib.request.urlopen(req, timeout=30) as response:
-            result = json.loads(response.read())
-    except urllib.error.HTTPError as exc:
-        raise RuntimeError(exc.read().decode(errors="replace")) from exc
-    return int(result["result"]["id"])
+
+
+def _submit_printful_order(app: Flask, order_id: str, checkout: dict[str, Any], shipping: dict[str, Any]) -> int:
+    raise RuntimeError("Printful order submission is disabled.")
 
 
 def _prepare_print_file(source_path: Path, output_path: Path) -> dict[str, Any]:

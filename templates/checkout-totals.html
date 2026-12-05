@@ -1,0 +1,11 @@
+{% set totals = order.checkout.totals %}
+<dl>
+  <div class="checkout-price-row"><dt>Merchandise before surcharges</dt><dd>{{ (totals.merchandise_cents - totals['2xl_surcharge_cents'] - totals.embroidery_surcharge_cents)|checkout_money }}</dd></div>
+  <div class="checkout-price-row"><dt>2XL surcharge</dt><dd>{{ totals['2xl_surcharge_cents']|checkout_money }}</dd></div>
+  <div class="checkout-price-row"><dt>Embroidery surcharge</dt><dd>{{ totals.embroidery_surcharge_cents|checkout_money }}</dd></div>
+  <div class="checkout-price-row"><dt>Shipping estimate</dt><dd>{{ totals.shipping_cents|checkout_money }}</dd></div>
+  {% if order.checkout.automatic_tax %}
+  <div class="checkout-price-row"><dt>Tax</dt><dd>{{ totals.tax_cents|checkout_money if order.status == 'paid' else 'Calculated by Stripe' }}</dd></div>
+  {% endif %}
+  <div class="checkout-price-row checkout-total"><dt>{{ 'Total before tax' if order.checkout.automatic_tax and order.status != 'paid' else 'Total' }}</dt><dd>{{ totals.total_cents|checkout_money }}</dd></div>
+</dl>

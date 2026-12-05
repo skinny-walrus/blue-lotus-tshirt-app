@@ -1,1 +1,43 @@
+{% if order.checkout %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Order {{ order.id[:8] }} | Bhante Sujatha</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='checkout.css') }}">
+  <script src="{{ url_for('static', filename='checkout.js') }}" defer></script>
+</head>
+<body>
+<header class="checkout-header">{% include "collection-logo.html" %}</header>
+<main class="checkout-main"{% if order.status == 'paid' %} data-paid-order="{{ order.id }}"{% endif %}>
+  <ol class="checkout-steps" aria-label="Checkout steps">
+    <li>Cart</li><li>Shipping</li><li>Review and pay</li><li aria-current="step">Confirmation</li>
+  </ol>
+  <p class="note">Order {{ order.id[:8]|upper }}</p>
+  {% if order.status == 'paid' %}
+    <h1>Order confirmed</h1>
+    {% if order.checkout.mode == 'stub' %}
+    <p class="checkout-notice"><strong>Paid (stub)</strong> · No payment was collected.</p>
+    {% else %}
+    <p class="checkout-notice"><strong>Paid (Stripe test)</strong> · No real payment was collected.</p>
+    {% endif %}
+  {% elif order.status == 'cancelled' %}
+    <h1>Order cancelled</h1>
+    <p>Your cart is still available.</p>
+  {% else %}
+    <h1>Payment pending</h1>
+    <p>We’re waiting for payment confirmation. <a href="{{ url_for('order_status', order_id=order.id) }}">Refresh status</a>.</p>
+  {% endif %}
+  <div class="checkout-grid">
+    <section class="checkout-card"><h2>Order items</h2>{% include "checkout-items.html" %}</section>
+    <section class="checkout-card"><h2>Order total</h2>{% include "checkout-totals.html" %}</section>
+  </div>
+  <p><a href="/">Continue shopping</a></p>
+</main>
+</body>
+</html>
+{% else %}
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Order {{ order.id[:8] }} | Bhante Sujatha, the Loving Kindness Monk</title><style>body{margin:0;background:#f2f4f3;color:#17365d;font-family:system-ui,sans-serif}.top{padding:16px 5vw;background:white;border-bottom:1px solid #dbe2e7}.top img{width:125px}.wrap{max-width:760px;margin:55px auto;padding:0 18px}.card{background:#fff;border:1px solid #dbe2e7;border-radius:18px;padding:30px;box-shadow:0 18px 45px #17365d14}h1{font:600 31px Georgia,serif;margin:0 0 8px}.status{display:inline-block;margin:12px 0 22px;padding:8px 12px;border-radius:99px;background:#edf5ef;color:#2f7258;font-size:12px;font-weight:800;text-transform:capitalize}.item{display:flex;justify-content:space-between;gap:20px;padding:13px 0;border-top:1px solid #e1e6e9;font-size:13px}.muted{color:#6c7983}.total{font-size:18px;font-weight:800}.track{display:inline-block;margin-top:18px;padding:12px 16px;background:#17365d;color:white;border-radius:10px;text-decoration:none}.home{display:block;margin-top:24px;color:#0d4d91}</style><style>header .brand img,header>a>img{width:99px;height:99px;object-fit:contain}footer img{width:90px;height:90px;object-fit:contain}</style></head><body><header class="top"><a href="/"><img src="{{ url_for('static',filename='bhante-sujatha-logo.png') }}" alt="Bhante Sujatha"></a></header><main class="wrap"><section class="card"><p class="muted">ORDER {{ order.id[:8]|upper }}</p><h1>Thank you for choosing kindness.</h1>{% if order.status == "request_sent" %}<p>Your request has been emailed to the shop. No payment has been collected. We’ll contact you to confirm availability, shipping, tax, and payment arrangements.</p>{% endif %}<span class="status">{{ order.status.replace('_',' ') }}</span>{% for item in order['items'] %}<div class="item"><span><strong>{{ item.breed }}{% if not item.product_type %} Tee{% endif %}</strong><br><span class="muted">{{ item.color }} · {{ item.size }} · Qty {{ item.quantity }}</span></span><strong>${{ '%.2f'|format(item.line_total_cents/100) }}</strong></div>{% endfor %}<div class="item total"><span>Merchandise subtotal</span><span>${{ '%.2f'|format(order.total_cents/100) }}</span></div>{% if order.tracking_url %}<a class="track" href="{{ order.tracking_url }}">Track shipment</a>{% endif %}<a class="home" href="/">Continue shopping</a></section></main></body></html>
+{% endif %}

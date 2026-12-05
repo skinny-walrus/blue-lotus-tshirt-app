@@ -22,7 +22,7 @@ def test_storefront_and_health(tmp_path):
     client = make_client(tmp_path)
     page = client.get("/kindness/")
     assert page.status_code == 200
-    for text in (b"Add to cart", b"Review order request", b"Pinch-to-zoom", b"Pit Bull", b"German Shepherd", b"Labradoodle", b"Norwich Terrier", b"Rescue Dog", b"Bay", b"Ice Blue"):
+    for text in (b"Add to cart", b"Go to checkout", b"Pinch-to-zoom", b"Pit Bull", b"German Shepherd", b"Labradoodle", b"Norwich Terrier", b"Rescue Dog", b"Bay", b"Ice Blue"):
         assert text in page.data
     assert BREEDS == tuple(sorted(BREEDS))
     assert INITIAL_BREED == "Rescue Dog"
@@ -47,7 +47,7 @@ def test_storefront_and_health(tmp_path):
     assert b".front-art{position:absolute;width:30%;left:50%" in page.data
     assert b"backArt.style.filter='none'" in page.data
     assert b"Coming soon" not in page.data
-    assert client.get("/api/health").get_json() == {"ok": True, "service": "blue-lotus-tshirt-store", "checkout_configured": False, "printful_connected": False}
+    assert client.get("/api/health").get_json() == {"ok": True, "service": "blue-lotus-tshirt-store", "checkout_configured": True, "printful_connected": False}
 
 
 def test_all_artwork_is_production_ready():
